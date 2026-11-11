@@ -60,7 +60,8 @@
     <link rel="manifest" href="assets/site.webmanifest">
     <meta name="theme-color" content="#800000">
 
-
+    <!-- Preload LCP Slide Image -->
+    <link rel="preload" as="image" href="assets/images/gallery/msr-tent-mart-hero-img.png" fetchpriority="high">
 </head>
 
 <body>
@@ -100,7 +101,7 @@
 
 
             <a href="index.html" class="nav-logo">
-                <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart Logo" />
+                <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" />
             </a>
 
 
@@ -121,40 +122,48 @@
 
     <main>
 
-        <!-- Hero Section -->
-
-        <section class="hero-section" style="background-image: url('assets/images/gallery/msr-tent-mart-hero-img.png');" >
-
-            <div class="hero-content">
-
-                <div>
-
-                    <span class="hero-badge">Premium Event Solutions</span>
-
-                    <h2 class="hero-title">
-
-                        Crafting Unforgettable <span class="accent">Event Spaces</span>
-
-                    </h2>
-
-                    <p class="hero-description">
-
-                        The ultimate destination for luxury tents, sophisticated decor materials, and bespoke event styling that leaves a lasting impression.
-
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#services" class="btn btn-hero btn-hero-primary">View Collections</a>
-
-                        <a href="#gallery" class="btn btn-hero btn-hero-secondary">Our Gallery</a>
-
-                    </div>
-
-                </div>
-
+        <!-- Hero Image Carousel -->
+        <section class="hero-carousel" aria-label="Featured showcase carousel">
+            <div class="hero-carousel-track">
+                <img src="assets/images/gallery/msr-tent-mart-hero-img.png" alt="MSR Tent Mart luxury event setup showcase" class="carousel-slide active" fetchpriority="high" width="1600" height="832">
+                <img src="assets/images/gallery/msr-tent-mart_sofa.jpeg" alt="MSR Tent Mart sofa collection setup" class="carousel-slide" loading="lazy" decoding="async" width="1600" height="900">
+                <img src="assets/images/gallery/msr-tent-mart_runner-mixed-colors.jpeg" alt="MSR Tent Mart decorative runners and fabrics" class="carousel-slide" loading="lazy" decoding="async" width="1600" height="900">
+                <img src="assets/images/gallery/msr-tent-mart_carnation.jpeg" alt="MSR Tent Mart carnation floral decorations" class="carousel-slide" loading="lazy" decoding="async" width="1600" height="900">
+                <img src="assets/images/gallery/msr-tent-mart_mate.jpeg" alt="MSR Tent Mart mate seating arrangement" class="carousel-slide" loading="lazy" decoding="async" width="1600" height="900">
             </div>
+            <button type="button" class="carousel-control carousel-prev" aria-label="Previous slide">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="carousel-control carousel-next" aria-label="Next slide">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="carousel-control carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                <i class="fas fa-pause" aria-hidden="true"></i>
+            </button>
+            <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+            </div>
+        </section>
 
+        <!-- Hero Intro Section (Below Carousel) -->
+        <section class="hero-intro-section">
+            <div class="container-max mx-auto px-responsive hero-intro-content">
+                <span class="hero-badge">Premium Event Solutions</span>
+                <h2 class="hero-title">
+                    Crafting Unforgettable <span class="accent">Event Spaces</span>
+                </h2>
+                <p class="hero-description">
+                    The ultimate destination for luxury tents, sophisticated decor materials, and bespoke event styling that leaves a lasting impression.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-hero btn-hero-primary">View Collections</a>
+                    <a href="#gallery" class="btn btn-hero btn-hero-secondary">Our Gallery</a>
+                </div>
+            </div>
         </section>
 
 
@@ -634,7 +643,7 @@
                 <div class="col-span-1 md:col-span-1">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
-                            <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart Logo" class="footer-brand-logo" />
+                            <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" class="footer-brand-logo" />
                         </div>
                         <h1>MSR TENT MART</h1>
                     </div>

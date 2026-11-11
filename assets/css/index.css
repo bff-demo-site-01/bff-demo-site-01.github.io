@@ -29,17 +29,19 @@ header {
 
 .nav-left, .nav-right {
     display: flex;
-    gap: 3.5rem;
+    gap: clamp(1rem, 2vw, 2.75rem);
     flex: 1;
     align-items: center;
 }
 
 .nav-left {
     justify-content: flex-start;
+    padding-right: 1.5rem;
 }
 
 .nav-right {
     justify-content: flex-end;
+    padding-left: 1.5rem;
 }
 
 /* Logo centered absolutely within the sticky bar */
@@ -48,24 +50,21 @@ header {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1030;
+    display: flex;
+    align-items: center;
 }
 
 .nav-logo img {
-    width: 80px;
-    height: 80px;
-    background-color: var(--color-white);
-    border: 3px solid var(--nav-accent);
-    border-radius: 50%;
+    height: 65px;
+    width: auto;
+    max-width: 160px;
     display: block;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    padding: 4px;
     object-fit: contain;
+    transition: transform 0.3s ease;
 }
 
 .nav-logo:hover img {
-    box-shadow: 0 8px 20px var(--nav-accent-shadow);
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 /* Navigation Links */
@@ -117,10 +116,14 @@ header {
     }
 
     .nav-logo img {
-        width: 60px;
-        height: 60px;
-        border: 2px solid var(--nav-accent);
-        padding: 4px;
+        height: 48px;
+        width: auto;
+        max-width: 125px;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
         object-fit: contain;
     }
 
@@ -201,6 +204,266 @@ header {
 
 
 
+
+/* ==========================================
+   HERO IMAGE CAROUSEL & INTRO SECTION (V8)
+   ========================================== */
+
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    height: 52vh;
+    min-height: 380px;
+    max-height: 580px;
+    background-color: var(--background-dark, #181111);
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 991.98px) {
+    .hero-carousel {
+        height: 40vh;
+        min-height: 280px;
+        max-height: 420px;
+    }
+}
+
+.hero-carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-slide {
+        transition: none !important;
+    }
+}
+
+/* Controls */
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: rgba(17, 24, 39, 0.5);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    padding: 0;
+}
+
+.carousel-control:hover {
+    background: rgba(128, 0, 0, 0.9);
+    border-color: var(--accent-gold);
+    color: #ffffff;
+}
+
+.carousel-control:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+}
+
+.carousel-prev {
+    left: 1.25rem;
+}
+
+.carousel-next {
+    right: 1.25rem;
+}
+
+.carousel-pause {
+    top: auto;
+    bottom: 1rem;
+    right: 1.25rem;
+    transform: none;
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+    background: rgba(17, 24, 39, 0.65);
+}
+
+.carousel-pause:hover {
+    background: rgba(128, 0, 0, 0.95);
+}
+
+/* Indicators */
+.carousel-indicators {
+    position: absolute;
+    bottom: 1.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.carousel-dot.active {
+    background: var(--accent-gold, #C5A059);
+    width: 26px;
+    border-radius: 9999px;
+    border-color: transparent;
+}
+
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+}
+
+/* Hero Intro Section (Text Below Carousel) */
+.hero-intro-section {
+    background-color: var(--color-white, #ffffff);
+    padding: 3.5rem 0 3rem;
+    border-bottom: 1px solid var(--border-light, #e5e7eb);
+    position: relative;
+    z-index: 10;
+}
+
+body.dark-mode .hero-intro-section {
+    background-color: var(--background-dark, #230f0f);
+    border-bottom-color: var(--border-dark, #374151);
+}
+
+.hero-intro-content {
+    max-width: 52rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.hero-intro-section .hero-badge {
+    display: inline-block;
+    background: var(--bg-gold-light, rgba(197, 160, 89, 0.2));
+    color: var(--accent-gold-text, #8A6D2F);
+    border: 1px solid var(--border-gold-light, rgba(197, 160, 89, 0.4));
+    padding: 0.35rem 1.15rem;
+    border-radius: var(--radius-full, 9999px);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: none;
+}
+
+body.dark-mode .hero-intro-section .hero-badge {
+    background: rgba(197, 160, 89, 0.15);
+    color: var(--accent-gold, #C5A059);
+    border-color: rgba(197, 160, 89, 0.3);
+}
+
+.hero-intro-section .hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    color: var(--text-light, #1f2937);
+    line-height: 1.25;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    text-shadow: none;
+    animation: none;
+}
+
+body.dark-mode .hero-intro-section .hero-title {
+    color: var(--text-dark, #f3f4f6);
+}
+
+.hero-intro-section .hero-title .accent {
+    color: var(--accent-gold-text, #8A6D2F);
+}
+
+body.dark-mode .hero-intro-section .hero-title .accent {
+    color: var(--accent-gold, #C5A059);
+}
+
+.hero-intro-section .hero-description {
+    font-size: 1.125rem;
+    color: var(--text-muted-light, #4b5563);
+    line-height: 1.65;
+    margin: 1.25rem auto 2rem;
+    max-width: 44rem;
+    text-shadow: none;
+    animation: none;
+}
+
+body.dark-mode .hero-intro-section .hero-description {
+    color: var(--text-muted-medium, #9ca3af);
+}
+
+.hero-intro-section .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+    animation: none;
+}
+
+.hero-intro-section .btn-hero-secondary {
+    background-color: transparent;
+    color: var(--primary-color, #800000);
+    border: 2px solid var(--primary-color, #800000);
+}
+
+.hero-intro-section .btn-hero-secondary:hover {
+    background-color: var(--primary-color, #800000);
+    color: #ffffff;
+}
+
+body.dark-mode .hero-intro-section .btn-hero-secondary {
+    color: var(--accent-gold, #C5A059);
+    border-color: var(--accent-gold, #C5A059);
+}
+
+body.dark-mode .hero-intro-section .btn-hero-secondary:hover {
+    background-color: var(--accent-gold, #C5A059);
+    color: var(--background-dark, #230f0f);
+}
 
 /* ==========================================
    HERO SECTION
@@ -961,22 +1224,23 @@ footer {
 
 .footer-brand-icon {
     display: flex;
-    height: 44px;
-    width: 44px;
+    height: auto;
+    width: auto;
     align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background-color: var(--color-white, #ffffff);
-    padding: 2px;
-    overflow: hidden;
+    justify-content: flex-start;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0;
+    overflow: visible;
     flex-shrink: 0;
 }
 
 .footer-brand-logo {
-    width: 100%;
-    height: 100%;
+    height: 48px;
+    width: auto;
+    max-width: 150px;
     object-fit: contain;
-    border-radius: 50%;
+    border-radius: 0;
     display: block;
 }
 

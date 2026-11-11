@@ -40,27 +40,52 @@
     <link rel="manifest" href="../assets/site.webmanifest">
     <meta name="theme-color" content="#800000">
 
+    <!-- Preload LCP Slide Image -->
+    <link rel="preload" as="image" href="../assets/images/products/bouquet/mf-bw-017.jpg" fetchpriority="high">
 </head>
 <body>
     <!-- Header will be loaded dynamically -->
     <div id="header-placeholder"></div>
 
     <main>
-        <!-- Category Header -->
-        <section class="hero-section" style="background-image: url('../assets/images/products/bouquet/mf-bw-017.jpg'); background-size: cover; background-position: center;">
-            <div class="hero-content">
-                <div>
-                    <span class="hero-badge">Premium Collection</span>
-                    <h2 class="hero-title">
-                        Bouquet <span class="accent">Collection</span>
-                    </h2>
-                    <p class="hero-description">
-                        Stunning floral bouquets and bowl centerpieces crafted for memorable events.
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="../products/index.html" class="btn btn-hero btn-hero-primary">All Products</a>
-                        <a href="../index.html" class="btn btn-hero btn-hero-secondary">Back to Home</a>
-                    </div>
+        <!-- Hero Image Carousel -->
+        <section class="hero-carousel" aria-label="Bouquet collection carousel">
+            <div class="hero-carousel-track">
+                <img src="../assets/images/products/bouquet/mf-bw-017.jpg" alt="MSR Tent Mart bouquet white MF_BW_017" class="carousel-slide active" fetchpriority="high" width="800" height="600">
+                <img src="../assets/images/products/bouquet/mf-bp-018.jpg" alt="MSR Tent Mart bouquet pink MF_BP_018" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
+                <img src="../assets/images/products/bouquet/mf-bwr-019.jpg" alt="MSR Tent Mart bouquet white red MF_BWR_019" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
+                <img src="../assets/images/products/bouquet/mf-bwp-020.jpg" alt="MSR Tent Mart bouquet white pink MF_BWP_020" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
+            </div>
+            <button type="button" class="carousel-control carousel-prev" aria-label="Previous slide">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="carousel-control carousel-next" aria-label="Next slide">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="carousel-control carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                <i class="fas fa-pause" aria-hidden="true"></i>
+            </button>
+            <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+            </div>
+        </section>
+
+        <!-- Hero Intro Section (Below Carousel) -->
+        <section class="hero-intro-section">
+            <div class="container-max mx-auto px-responsive hero-intro-content">
+                <span class="hero-badge">Premium Collection</span>
+                <h2 class="hero-title">
+                    Bouquet <span class="accent">Collection</span>
+                </h2>
+                <p class="hero-description">
+                    Stunning floral bouquets and bowl centerpieces crafted for memorable events.
+                </p>
+                <div class="hero-buttons">
+                    <a href="../products/index.html" class="btn btn-hero btn-hero-primary">All Products</a>
+                    <a href="../index.html" class="btn btn-hero btn-hero-secondary">Back to Home</a>
                 </div>
             </div>
         </section>

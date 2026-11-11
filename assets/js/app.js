@@ -722,6 +722,7 @@ async function loadComponents() {
         renderFooterCopyright();
         setActiveNavigation();
         initLazyBackgrounds();
+        initHeroCarousel();
         return;
     }
 
@@ -756,6 +757,7 @@ async function loadComponents() {
         renderFooterCopyright();
         setActiveNavigation();
         initLazyBackgrounds();
+        initHeroCarousel();
     } catch (error) {
         console.error('Error loading shared components:', error);
     }
@@ -809,4 +811,153 @@ function setActiveNavigation() {
             }
         }
     });
+}
+
+// ==========================================
+// 10. HERO IMAGE CAROUSEL ENGINE (V8)
+// ==========================================
+function initHeroCarousel() {
+    const carousels = document.querySelectorAll('.hero-carousel');
+    if (!carousels.length) return;
+
+    carousels.forEach(carousel => {
+        if (carousel.dataset.carouselInitialized === 'true') return;
+
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        if (slides.length <= 1) return;
+
+        carousel.dataset.carouselInitialized = 'true';
+
+        const dots = carousel.querySelectorAll('.carousel-dot');
+        const prevBtn = carousel.querySelector('.carousel-prev');
+        const nextBtn = carousel.querySelector('.carousel-next');
+        const pauseBtn = carousel.querySelector('.carousel-pause');
+
+        let currentIndex = 0;
+        slides.forEach((slide, idx) => {
+            if (slide.classList.contains('active')) {
+                currentIndex = idx;
+            }
+        });
+
+        let isUserPaused = false;
+        let isHovered = false;
+        let isFocused = false;
+        let timer = null;
+        const interval = 5000;
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function updateSlide(newIndex) {
+            slides[currentIndex].classList.remove('active');
+            if (dots[currentIndex]) {
+                dots[currentIndex].classList.remove('active');
+            }
+
+            currentIndex = (newIndex + slides.length) % slides.length;
+
+            slides[currentIndex].classList.add('active');
+            if (dots[currentIndex]) {
+                dots[currentIndex].classList.add('active');
+            }
+        }
+
+        function nextSlide() {
+            updateSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            updateSlide(currentIndex - 1);
+        }
+
+        function shouldRun() {
+            return !prefersReducedMotion && !isUserPaused && !isHovered && !isFocused;
+        }
+
+        function startTimer() {
+            stopTimer();
+            if (shouldRun()) {
+                timer = setInterval(nextSlide, interval);
+            }
+        }
+
+        function stopTimer() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                startTimer();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                startTimer();
+            });
+        }
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                updateSlide(idx);
+                startTimer();
+            });
+        });
+
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', () => {
+                isUserPaused = !isUserPaused;
+                pauseBtn.setAttribute('aria-pressed', isUserPaused ? 'true' : 'false');
+                pauseBtn.setAttribute('aria-label', isUserPaused ? 'Resume carousel autoplay' : 'Pause carousel autoplay');
+                const icon = pauseBtn.querySelector('i');
+                if (icon) {
+                    icon.className = isUserPaused ? 'fas fa-play' : 'fas fa-pause';
+                }
+                if (isUserPaused) {
+                    stopTimer();
+                } else {
+                    startTimer();
+                }
+            });
+        }
+
+        carousel.addEventListener('mouseenter', () => {
+            isHovered = true;
+            stopTimer();
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            isHovered = false;
+            startTimer();
+        });
+
+        carousel.addEventListener('focusin', () => {
+            isFocused = true;
+            stopTimer();
+        });
+
+        carousel.addEventListener('focusout', (e) => {
+            if (!carousel.contains(e.relatedTarget)) {
+                isFocused = false;
+                startTimer();
+            }
+        });
+
+        if (!prefersReducedMotion) {
+            startTimer();
+        }
+    });
+}
+
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHeroCarousel);
+    } else {
+        initHeroCarousel();
+    }
 }
