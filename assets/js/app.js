@@ -655,9 +655,17 @@ function getSharedContactBlockHtml(options = {}) {
                     <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
                 </a>
             </div>
-            <p class="fw-semibold text-secondary mb-0">
-                <i class="fas fa-phone-alt me-1 text-muted"></i> Direct WhatsApp: <a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link text-dark">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a>
-            </p>
+            <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 text-secondary fw-semibold mb-0">
+                <span><i class="fas fa-phone-alt me-1 text-muted"></i> Direct WhatsApp:</span>
+                <span class="d-inline-flex align-items-center gap-2">
+                    <a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link text-dark text-nowrap fw-bold">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
+                        <i class="far fa-copy" aria-hidden="true"></i>
+                        <span class="copy-btn-text">Copy</span>
+                    </button>
+                </span>
+            </div>
+            <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `
             <p class="mt-3 mb-0 text-muted">
                 <i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="text-decoration-underline text-dark">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a>
@@ -673,6 +681,71 @@ function renderSharedContactBlocks() {
         el.innerHTML = getSharedContactBlockHtml({ variant });
     });
 }
+
+function copyContactPhone(btn) {
+    if (!btn) return;
+    const phoneToCopy = btn.getAttribute('data-phone') || '+916384500051';
+    const originalHtml = btn.innerHTML;
+    const originalLabel = btn.getAttribute('aria-label') || 'Copy WhatsApp number';
+
+    function showFeedback(success, message) {
+        if (success) {
+            btn.classList.add('copied');
+            btn.classList.remove('btn-outline-secondary', 'copy-failed');
+            btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> <span class="copy-btn-text">Copied</span>';
+            btn.setAttribute('aria-label', 'Phone number copied to clipboard');
+        } else {
+            btn.classList.add('copy-failed');
+            btn.classList.remove('btn-outline-secondary', 'copied');
+            btn.innerHTML = '<i class="fas fa-exclamation-circle" aria-hidden="true"></i> <span class="copy-btn-text">Copy failed</span>';
+            btn.setAttribute('aria-label', 'Copy failed - long-press to copy');
+        }
+
+        const srLive = document.querySelector('.copy-status-sr');
+        if (srLive) {
+            srLive.textContent = message;
+        }
+
+        setTimeout(() => {
+            btn.className = 'btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2';
+            btn.innerHTML = originalHtml;
+            btn.setAttribute('aria-label', originalLabel);
+            if (srLive) srLive.textContent = '';
+        }, 2000);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(phoneToCopy)
+            .then(() => showFeedback(true, 'Phone number copied to clipboard'))
+            .catch(() => fallbackCopy());
+    } else {
+        fallbackCopy();
+    }
+
+    function fallbackCopy() {
+        try {
+            const textArea = document.createElement('textarea');
+            textArea.value = phoneToCopy;
+            textArea.style.position = 'fixed';
+            textArea.style.top = '-9999px';
+            textArea.style.left = '-9999px';
+            textArea.setAttribute('readonly', '');
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            const successful = document.execCommand('copy');
+            document.body.removeChild(textArea);
+            if (successful) {
+                showFeedback(true, 'Phone number copied to clipboard');
+            } else {
+                showFeedback(false, 'Copy failed - long-press to copy');
+            }
+        } catch (err) {
+            showFeedback(false, 'Copy failed - long-press to copy');
+        }
+    }
+}
+window.copyContactPhone = copyContactPhone;
 
 function renderFooterSocial() {
     document.querySelectorAll('.footer-social').forEach(container => {
