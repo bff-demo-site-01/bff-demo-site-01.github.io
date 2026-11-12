@@ -51,27 +51,44 @@
         <!-- Hero Image Carousel -->
         <section class="hero-carousel" aria-label="Mate collection carousel">
             <div class="hero-carousel-track">
-                <img src="../assets/images/products/mate/mm-gy-001.jpg" alt="MSR Tent Mart mate grey MM_GY_001" class="carousel-slide active" fetchpriority="high" width="800" height="600">
-                <img src="../assets/images/products/mate/mate-02.jpeg" alt="MSR Tent Mart traditional mate setup" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/mate/mm-gd-005.jpg" alt="MSR Tent Mart mate golden MM_GD_005" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/mate/mm-rd4-013.jpg" alt="MSR Tent Mart mate red MM_RD4_013" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/mate/mate-07.jpeg" alt="MSR Tent Mart patterned mate collection" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-gy-001.webp">
+                    <img src="../assets/images/products/mate/mm-gy-001.jpg" alt="MSR Tent Mart mate grey MM_GY_001" fetchpriority="high" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mate-02.webp">
+                    <img src="../assets/images/products/mate/mate-02.jpeg" alt="MSR Tent Mart traditional mate setup" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-gd-005.webp">
+                    <img src="../assets/images/products/mate/mm-gd-005.jpg" alt="MSR Tent Mart mate golden MM_GD_005" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-rd4-013.webp">
+                    <img src="../assets/images/products/mate/mm-rd4-013.jpg" alt="MSR Tent Mart mate red MM_RD4_013" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mate-07.webp">
+                    <img src="../assets/images/products/mate/mate-07.jpeg" alt="MSR Tent Mart patterned mate collection" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
             </div>
-            <button type="button" class="carousel-control carousel-prev" aria-label="Previous slide">
-                <i class="fas fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-next" aria-label="Next slide">
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
-                <i class="fas fa-pause" aria-hidden="true"></i>
-            </button>
-            <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
-                <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
             </div>
         </section>
 
@@ -79,9 +96,9 @@
         <section class="hero-intro-section">
             <div class="container-max mx-auto px-responsive hero-intro-content">
                 <span class="hero-badge">Premium Collection</span>
-                <h2 class="hero-title">
+                <h1 class="hero-title">
                     Mate <span class="accent">Collection</span>
-                </h2>
+                </h1>
                 <p class="hero-description">
                     Traditional and modern mate collections for cultural celebrations and wedding seating.
                 </p>

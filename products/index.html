@@ -51,27 +51,44 @@
         <!-- Hero Image Carousel -->
         <section class="hero-carousel" aria-label="Products showcase carousel">
             <div class="hero-carousel-track">
-                <img src="../assets/images/products/sofa/ms-w1-001.jpg" alt="MSR Tent Mart sofa collection" class="carousel-slide active" fetchpriority="high" width="800" height="600">
-                <img src="../assets/images/products/flower/mf-pr-001.jpg" alt="MSR Tent Mart flower decor collection" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/bouquet/mf-bw-017.jpg" alt="MSR Tent Mart bouquet collection" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/mate/mm-gy-001.jpg" alt="MSR Tent Mart mate seating collection" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/screen/ms-w-001.jpg" alt="MSR Tent Mart screen backdrop collection" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-w1-001-480w.webp 480w, ../assets/images/products/sofa/ms-w1-001-768w.webp 768w, ../assets/images/products/sofa/ms-w1-001.webp 1000w" sizes="(max-width: 768px) 100vw, 1000px">
+                    <img src="../assets/images/products/sofa/ms-w1-001.jpg" alt="MSR Tent Mart sofa collection" fetchpriority="high" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/flower/mf-pr-001-480w.webp 480w, ../assets/images/products/flower/mf-pr-001-768w.webp 768w, ../assets/images/products/flower/mf-pr-001.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="../assets/images/products/flower/mf-pr-001.jpg" alt="MSR Tent Mart flower decor collection" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/bouquet/mf-bw-017-480w.webp 480w, ../assets/images/products/bouquet/mf-bw-017-768w.webp 768w, ../assets/images/products/bouquet/mf-bw-017.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="../assets/images/products/bouquet/mf-bw-017.jpg" alt="MSR Tent Mart bouquet collection" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-gy-001.webp">
+                    <img src="../assets/images/products/mate/mm-gy-001.jpg" alt="MSR Tent Mart mate seating collection" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/screen/ms-w-001-480w.webp 480w, ../assets/images/products/screen/ms-w-001.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="../assets/images/products/screen/ms-w-001.jpg" alt="MSR Tent Mart screen backdrop collection" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
             </div>
-            <button type="button" class="carousel-control carousel-prev" aria-label="Previous slide">
-                <i class="fas fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-next" aria-label="Next slide">
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
-                <i class="fas fa-pause" aria-hidden="true"></i>
-            </button>
-            <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
-                <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
             </div>
         </section>
 
@@ -79,9 +96,9 @@
         <section class="hero-intro-section">
             <div class="container-max mx-auto px-responsive hero-intro-content">
                 <span class="hero-badge">Complete Collection</span>
-                <h2 class="hero-title">
+                <h1 class="hero-title">
                     Our <span class="accent">Products</span>
-                </h2>
+                </h1>
                 <p class="hero-description">
                     Explore our complete range of premium event materials and decoration items. From elegant seating to beautiful floral arrangements, find everything you need for your special occasions.
                 </p>

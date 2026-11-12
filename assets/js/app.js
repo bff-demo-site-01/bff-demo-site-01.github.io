@@ -66,8 +66,59 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// 3. CATALOGUE DATA ACCESS
+// 3. CATALOGUE DATA & IMAGE MANIFEST ACCESS
 // ==========================================
+let _imageManifestCache = null;
+
+async function fetchImageManifest() {
+    if (_imageManifestCache) return _imageManifestCache;
+    const manifestUrl = resolveAssetPath('assets/json/image-manifest.json');
+    try {
+        const response = await fetch(manifestUrl);
+        if (!response.ok) {
+            console.warn(`HTTP ${response.status} fetching image manifest; falling back to direct image paths`);
+            return null;
+        }
+        _imageManifestCache = await response.json();
+        return _imageManifestCache;
+    } catch (err) {
+        console.warn('Failed to load image manifest, using direct image paths:', err);
+        return null;
+    }
+}
+
+function renderPictureOrImg(rawPath, altText, extraAttrs = '', isGroup = false, productCode = '') {
+    if (!rawPath) return '';
+    const cleanKey = rawPath.replace(/^(\.\.\/|\.\/|\/)/, '');
+    const basePath = getBasePath();
+    const groupStyle = isGroup ? ' style="opacity: 0.9;"' : '';
+    const errorAttr = productCode ? ` onerror="handleProductImageError(this, '${escapeHtml(productCode)}')"` : '';
+
+    if (_imageManifestCache && _imageManifestCache.images && _imageManifestCache.images[cleanKey]) {
+        const entry = _imageManifestCache.images[cleanKey];
+        if (entry.webp) {
+            const origSrc = basePath + (entry.original || cleanKey);
+            const webpSrc = basePath + entry.webp;
+            if (entry.responsive && entry.responsive.length > 0) {
+                const webpSrcset = entry.responsive.map(r => `${basePath}${r.webp} ${r.width}w`).concat(`${webpSrc} ${entry.width}w`).join(', ');
+                const origSrcset = entry.responsive.filter(r => r.jpg).map(r => `${basePath}${r.jpg} ${r.width}w`).concat(`${origSrc} ${entry.width}w`).join(', ');
+                const sizes = '(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw';
+                return `<picture>
+                    <source type="image/webp" srcset="${escapeHtml(webpSrcset)}" sizes="${sizes}">
+                    <img src="${escapeHtml(origSrc)}" srcset="${escapeHtml(origSrcset)}" sizes="${sizes}" alt="${escapeHtml(altText)}" ${extraAttrs}${groupStyle}${errorAttr}>
+                </picture>`;
+            }
+            return `<picture>
+                <source type="image/webp" srcset="${escapeHtml(webpSrc)}">
+                <img src="${escapeHtml(origSrc)}" alt="${escapeHtml(altText)}" ${extraAttrs}${groupStyle}${errorAttr}>
+            </picture>`;
+        }
+    }
+
+    const resolved = resolveAssetPath(rawPath);
+    return `<img src="${escapeHtml(resolved)}" alt="${escapeHtml(altText)}" ${extraAttrs}${groupStyle}${errorAttr}>`;
+}
+
 async function fetchCatalogueData() {
     if (_catalogueCache) return _catalogueCache;
     const jsonUrl = resolveAssetPath(CATALOGUE_CONFIG.catalogueJsonPath);
@@ -277,21 +328,10 @@ function renderProductCard(product, category) {
 
     let imgBlock = '';
     if (hasImage) {
-        imgBlock = `
-            <img src="${escapeHtml(resolvedImg)}" 
-                 alt="${escapeHtml(product.altText || product.name)}" 
-                 loading="lazy" 
-                 decoding="async" 
-                 onerror="handleProductImageError(this, '${escapeHtml(product.code)}')" />
-        `;
+        imgBlock = renderPictureOrImg(product.image, product.altText || product.name, 'loading="lazy" decoding="async"', false, product.code);
     } else if (isGroup && resolvedImg) {
         imgBlock = `
-            <img src="${escapeHtml(resolvedImg)}" 
-                 alt="${escapeHtml(product.altText || product.name)}" 
-                 loading="lazy" 
-                 decoding="async" 
-                 style="opacity: 0.9;"
-                 onerror="handleProductImageError(this, '${escapeHtml(product.code)}')" />
+            ${renderPictureOrImg(product.groupImage, product.altText || product.name, 'loading="lazy" decoding="async"', true, product.code)}
             <span class="product-group-badge" title="Referenced in collection swatch poster">Group Swatch</span>
         `;
     } else {
@@ -359,7 +399,7 @@ function renderProductCard(product, category) {
 // ==========================================
 async function initCategoryPage(categoryId) {
     try {
-        const data = await fetchCatalogueData();
+        const [data] = await Promise.all([fetchCatalogueData(), fetchImageManifest().catch(() => null)]);
         const category = data.categories.find(c => c.id.toLowerCase() === categoryId.toLowerCase());
         if (!category) {
             console.error('Unknown category ID:', categoryId);
@@ -439,7 +479,7 @@ async function initCategoryPage(categoryId) {
 // ==========================================
 async function initAllProductsPage() {
     try {
-        const data = await fetchCatalogueData();
+        const [data] = await Promise.all([fetchCatalogueData(), fetchImageManifest().catch(() => null)]);
         const container = document.getElementById('products-container');
         if (!container) return;
 

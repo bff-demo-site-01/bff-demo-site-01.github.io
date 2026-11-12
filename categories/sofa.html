@@ -51,27 +51,44 @@
         <!-- Hero Image Carousel -->
         <section class="hero-carousel" aria-label="Sofa collection carousel">
             <div class="hero-carousel-track">
-                <img src="../assets/images/products/sofa/ms-w1-001.jpg" alt="MSR Tent Mart sofa white MS_W1_001" class="carousel-slide active" fetchpriority="high" width="800" height="600">
-                <img src="../assets/images/products/sofa/sofa-01.jpeg" alt="MSR Tent Mart premium sofa setup" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/sofa/ms-yw-002.jpg" alt="MSR Tent Mart sofa yellow white MS_YW_002" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/sofa/ms-gy-003.jpg" alt="MSR Tent Mart sofa golden yellow MS_GY_003" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
-                <img src="../assets/images/products/sofa/ms-mn-004.jpg" alt="MSR Tent Mart sofa maroon MS_MN_004" class="carousel-slide" loading="lazy" decoding="async" width="800" height="600">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-w1-001-480w.webp 480w, ../assets/images/products/sofa/ms-w1-001-768w.webp 768w, ../assets/images/products/sofa/ms-w1-001.webp 1000w" sizes="(max-width: 768px) 100vw, 1000px">
+                    <img src="../assets/images/products/sofa/ms-w1-001.jpg" alt="MSR Tent Mart sofa white MS_W1_001" fetchpriority="high" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/sofa-01-480w.webp 480w, ../assets/images/products/sofa/sofa-01-768w.webp 768w, ../assets/images/products/sofa/sofa-01.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="../assets/images/products/sofa/sofa-01.jpeg" alt="MSR Tent Mart premium sofa setup" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-yw-002.webp">
+                    <img src="../assets/images/products/sofa/ms-yw-002.jpg" alt="MSR Tent Mart sofa yellow white MS_YW_002" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-gy-003.webp">
+                    <img src="../assets/images/products/sofa/ms-gy-003.jpg" alt="MSR Tent Mart sofa golden yellow MS_GY_003" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-mn-004.webp">
+                    <img src="../assets/images/products/sofa/ms-mn-004.jpg" alt="MSR Tent Mart sofa maroon MS_MN_004" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
             </div>
-            <button type="button" class="carousel-control carousel-prev" aria-label="Previous slide">
-                <i class="fas fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-next" aria-label="Next slide">
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
-                <i class="fas fa-pause" aria-hidden="true"></i>
-            </button>
-            <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
-                <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
             </div>
         </section>
 
@@ -79,9 +96,9 @@
         <section class="hero-intro-section">
             <div class="container-max mx-auto px-responsive hero-intro-content">
                 <span class="hero-badge">Premium Collection</span>
-                <h2 class="hero-title">
+                <h1 class="hero-title">
                     Sofa <span class="accent">Collection</span>
-                </h2>
+                </h1>
                 <p class="hero-description">
                     Exquisite range of premium sofa sets designed for elegant seating arrangements in weddings, corporate events, and special occasions.
                 </p>

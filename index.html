@@ -60,8 +60,8 @@
     <link rel="manifest" href="assets/site.webmanifest">
     <meta name="theme-color" content="#800000">
 
-    <!-- Preload LCP Slide Image -->
-    <link rel="preload" as="image" href="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" fetchpriority="high" type="image/webp">
+    <!-- Preload LCP Slide Image with Responsive Candidates -->
+    <link rel="preload" as="image" href="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" imagesrcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" imagesizes="(max-width: 768px) 100vw, 1200px" fetchpriority="high" type="image/webp">
 </head>
 
 <body>
@@ -108,7 +108,7 @@
 
             <!-- Mobile only -->
 
-            <button class="hamburger d-lg-none" aria-label="Toggle menu" type="button" onclick="document.getElementById('main-nav').classList.toggle('open')">
+            <button class="hamburger d-lg-none" aria-label="Toggle navigation" type="button" onclick="document.getElementById('main-nav').classList.toggle('open')">
 
                 <span></span><span></span><span></span>
 
@@ -125,21 +125,44 @@
         <!-- Hero Image Carousel -->
         <section class="hero-carousel" aria-label="Featured showcase carousel">
             <div class="hero-carousel-track">
-                <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" alt="MSR Tent Mart luxury event setup showcase" class="carousel-slide active" fetchpriority="high" width="1200" height="1200">
-                <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp" alt="MSR Tent Mart red and white rose floral decoration backdrop" class="carousel-slide" loading="lazy" decoding="async" width="810" height="1080">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" sizes="(max-width: 768px) 100vw, 1200px">
+                    <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" alt="MSR Tent Mart luxury event setup showcase" fetchpriority="high" width="1200" height="1200">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp 810w" sizes="(max-width: 768px) 100vw, 810px">
+                    <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp" alt="MSR Tent Mart red and white rose floral decoration backdrop" loading="lazy" decoding="async" width="810" height="1080">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="assets/images/products/sofa/sofa-01-480w.webp 480w, assets/images/products/sofa/sofa-01-768w.webp 768w, assets/images/products/sofa/sofa-01.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/sofa/sofa-01.jpeg" alt="MSR Tent Mart premium wedding and event sofa seating setup" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="assets/images/products/flower/mf-pr-001-480w.webp 480w, assets/images/products/flower/mf-pr-001-768w.webp 768w, assets/images/products/flower/mf-pr-001.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/flower/mf-pr-001.jpg" alt="MSR Tent Mart elegant pink rose floral decoration runner" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="assets/images/products/bouquet/mf-bw-017-480w.webp 480w, assets/images/products/bouquet/mf-bw-017-768w.webp 768w, assets/images/products/bouquet/mf-bw-017.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/bouquet/mf-bw-017.jpg" alt="MSR Tent Mart white rose bouquet centerpiece arrangement" loading="lazy" decoding="async" width="800" height="600">
+                </picture>
             </div>
-            <button type="button" class="carousel-control carousel-prev" aria-label="Previous slide">
-                <i class="fas fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-next" aria-label="Next slide">
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="carousel-control carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
-                <i class="fas fa-pause" aria-hidden="true"></i>
-            </button>
-            <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
-                <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
-                <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
             </div>
         </section>
 
@@ -147,9 +170,9 @@
         <section class="hero-intro-section">
             <div class="container-max mx-auto px-responsive hero-intro-content">
                 <span class="hero-badge">Premium Event Solutions</span>
-                <h2 class="hero-title">
+                <h1 class="hero-title">
                     Crafting Unforgettable <span class="accent">Event Spaces</span>
-                </h2>
+                </h1>
                 <p class="hero-description">
                     The ultimate destination for luxury tents, sophisticated decor materials, and bespoke event styling that leaves a lasting impression.
                 </p>
@@ -367,7 +390,10 @@
                     <div class="col-12 col-lg-6">
 
                         <div class="experience-image">
-                            <img src="assets/images/products/sofa/ms-w1-001.jpg" alt="MSR Tent Mart premium event setup with elegant sofa seating" class="experience-img" loading="lazy" decoding="async" width="800" height="600">
+                            <picture>
+                                <source type="image/webp" srcset="assets/images/products/sofa/ms-w1-001-480w.webp 480w, assets/images/products/sofa/ms-w1-001-768w.webp 768w, assets/images/products/sofa/ms-w1-001.webp 1000w" sizes="(max-width: 991px) 100vw, 50vw">
+                                <img src="assets/images/products/sofa/ms-w1-001.jpg" srcset="assets/images/products/sofa/ms-w1-001-480w.jpg 480w, assets/images/products/sofa/ms-w1-001-768w.jpg 768w, assets/images/products/sofa/ms-w1-001.jpg 1000w" sizes="(max-width: 991px) 100vw, 50vw" alt="MSR Tent Mart premium event setup with elegant sofa seating" class="experience-img" loading="lazy" decoding="async" width="800" height="600">
+                            </picture>
                             <div class="experience-badge">
 
                                 <div class="experience-badge-content">
@@ -638,7 +664,7 @@
                         <div class="footer-brand-icon">
                             <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" class="footer-brand-logo" />
                         </div>
-                        <h1>MSR TENT MART</h1>
+                        <div class="footer-brand-title">MSR TENT MART</div>
                     </div>
                     <p class="footer-description">
                         Setting the standard for premium event materials and tent solutions. Making every celebration extraordinary.

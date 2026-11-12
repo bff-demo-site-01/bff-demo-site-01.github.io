@@ -1,0 +1,1412 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "generatedAt": "2026-11-12T18:48:33.724269+00:00",
+    "totalImages": 135,
+    "skippedCount": 1
+  },
+  "images": {
+    "assets/images/gallery/msr-tent-mart-hero-img-opt.jpg": {
+      "original": "assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1200,
+      "originalBytes": 193876,
+      "webp": "assets/images/gallery/msr-tent-mart-hero-img-opt.webp",
+      "webpBytes": 125070,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 480,
+          "webp": "assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp",
+          "webpBytes": 38238,
+          "jpg": "assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg",
+          "jpgBytes": 50400
+        },
+        {
+          "width": 768,
+          "height": 768,
+          "webp": "assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp",
+          "webpBytes": 68788,
+          "jpg": "assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg",
+          "jpgBytes": 103373
+        }
+      ]
+    },
+    "assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg": {
+      "original": "assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg",
+      "format": "JPEG",
+      "width": 810,
+      "height": 1080,
+      "originalBytes": 212552,
+      "webp": "assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp",
+      "webpBytes": 199808,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 640,
+          "webp": "assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp",
+          "webpBytes": 96244,
+          "jpg": "assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.jpg",
+          "jpgBytes": 100610
+        }
+      ]
+    },
+    "assets/images/gallery/msr-tent-mart-white-red-rose.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart-white-red-rose.jpeg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "originalBytes": 493371,
+      "webp": "assets/images/gallery/msr-tent-mart-white-red-rose.webp",
+      "webpBytes": 468896,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 640,
+          "webp": "assets/images/gallery/msr-tent-mart-white-red-rose-480w.webp",
+          "webpBytes": 96948,
+          "jpg": "assets/images/gallery/msr-tent-mart-white-red-rose-480w.jpg",
+          "jpgBytes": 100618
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "webp": "assets/images/gallery/msr-tent-mart-white-red-rose-768w.webp",
+          "webpBytes": 228144,
+          "jpg": "assets/images/gallery/msr-tent-mart-white-red-rose-768w.jpg",
+          "jpgBytes": 242885
+        }
+      ]
+    },
+    "assets/images/gallery/msr-tent-mart_big-mums.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_big-mums.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 339894,
+      "webp": "assets/images/gallery/msr-tent-mart_big-mums.webp",
+      "webpBytes": 184658
+    },
+    "assets/images/gallery/msr-tent-mart_carnation.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_carnation.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 225270,
+      "webp": "assets/images/gallery/msr-tent-mart_carnation.webp",
+      "webpBytes": 92752
+    },
+    "assets/images/gallery/msr-tent-mart_floral-foam.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_floral-foam.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 215649,
+      "webp": "assets/images/gallery/msr-tent-mart_floral-foam.webp",
+      "webpBytes": 88544
+    },
+    "assets/images/gallery/msr-tent-mart_mate-2.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_mate-2.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 280720,
+      "webp": "assets/images/gallery/msr-tent-mart_mate-2.webp",
+      "webpBytes": 129018
+    },
+    "assets/images/gallery/msr-tent-mart_mate-pink.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_mate-pink.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 304884,
+      "webp": "assets/images/gallery/msr-tent-mart_mate-pink.webp",
+      "webpBytes": 148330
+    },
+    "assets/images/gallery/msr-tent-mart_mate.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_mate.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 277700,
+      "webp": "assets/images/gallery/msr-tent-mart_mate.webp",
+      "webpBytes": 120908
+    },
+    "assets/images/gallery/msr-tent-mart_runner-mixed-colors-2.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-mixed-colors-2.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 237093,
+      "webp": "assets/images/gallery/msr-tent-mart_runner-mixed-colors-2.webp",
+      "webpBytes": 111008
+    },
+    "assets/images/gallery/msr-tent-mart_runner-mixed-colors.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-mixed-colors.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 238849,
+      "webp": "assets/images/gallery/msr-tent-mart_runner-mixed-colors.webp",
+      "webpBytes": 113176
+    },
+    "assets/images/gallery/msr-tent-mart_runner-pink.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-pink.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 203163,
+      "webp": "assets/images/gallery/msr-tent-mart_runner-pink.webp",
+      "webpBytes": 91944
+    },
+    "assets/images/gallery/msr-tent-mart_runner-white-maroon.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-white-maroon.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 215727,
+      "webp": "assets/images/gallery/msr-tent-mart_runner-white-maroon.webp",
+      "webpBytes": 98896
+    },
+    "assets/images/gallery/msr-tent-mart_runner-white-pink-2.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-white-pink-2.jpeg",
+      "format": "JPEG",
+      "width": 792,
+      "height": 1600,
+      "originalBytes": 339707,
+      "webp": null
+    },
+    "assets/images/gallery/msr-tent-mart_runner-white-yellow.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-white-yellow.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 251700,
+      "webp": "assets/images/gallery/msr-tent-mart_runner-white-yellow.webp",
+      "webpBytes": 117006
+    },
+    "assets/images/gallery/msr-tent-mart_runner-white.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_runner-white.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 229550,
+      "webp": "assets/images/gallery/msr-tent-mart_runner-white.webp",
+      "webpBytes": 108774
+    },
+    "assets/images/gallery/msr-tent-mart_sofa.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_sofa.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 199193,
+      "webp": "assets/images/gallery/msr-tent-mart_sofa.webp",
+      "webpBytes": 84556
+    },
+    "assets/images/gallery/msr-tent-mart_table-color-cloths.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_table-color-cloths.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 223855,
+      "webp": "assets/images/gallery/msr-tent-mart_table-color-cloths.webp",
+      "webpBytes": 90230
+    },
+    "assets/images/gallery/msr-tent-mart_top-color-cloths.jpeg": {
+      "original": "assets/images/gallery/msr-tent-mart_top-color-cloths.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 359085,
+      "webp": "assets/images/gallery/msr-tent-mart_top-color-cloths.webp",
+      "webpBytes": 178572
+    },
+    "assets/images/products/bouquet-white-mf-bw-017.jpg": {
+      "original": "assets/images/products/bouquet-white-mf-bw-017.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 667,
+      "originalBytes": 134702,
+      "webp": "assets/images/products/bouquet-white-mf-bw-017.webp",
+      "webpBytes": 88234
+    },
+    "assets/images/products/bouquet/mf-bp-018.jpg": {
+      "original": "assets/images/products/bouquet/mf-bp-018.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 667,
+      "originalBytes": 134208,
+      "webp": "assets/images/products/bouquet/mf-bp-018.webp",
+      "webpBytes": 84634
+    },
+    "assets/images/products/bouquet/mf-bw-017.jpg": {
+      "original": "assets/images/products/bouquet/mf-bw-017.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 667,
+      "originalBytes": 135120,
+      "webp": "assets/images/products/bouquet/mf-bw-017.webp",
+      "webpBytes": 87752,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 320,
+          "webp": "assets/images/products/bouquet/mf-bw-017-480w.webp",
+          "webpBytes": 28112,
+          "jpg": "assets/images/products/bouquet/mf-bw-017-480w.jpg",
+          "jpgBytes": 35845
+        },
+        {
+          "width": 768,
+          "height": 512,
+          "webp": "assets/images/products/bouquet/mf-bw-017-768w.webp",
+          "webpBytes": 55376,
+          "jpg": "assets/images/products/bouquet/mf-bw-017-768w.jpg",
+          "jpgBytes": 76167
+        }
+      ]
+    },
+    "assets/images/products/bouquet/mf-bwp-020.jpg": {
+      "original": "assets/images/products/bouquet/mf-bwp-020.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 667,
+      "originalBytes": 125000,
+      "webp": "assets/images/products/bouquet/mf-bwp-020.webp",
+      "webpBytes": 78064
+    },
+    "assets/images/products/bouquet/mf-bwr-019.jpg": {
+      "original": "assets/images/products/bouquet/mf-bwr-019.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 667,
+      "originalBytes": 125561,
+      "webp": "assets/images/products/bouquet/mf-bwr-019.webp",
+      "webpBytes": 78258
+    },
+    "assets/images/products/carnation-pink-mc-pk-001.jpg": {
+      "original": "assets/images/products/carnation-pink-mc-pk-001.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1000,
+      "originalBytes": 140452,
+      "webp": "assets/images/products/carnation-pink-mc-pk-001.webp",
+      "webpBytes": 80110
+    },
+    "assets/images/products/carnation/carnation-group.jpg": {
+      "original": "assets/images/products/carnation/carnation-group.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1000,
+      "originalBytes": 140737,
+      "webp": "assets/images/products/carnation/carnation-group.webp",
+      "webpBytes": 80044,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 480,
+          "webp": "assets/images/products/carnation/carnation-group-480w.webp",
+          "webpBytes": 26646,
+          "jpg": "assets/images/products/carnation/carnation-group-480w.jpg",
+          "jpgBytes": 38640
+        },
+        {
+          "width": 768,
+          "height": 768,
+          "webp": "assets/images/products/carnation/carnation-group-768w.webp",
+          "webpBytes": 49950,
+          "jpg": "assets/images/products/carnation/carnation-group-768w.jpg",
+          "jpgBytes": 79492
+        }
+      ]
+    },
+    "assets/images/products/flower-pink-rose-mf-pr-001.jpg": {
+      "original": "assets/images/products/flower-pink-rose-mf-pr-001.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 449,
+      "originalBytes": 114771,
+      "webp": "assets/images/products/flower-pink-rose-mf-pr-001.webp",
+      "webpBytes": 80130
+    },
+    "assets/images/products/flower/mf-be-007.jpg": {
+      "original": "assets/images/products/flower/mf-be-007.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 140666,
+      "webp": "assets/images/products/flower/mf-be-007.webp",
+      "webpBytes": 92020
+    },
+    "assets/images/products/flower/mf-gn-016.jpg": {
+      "original": "assets/images/products/flower/mf-gn-016.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 122862,
+      "webp": "assets/images/products/flower/mf-gn-016.webp",
+      "webpBytes": 75156
+    },
+    "assets/images/products/flower/mf-lr-005.jpg": {
+      "original": "assets/images/products/flower/mf-lr-005.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 122594,
+      "webp": "assets/images/products/flower/mf-lr-005.webp",
+      "webpBytes": 75918
+    },
+    "assets/images/products/flower/mf-ph-004.jpg": {
+      "original": "assets/images/products/flower/mf-ph-004.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 102775,
+      "webp": "assets/images/products/flower/mf-ph-004.webp",
+      "webpBytes": 57126
+    },
+    "assets/images/products/flower/mf-pk-015.jpg": {
+      "original": "assets/images/products/flower/mf-pk-015.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 136928,
+      "webp": "assets/images/products/flower/mf-pk-015.webp",
+      "webpBytes": 88748
+    },
+    "assets/images/products/flower/mf-pr-001.jpg": {
+      "original": "assets/images/products/flower/mf-pr-001.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 449,
+      "originalBytes": 115145,
+      "webp": "assets/images/products/flower/mf-pr-001.webp",
+      "webpBytes": 80296,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 215,
+          "webp": "assets/images/products/flower/mf-pr-001-480w.webp",
+          "webpBytes": 23532,
+          "jpg": "assets/images/products/flower/mf-pr-001-480w.jpg",
+          "jpgBytes": 28815
+        },
+        {
+          "width": 768,
+          "height": 344,
+          "webp": "assets/images/products/flower/mf-pr-001-768w.webp",
+          "webpBytes": 48646,
+          "jpg": "assets/images/products/flower/mf-pr-001-768w.jpg",
+          "jpgBytes": 62632
+        }
+      ]
+    },
+    "assets/images/products/flower/mf-pwr1-012.jpg": {
+      "original": "assets/images/products/flower/mf-pwr1-012.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 590,
+      "originalBytes": 146313,
+      "webp": "assets/images/products/flower/mf-pwr1-012.webp",
+      "webpBytes": 98238
+    },
+    "assets/images/products/flower/mf-pwr2-013.jpg": {
+      "original": "assets/images/products/flower/mf-pwr2-013.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 602,
+      "originalBytes": 156228,
+      "webp": "assets/images/products/flower/mf-pwr2-013.webp",
+      "webpBytes": 109896
+    },
+    "assets/images/products/flower/mf-r-003.jpg": {
+      "original": "assets/images/products/flower/mf-r-003.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 479,
+      "originalBytes": 131721,
+      "webp": "assets/images/products/flower/mf-r-003.webp",
+      "webpBytes": 93760
+    },
+    "assets/images/products/flower/mf-rd-008.jpg": {
+      "original": "assets/images/products/flower/mf-rd-008.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 137167,
+      "webp": "assets/images/products/flower/mf-rd-008.webp",
+      "webpBytes": 84884
+    },
+    "assets/images/products/flower/mf-w-010.jpg": {
+      "original": "assets/images/products/flower/mf-w-010.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 549,
+      "originalBytes": 138709,
+      "webp": "assets/images/products/flower/mf-w-010.webp",
+      "webpBytes": 93016
+    },
+    "assets/images/products/flower/mf-w-014.jpg": {
+      "original": "assets/images/products/flower/mf-w-014.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 620,
+      "originalBytes": 133364,
+      "webp": "assets/images/products/flower/mf-w-014.webp",
+      "webpBytes": 86520
+    },
+    "assets/images/products/flower/mf-we-006.jpg": {
+      "original": "assets/images/products/flower/mf-we-006.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 110314,
+      "webp": "assets/images/products/flower/mf-we-006.webp",
+      "webpBytes": 64200
+    },
+    "assets/images/products/flower/mf-wr-002.jpg": {
+      "original": "assets/images/products/flower/mf-wr-002.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 106358,
+      "webp": "assets/images/products/flower/mf-wr-002.webp",
+      "webpBytes": 64222
+    },
+    "assets/images/products/flower/mf-wr-011.jpg": {
+      "original": "assets/images/products/flower/mf-wr-011.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 563,
+      "originalBytes": 135358,
+      "webp": "assets/images/products/flower/mf-wr-011.webp",
+      "webpBytes": 89314
+    },
+    "assets/images/products/flower/mf-yw-009.jpg": {
+      "original": "assets/images/products/flower/mf-yw-009.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 163437,
+      "webp": "assets/images/products/flower/mf-yw-009.webp",
+      "webpBytes": 108086
+    },
+    "assets/images/products/mate-5223-grey-mm-gy-001.jpg": {
+      "original": "assets/images/products/mate-5223-grey-mm-gy-001.jpg",
+      "format": "JPEG",
+      "width": 652,
+      "height": 1000,
+      "originalBytes": 102196,
+      "webp": "assets/images/products/mate-5223-grey-mm-gy-001.webp",
+      "webpBytes": 55850
+    },
+    "assets/images/products/mate/mate-01.jpeg": {
+      "original": "assets/images/products/mate/mate-01.jpeg",
+      "format": "JPEG",
+      "width": 1043,
+      "height": 1600,
+      "originalBytes": 295509,
+      "webp": "assets/images/products/mate/mate-01.webp",
+      "webpBytes": 100330
+    },
+    "assets/images/products/mate/mate-02.jpeg": {
+      "original": "assets/images/products/mate/mate-02.jpeg",
+      "format": "JPEG",
+      "width": 963,
+      "height": 1280,
+      "originalBytes": 139609,
+      "webp": "assets/images/products/mate/mate-02.webp",
+      "webpBytes": 97130
+    },
+    "assets/images/products/mate/mate-03.jpeg": {
+      "original": "assets/images/products/mate/mate-03.jpeg",
+      "format": "JPEG",
+      "width": 786,
+      "height": 1600,
+      "originalBytes": 830753,
+      "webp": "assets/images/products/mate/mate-03.webp",
+      "webpBytes": 501488
+    },
+    "assets/images/products/mate/mate-04.jpeg": {
+      "original": "assets/images/products/mate/mate-04.jpeg",
+      "format": "JPEG",
+      "width": 1416,
+      "height": 1600,
+      "originalBytes": 991212,
+      "webp": "assets/images/products/mate/mate-04.webp",
+      "webpBytes": 493822
+    },
+    "assets/images/products/mate/mate-05.jpeg": {
+      "original": "assets/images/products/mate/mate-05.jpeg",
+      "format": "JPEG",
+      "width": 1600,
+      "height": 824,
+      "originalBytes": 483225,
+      "webp": "assets/images/products/mate/mate-05.webp",
+      "webpBytes": 238416,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 247,
+          "webp": "assets/images/products/mate/mate-05-480w.webp",
+          "webpBytes": 33558,
+          "jpg": "assets/images/products/mate/mate-05-480w.jpg",
+          "jpgBytes": 37433
+        },
+        {
+          "width": 768,
+          "height": 395,
+          "webp": "assets/images/products/mate/mate-05-768w.webp",
+          "webpBytes": 72186,
+          "jpg": "assets/images/products/mate/mate-05-768w.jpg",
+          "jpgBytes": 85457
+        }
+      ]
+    },
+    "assets/images/products/mate/mate-06.jpeg": {
+      "original": "assets/images/products/mate/mate-06.jpeg",
+      "format": "JPEG",
+      "width": 871,
+      "height": 1600,
+      "originalBytes": 800720,
+      "webp": "assets/images/products/mate/mate-06.webp",
+      "webpBytes": 453744
+    },
+    "assets/images/products/mate/mate-07.jpeg": {
+      "original": "assets/images/products/mate/mate-07.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 1080,
+      "originalBytes": 239289,
+      "webp": "assets/images/products/mate/mate-07.webp",
+      "webpBytes": 221356
+    },
+    "assets/images/products/mate/mate-08.jpeg": {
+      "original": "assets/images/products/mate/mate-08.jpeg",
+      "format": "JPEG",
+      "width": 1548,
+      "height": 1600,
+      "originalBytes": 1510248,
+      "webp": "assets/images/products/mate/mate-08.webp",
+      "webpBytes": 988348
+    },
+    "assets/images/products/mate/mate-09.jpeg": {
+      "original": "assets/images/products/mate/mate-09.jpeg",
+      "format": "JPEG",
+      "width": 1170,
+      "height": 1600,
+      "originalBytes": 914635,
+      "webp": "assets/images/products/mate/mate-09.webp",
+      "webpBytes": 489648
+    },
+    "assets/images/products/mate/mate-10.jpeg": {
+      "original": "assets/images/products/mate/mate-10.jpeg",
+      "format": "JPEG",
+      "width": 1131,
+      "height": 1600,
+      "originalBytes": 886451,
+      "webp": "assets/images/products/mate/mate-10.webp",
+      "webpBytes": 469102
+    },
+    "assets/images/products/mate/mate-11.jpeg": {
+      "original": "assets/images/products/mate/mate-11.jpeg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "originalBytes": 429348,
+      "webp": "assets/images/products/mate/mate-11.webp",
+      "webpBytes": 419990
+    },
+    "assets/images/products/mate/mate-12.jpeg": {
+      "original": "assets/images/products/mate/mate-12.jpeg",
+      "format": "JPEG",
+      "width": 1600,
+      "height": 1600,
+      "originalBytes": 1463243,
+      "webp": "assets/images/products/mate/mate-12.webp",
+      "webpBytes": 864530
+    },
+    "assets/images/products/mate/mate-13.jpeg": {
+      "original": "assets/images/products/mate/mate-13.jpeg",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 960,
+      "originalBytes": 205456,
+      "webp": "assets/images/products/mate/mate-13.webp",
+      "webpBytes": 165744
+    },
+    "assets/images/products/mate/mate-14.jpeg": {
+      "original": "assets/images/products/mate/mate-14.jpeg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "originalBytes": 320441,
+      "webp": "assets/images/products/mate/mate-14.webp",
+      "webpBytes": 264266
+    },
+    "assets/images/products/mate/mate-15.jpeg": {
+      "original": "assets/images/products/mate/mate-15.jpeg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "originalBytes": 320441,
+      "webp": "assets/images/products/mate/mate-15.webp",
+      "webpBytes": 264266
+    },
+    "assets/images/products/mate/mate-16.jpeg": {
+      "original": "assets/images/products/mate/mate-16.jpeg",
+      "format": "JPEG",
+      "width": 1204,
+      "height": 1600,
+      "originalBytes": 317269,
+      "webp": "assets/images/products/mate/mate-16.webp",
+      "webpBytes": 248888
+    },
+    "assets/images/products/mate/mate-17.jpeg": {
+      "original": "assets/images/products/mate/mate-17.jpeg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "originalBytes": 291146,
+      "webp": "assets/images/products/mate/mate-17.webp",
+      "webpBytes": 227360
+    },
+    "assets/images/products/mate/mate-18.jpeg": {
+      "original": "assets/images/products/mate/mate-18.jpeg",
+      "format": "JPEG",
+      "width": 1204,
+      "height": 1600,
+      "originalBytes": 317269,
+      "webp": "assets/images/products/mate/mate-18.webp",
+      "webpBytes": 248888
+    },
+    "assets/images/products/mate/mate-19.jpeg": {
+      "original": "assets/images/products/mate/mate-19.jpeg",
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "originalBytes": 291146,
+      "webp": "assets/images/products/mate/mate-19.webp",
+      "webpBytes": 227360
+    },
+    "assets/images/products/mate/mm-be-009.jpg": {
+      "original": "assets/images/products/mate/mm-be-009.jpg",
+      "format": "JPEG",
+      "width": 731,
+      "height": 1000,
+      "originalBytes": 268383,
+      "webp": "assets/images/products/mate/mm-be-009.webp",
+      "webpBytes": 201614
+    },
+    "assets/images/products/mate/mm-bn1-006.jpg": {
+      "original": "assets/images/products/mate/mm-bn1-006.jpg",
+      "format": "JPEG",
+      "width": 544,
+      "height": 1000,
+      "originalBytes": 260082,
+      "webp": "assets/images/products/mate/mm-bn1-006.webp",
+      "webpBytes": 226528
+    },
+    "assets/images/products/mate/mm-bn2-015.jpg": {
+      "original": "assets/images/products/mate/mm-bn2-015.jpg",
+      "format": "JPEG",
+      "width": 750,
+      "height": 1000,
+      "originalBytes": 195260,
+      "webp": "assets/images/products/mate/mm-bn2-015.webp",
+      "webpBytes": 130386
+    },
+    "assets/images/products/mate/mm-ce-007.jpg": {
+      "original": "assets/images/products/mate/mm-ce-007.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1000,
+      "originalBytes": 258826,
+      "webp": "assets/images/products/mate/mm-ce-007.webp",
+      "webpBytes": 194864
+    },
+    "assets/images/products/mate/mm-cn-002.jpg": {
+      "original": "assets/images/products/mate/mm-cn-002.jpg",
+      "format": "JPEG",
+      "width": 752,
+      "height": 1000,
+      "originalBytes": 131912,
+      "webp": "assets/images/products/mate/mm-cn-002.webp",
+      "webpBytes": 71996
+    },
+    "assets/images/products/mate/mm-gd-005.jpg": {
+      "original": "assets/images/products/mate/mm-gd-005.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 515,
+      "originalBytes": 155177,
+      "webp": "assets/images/products/mate/mm-gd-005.webp",
+      "webpBytes": 114808
+    },
+    "assets/images/products/mate/mm-gy-001.jpg": {
+      "original": "assets/images/products/mate/mm-gy-001.jpg",
+      "format": "JPEG",
+      "width": 652,
+      "height": 1000,
+      "originalBytes": 102201,
+      "webp": "assets/images/products/mate/mm-gy-001.webp",
+      "webpBytes": 55750
+    },
+    "assets/images/products/mate/mm-lt-bn-008.jpg": {
+      "original": "assets/images/products/mate/mm-lt-bn-008.jpg",
+      "format": "JPEG",
+      "width": 968,
+      "height": 1000,
+      "originalBytes": 445445,
+      "webp": "assets/images/products/mate/mm-lt-bn-008.webp",
+      "webpBytes": 386198
+    },
+    "assets/images/products/mate/mm-mn-014.jpg": {
+      "original": "assets/images/products/mate/mm-mn-014.jpg",
+      "format": "JPEG",
+      "width": 750,
+      "height": 1000,
+      "originalBytes": 199794,
+      "webp": "assets/images/products/mate/mm-mn-014.webp",
+      "webpBytes": 142676
+    },
+    "assets/images/products/mate/mm-pe-011.jpg": {
+      "original": "assets/images/products/mate/mm-pe-011.jpg",
+      "format": "JPEG",
+      "width": 750,
+      "height": 1000,
+      "originalBytes": 252897,
+      "webp": "assets/images/products/mate/mm-pe-011.webp",
+      "webpBytes": 203276
+    },
+    "assets/images/products/mate/mm-rd1-004.jpg": {
+      "original": "assets/images/products/mate/mm-rd1-004.jpg",
+      "format": "JPEG",
+      "width": 885,
+      "height": 1000,
+      "originalBytes": 332546,
+      "webp": "assets/images/products/mate/mm-rd1-004.webp",
+      "webpBytes": 243400
+    },
+    "assets/images/products/mate/mm-rd2-010.jpg": {
+      "original": "assets/images/products/mate/mm-rd2-010.jpg",
+      "format": "JPEG",
+      "width": 707,
+      "height": 1000,
+      "originalBytes": 283806,
+      "webp": "assets/images/products/mate/mm-rd2-010.webp",
+      "webpBytes": 225958
+    },
+    "assets/images/products/mate/mm-rd3-012.jpg": {
+      "original": "assets/images/products/mate/mm-rd3-012.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1000,
+      "originalBytes": 466752,
+      "webp": "assets/images/products/mate/mm-rd3-012.webp",
+      "webpBytes": 384144
+    },
+    "assets/images/products/mate/mm-rd4-013.jpg": {
+      "original": "assets/images/products/mate/mm-rd4-013.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 750,
+      "originalBytes": 182794,
+      "webp": "assets/images/products/mate/mm-rd4-013.webp",
+      "webpBytes": 121868
+    },
+    "assets/images/products/mate/mm-rd5-016.jpg": {
+      "original": "assets/images/products/mate/mm-rd5-016.jpg",
+      "format": "JPEG",
+      "width": 752,
+      "height": 1000,
+      "originalBytes": 203035,
+      "webp": "assets/images/products/mate/mm-rd5-016.webp",
+      "webpBytes": 135108
+    },
+    "assets/images/products/mate/mm-rw-003.jpg": {
+      "original": "assets/images/products/mate/mm-rw-003.jpg",
+      "format": "JPEG",
+      "width": 491,
+      "height": 1000,
+      "originalBytes": 251222,
+      "webp": "assets/images/products/mate/mm-rw-003.webp",
+      "webpBytes": 212270
+    },
+    "assets/images/products/mums-peach-mm-ph-001.jpg": {
+      "original": "assets/images/products/mums-peach-mm-ph-001.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1000,
+      "originalBytes": 217976,
+      "webp": "assets/images/products/mums-peach-mm-ph-001.webp",
+      "webpBytes": 156534
+    },
+    "assets/images/products/mums/mums-group.jpg": {
+      "original": "assets/images/products/mums/mums-group.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1000,
+      "originalBytes": 218196,
+      "webp": "assets/images/products/mums/mums-group.webp",
+      "webpBytes": 157186,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 480,
+          "webp": "assets/images/products/mums/mums-group-480w.webp",
+          "webpBytes": 39906,
+          "jpg": "assets/images/products/mums/mums-group-480w.jpg",
+          "jpgBytes": 51008
+        },
+        {
+          "width": 768,
+          "height": 768,
+          "webp": "assets/images/products/mums/mums-group-768w.webp",
+          "webpBytes": 90246,
+          "jpg": "assets/images/products/mums/mums-group-768w.jpg",
+          "jpgBytes": 116978
+        }
+      ]
+    },
+    "assets/images/products/screen-white-ms-w-001.jpg": {
+      "original": "assets/images/products/screen-white-ms-w-001.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 113530,
+      "webp": "assets/images/products/screen-white-ms-w-001.webp",
+      "webpBytes": 72042
+    },
+    "assets/images/products/screen/ms-b-005.jpg": {
+      "original": "assets/images/products/screen/ms-b-005.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 107790,
+      "webp": "assets/images/products/screen/ms-b-005.webp",
+      "webpBytes": 54844
+    },
+    "assets/images/products/screen/ms-g-002.jpg": {
+      "original": "assets/images/products/screen/ms-g-002.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 160927,
+      "webp": "assets/images/products/screen/ms-g-002.webp",
+      "webpBytes": 108776
+    },
+    "assets/images/products/screen/ms-gr-006.jpg": {
+      "original": "assets/images/products/screen/ms-gr-006.jpg",
+      "format": "JPEG",
+      "width": 412,
+      "height": 165,
+      "originalBytes": 25643,
+      "webp": "assets/images/products/screen/ms-gr-006.webp",
+      "webpBytes": 20102
+    },
+    "assets/images/products/screen/ms-l-003.jpg": {
+      "original": "assets/images/products/screen/ms-l-003.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 137342,
+      "webp": "assets/images/products/screen/ms-l-003.webp",
+      "webpBytes": 88198
+    },
+    "assets/images/products/screen/ms-r-004.jpg": {
+      "original": "assets/images/products/screen/ms-r-004.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 136245,
+      "webp": "assets/images/products/screen/ms-r-004.webp",
+      "webpBytes": 79674
+    },
+    "assets/images/products/screen/ms-w-001.jpg": {
+      "original": "assets/images/products/screen/ms-w-001.jpg",
+      "format": "JPEG",
+      "width": 667,
+      "height": 1000,
+      "originalBytes": 113849,
+      "webp": "assets/images/products/screen/ms-w-001.webp",
+      "webpBytes": 71982,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 719,
+          "webp": "assets/images/products/screen/ms-w-001-480w.webp",
+          "webpBytes": 39854,
+          "jpg": "assets/images/products/screen/ms-w-001-480w.jpg",
+          "jpgBytes": 55925
+        }
+      ]
+    },
+    "assets/images/products/sofa-white-ms-w1-001.jpg": {
+      "original": "assets/images/products/sofa-white-ms-w1-001.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 554,
+      "originalBytes": 77897,
+      "webp": "assets/images/products/sofa-white-ms-w1-001.webp",
+      "webpBytes": 41006
+    },
+    "assets/images/products/sofa/ms-ab-011.jpg": {
+      "original": "assets/images/products/sofa/ms-ab-011.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 30938,
+      "webp": "assets/images/products/sofa/ms-ab-011.webp",
+      "webpBytes": 11212
+    },
+    "assets/images/products/sofa/ms-be-019.jpg": {
+      "original": "assets/images/products/sofa/ms-be-019.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 40938,
+      "webp": "assets/images/products/sofa/ms-be-019.webp",
+      "webpBytes": 15428
+    },
+    "assets/images/products/sofa/ms-dg-017.jpg": {
+      "original": "assets/images/products/sofa/ms-dg-017.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 31384,
+      "webp": "assets/images/products/sofa/ms-dg-017.webp",
+      "webpBytes": 11008
+    },
+    "assets/images/products/sofa/ms-gy-003.jpg": {
+      "original": "assets/images/products/sofa/ms-gy-003.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 29889,
+      "webp": "assets/images/products/sofa/ms-gy-003.webp",
+      "webpBytes": 9656
+    },
+    "assets/images/products/sofa/ms-l1-014.jpg": {
+      "original": "assets/images/products/sofa/ms-l1-014.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 27306,
+      "webp": "assets/images/products/sofa/ms-l1-014.webp",
+      "webpBytes": 9980
+    },
+    "assets/images/products/sofa/ms-l2-018.jpg": {
+      "original": "assets/images/products/sofa/ms-l2-018.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 34372,
+      "webp": "assets/images/products/sofa/ms-l2-018.webp",
+      "webpBytes": 12028
+    },
+    "assets/images/products/sofa/ms-l3-021.jpg": {
+      "original": "assets/images/products/sofa/ms-l3-021.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 27406,
+      "webp": "assets/images/products/sofa/ms-l3-021.webp",
+      "webpBytes": 8114
+    },
+    "assets/images/products/sofa/ms-mn-004.jpg": {
+      "original": "assets/images/products/sofa/ms-mn-004.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 33339,
+      "webp": "assets/images/products/sofa/ms-mn-004.webp",
+      "webpBytes": 12558
+    },
+    "assets/images/products/sofa/ms-ph-007.jpg": {
+      "original": "assets/images/products/sofa/ms-ph-007.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 27284,
+      "webp": "assets/images/products/sofa/ms-ph-007.webp",
+      "webpBytes": 9660
+    },
+    "assets/images/products/sofa/ms-pk-016.jpg": {
+      "original": "assets/images/products/sofa/ms-pk-016.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 30647,
+      "webp": "assets/images/products/sofa/ms-pk-016.webp",
+      "webpBytes": 10736
+    },
+    "assets/images/products/sofa/ms-rd-0010.jpg": {
+      "original": "assets/images/products/sofa/ms-rd-0010.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 29035,
+      "webp": "assets/images/products/sofa/ms-rd-0010.webp",
+      "webpBytes": 10634
+    },
+    "assets/images/products/sofa/ms-rd-013.jpg": {
+      "original": "assets/images/products/sofa/ms-rd-013.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 28702,
+      "webp": "assets/images/products/sofa/ms-rd-013.webp",
+      "webpBytes": 10028
+    },
+    "assets/images/products/sofa/ms-ro-006.jpg": {
+      "original": "assets/images/products/sofa/ms-ro-006.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 27736,
+      "webp": "assets/images/products/sofa/ms-ro-006.webp",
+      "webpBytes": 9908
+    },
+    "assets/images/products/sofa/ms-w1-001.jpg": {
+      "original": "assets/images/products/sofa/ms-w1-001.jpg",
+      "format": "JPEG",
+      "width": 1000,
+      "height": 554,
+      "originalBytes": 77870,
+      "webp": "assets/images/products/sofa/ms-w1-001.webp",
+      "webpBytes": 40898,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 265,
+          "webp": "assets/images/products/sofa/ms-w1-001-480w.webp",
+          "webpBytes": 14616,
+          "jpg": "assets/images/products/sofa/ms-w1-001-480w.jpg",
+          "jpgBytes": 22440
+        },
+        {
+          "width": 768,
+          "height": 425,
+          "webp": "assets/images/products/sofa/ms-w1-001-768w.webp",
+          "webpBytes": 26806,
+          "jpg": "assets/images/products/sofa/ms-w1-001-768w.jpg",
+          "jpgBytes": 45655
+        }
+      ]
+    },
+    "assets/images/products/sofa/ms-w2-005.jpg": {
+      "original": "assets/images/products/sofa/ms-w2-005.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 34110,
+      "webp": "assets/images/products/sofa/ms-w2-005.webp",
+      "webpBytes": 13324
+    },
+    "assets/images/products/sofa/ms-w3-008.jpg": {
+      "original": "assets/images/products/sofa/ms-w3-008.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 20353,
+      "webp": "assets/images/products/sofa/ms-w3-008.webp",
+      "webpBytes": 6584
+    },
+    "assets/images/products/sofa/ms-w4-009.jpg": {
+      "original": "assets/images/products/sofa/ms-w4-009.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 34471,
+      "webp": "assets/images/products/sofa/ms-w4-009.webp",
+      "webpBytes": 12536
+    },
+    "assets/images/products/sofa/ms-w5-012.jpg": {
+      "original": "assets/images/products/sofa/ms-w5-012.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 27984,
+      "webp": "assets/images/products/sofa/ms-w5-012.webp",
+      "webpBytes": 9802
+    },
+    "assets/images/products/sofa/ms-w6-015.jpg": {
+      "original": "assets/images/products/sofa/ms-w6-015.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 36265,
+      "webp": "assets/images/products/sofa/ms-w6-015.webp",
+      "webpBytes": 12994
+    },
+    "assets/images/products/sofa/ms-w7-020.jpg": {
+      "original": "assets/images/products/sofa/ms-w7-020.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 19254,
+      "webp": "assets/images/products/sofa/ms-w7-020.webp",
+      "webpBytes": 5594
+    },
+    "assets/images/products/sofa/ms-w8-022.jpg": {
+      "original": "assets/images/products/sofa/ms-w8-022.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 31488,
+      "webp": "assets/images/products/sofa/ms-w8-022.webp",
+      "webpBytes": 11838
+    },
+    "assets/images/products/sofa/ms-w9-023.jpg": {
+      "original": "assets/images/products/sofa/ms-w9-023.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 26224,
+      "webp": "assets/images/products/sofa/ms-w9-023.webp",
+      "webpBytes": 8966
+    },
+    "assets/images/products/sofa/ms-yw-002.jpg": {
+      "original": "assets/images/products/sofa/ms-yw-002.jpg",
+      "format": "JPEG",
+      "width": 778,
+      "height": 1000,
+      "originalBytes": 35380,
+      "webp": "assets/images/products/sofa/ms-yw-002.webp",
+      "webpBytes": 12836
+    },
+    "assets/images/products/sofa/sofa-01.jpeg": {
+      "original": "assets/images/products/sofa/sofa-01.jpeg",
+      "format": "JPEG",
+      "width": 1080,
+      "height": 598,
+      "originalBytes": 64183,
+      "webp": "assets/images/products/sofa/sofa-01.webp",
+      "webpBytes": 43996,
+      "responsive": [
+        {
+          "width": 480,
+          "height": 265,
+          "webp": "assets/images/products/sofa/sofa-01-480w.webp",
+          "webpBytes": 14614,
+          "jpg": "assets/images/products/sofa/sofa-01-480w.jpg",
+          "jpgBytes": 22390
+        },
+        {
+          "width": 768,
+          "height": 425,
+          "webp": "assets/images/products/sofa/sofa-01-768w.webp",
+          "webpBytes": 26724,
+          "jpg": "assets/images/products/sofa/sofa-01-768w.jpg",
+          "jpgBytes": 45322
+        }
+      ]
+    },
+    "assets/images/products/sofa/sofa-02.jpeg": {
+      "original": "assets/images/products/sofa/sofa-02.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 31840,
+      "webp": "assets/images/products/sofa/sofa-02.webp",
+      "webpBytes": 15192
+    },
+    "assets/images/products/sofa/sofa-03.jpeg": {
+      "original": "assets/images/products/sofa/sofa-03.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 26590,
+      "webp": "assets/images/products/sofa/sofa-03.webp",
+      "webpBytes": 10980
+    },
+    "assets/images/products/sofa/sofa-04.jpeg": {
+      "original": "assets/images/products/sofa/sofa-04.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 30882,
+      "webp": "assets/images/products/sofa/sofa-04.webp",
+      "webpBytes": 14808
+    },
+    "assets/images/products/sofa/sofa-05.jpeg": {
+      "original": "assets/images/products/sofa/sofa-05.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 29225,
+      "webp": "assets/images/products/sofa/sofa-05.webp",
+      "webpBytes": 15250
+    },
+    "assets/images/products/sofa/sofa-06.jpeg": {
+      "original": "assets/images/products/sofa/sofa-06.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 24561,
+      "webp": "assets/images/products/sofa/sofa-06.webp",
+      "webpBytes": 11694
+    },
+    "assets/images/products/sofa/sofa-07.jpeg": {
+      "original": "assets/images/products/sofa/sofa-07.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 24144,
+      "webp": "assets/images/products/sofa/sofa-07.webp",
+      "webpBytes": 11434
+    },
+    "assets/images/products/sofa/sofa-08.jpeg": {
+      "original": "assets/images/products/sofa/sofa-08.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 18617,
+      "webp": "assets/images/products/sofa/sofa-08.webp",
+      "webpBytes": 7648
+    },
+    "assets/images/products/sofa/sofa-09.jpeg": {
+      "original": "assets/images/products/sofa/sofa-09.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 30509,
+      "webp": "assets/images/products/sofa/sofa-09.webp",
+      "webpBytes": 14572
+    },
+    "assets/images/products/sofa/sofa-10.jpeg": {
+      "original": "assets/images/products/sofa/sofa-10.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 25945,
+      "webp": "assets/images/products/sofa/sofa-10.webp",
+      "webpBytes": 12422
+    },
+    "assets/images/products/sofa/sofa-11.jpeg": {
+      "original": "assets/images/products/sofa/sofa-11.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 27103,
+      "webp": "assets/images/products/sofa/sofa-11.webp",
+      "webpBytes": 13206
+    },
+    "assets/images/products/sofa/sofa-12.jpeg": {
+      "original": "assets/images/products/sofa/sofa-12.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 24662,
+      "webp": "assets/images/products/sofa/sofa-12.webp",
+      "webpBytes": 11530
+    },
+    "assets/images/products/sofa/sofa-13.jpeg": {
+      "original": "assets/images/products/sofa/sofa-13.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 25286,
+      "webp": "assets/images/products/sofa/sofa-13.webp",
+      "webpBytes": 11884
+    },
+    "assets/images/products/sofa/sofa-14.jpeg": {
+      "original": "assets/images/products/sofa/sofa-14.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 25814,
+      "webp": "assets/images/products/sofa/sofa-14.webp",
+      "webpBytes": 11726
+    },
+    "assets/images/products/sofa/sofa-15.jpeg": {
+      "original": "assets/images/products/sofa/sofa-15.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 30398,
+      "webp": "assets/images/products/sofa/sofa-15.webp",
+      "webpBytes": 15612
+    },
+    "assets/images/products/sofa/sofa-16.jpeg": {
+      "original": "assets/images/products/sofa/sofa-16.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 27045,
+      "webp": "assets/images/products/sofa/sofa-16.webp",
+      "webpBytes": 12540
+    },
+    "assets/images/products/sofa/sofa-17.jpeg": {
+      "original": "assets/images/products/sofa/sofa-17.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 28354,
+      "webp": "assets/images/products/sofa/sofa-17.webp",
+      "webpBytes": 13070
+    },
+    "assets/images/products/sofa/sofa-18.jpeg": {
+      "original": "assets/images/products/sofa/sofa-18.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 29462,
+      "webp": "assets/images/products/sofa/sofa-18.webp",
+      "webpBytes": 14454
+    },
+    "assets/images/products/sofa/sofa-19.jpeg": {
+      "original": "assets/images/products/sofa/sofa-19.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 35477,
+      "webp": "assets/images/products/sofa/sofa-19.webp",
+      "webpBytes": 18042
+    },
+    "assets/images/products/sofa/sofa-20.jpeg": {
+      "original": "assets/images/products/sofa/sofa-20.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 17361,
+      "webp": "assets/images/products/sofa/sofa-20.webp",
+      "webpBytes": 6520
+    },
+    "assets/images/products/sofa/sofa-21.jpeg": {
+      "original": "assets/images/products/sofa/sofa-21.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 25278,
+      "webp": "assets/images/products/sofa/sofa-21.webp",
+      "webpBytes": 9518
+    },
+    "assets/images/products/sofa/sofa-22.jpeg": {
+      "original": "assets/images/products/sofa/sofa-22.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 28495,
+      "webp": "assets/images/products/sofa/sofa-22.webp",
+      "webpBytes": 14014
+    },
+    "assets/images/products/sofa/sofa-23.jpeg": {
+      "original": "assets/images/products/sofa/sofa-23.jpeg",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1152,
+      "originalBytes": 23160,
+      "webp": "assets/images/products/sofa/sofa-23.webp",
+      "webpBytes": 10596
+    }
+  },
+  "skipped": [
+    {
+      "path": "assets/images/gallery/msr-tent-mart_runner-white-pink-2.jpeg",
+      "reason": "webp_larger (orig: 339707B, webp: 358860B)"
+    }
+  ]
+}
