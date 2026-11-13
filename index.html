@@ -10,35 +10,32 @@
 
     <title>MSR Tent Mart & Decoration Materials</title>
 
-    
+    <!-- Preconnect to external font and CDN origins -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Preload Mobile & Desktop Hero LCP Image early in <head> -->
+    <link rel="preload" as="image" href="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp" media="(max-width: 768px)" fetchpriority="high" type="image/webp">
+    <link rel="preload" as="image" href="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" media="(min-width: 768.1px)" fetchpriority="high" type="image/webp">
 
     <!-- Bootstrap 5 CSS -->
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    
-
     <!-- Google Fonts -->
-
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    
-
-    <!-- Font Awesome for icons -->
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-    
+    <!-- Font Awesome for icons (loaded non-render-blocking with fallback) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
 
     <!-- MSR Tent Mart Custom Stylesheets -->
-
     <link href="assets/css/variables-theme.css" rel="stylesheet">
-
     <link href="assets/css/globals.css" rel="stylesheet">
-
     <link href="assets/css/index.css" rel="stylesheet">
-
-    <link href="assets/css/catalogue.css" rel="stylesheet">
+    <link href="assets/css/catalogue.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="assets/css/catalogue.css" rel="stylesheet"></noscript>
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="MSR Tent Mart supplies event decoration materials: sofa sets, mate covers, floral screens, artificial flowers, bouquets, mums, and carnations for weddings and events.">
@@ -59,9 +56,6 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icons/apple-touch-icon.png">
     <link rel="manifest" href="assets/site.webmanifest">
     <meta name="theme-color" content="#800000">
-
-    <!-- Preload LCP Slide Image with Responsive Candidates -->
-    <link rel="preload" as="image" href="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" imagesrcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" imagesizes="(max-width: 768px) 100vw, 1200px" fetchpriority="high" type="image/webp">
 </head>
 
 <body>
@@ -126,12 +120,14 @@
         <section class="hero-carousel" aria-label="Featured showcase carousel">
             <div class="hero-carousel-track">
                 <picture class="carousel-slide active">
-                    <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" sizes="(max-width: 768px) 100vw, 1200px">
-                    <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.webp" alt="MSR Tent Mart luxury event setup showcase" fetchpriority="high" width="1200" height="1200">
+                    <source type="image/webp" media="(max-width: 768px)" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w" sizes="(max-width: 480px) 480px, 768px">
+                    <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" sizes="(max-width: 768px) 100vw, 1200px">
+                    <source media="(max-width: 768px)" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w" sizes="(max-width: 480px) 480px, 768px">
+                    <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.jpg" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.jpg 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="MSR Tent Mart luxury event setup showcase" fetchpriority="high" width="1200" height="1200">
                 </picture>
                 <picture class="carousel-slide">
                     <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp 810w" sizes="(max-width: 768px) 100vw, 810px">
-                    <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp" alt="MSR Tent Mart red and white rose floral decoration backdrop" loading="lazy" decoding="async" width="810" height="1080">
+                    <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg" srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg 810w" sizes="(max-width: 768px) 100vw, 810px" alt="MSR Tent Mart red and white rose floral decoration backdrop" loading="lazy" decoding="async" width="810" height="1080">
                 </picture>
                 <picture class="carousel-slide">
                     <source type="image/webp" srcset="assets/images/products/sofa/sofa-01-480w.webp 480w, assets/images/products/sofa/sofa-01-768w.webp 768w, assets/images/products/sofa/sofa-01.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
@@ -725,11 +721,7 @@
 
 
     <!-- Bootstrap 5 JS -->
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-
-
     <script src="assets/js/app.js"></script>
 
     <script>

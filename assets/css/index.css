@@ -308,7 +308,10 @@ body.dark-mode .carousel-controls-bar {
 }
 
 .carousel-control-btn,
-.carousel-controls-bar .carousel-control {
+.carousel-controls-bar .carousel-control,
+.carousel-controls-bar .carousel-prev,
+.carousel-controls-bar .carousel-next,
+.carousel-controls-bar .carousel-pause {
     position: static;
     transform: none;
     display: inline-flex;
@@ -329,14 +332,20 @@ body.dark-mode .carousel-controls-bar {
 }
 
 .carousel-control-btn:hover,
-.carousel-controls-bar .carousel-control:hover {
+.carousel-controls-bar .carousel-control:hover,
+.carousel-controls-bar .carousel-prev:hover,
+.carousel-controls-bar .carousel-next:hover,
+.carousel-controls-bar .carousel-pause:hover {
     background: var(--brand-maroon, #800000);
     color: #ffffff;
     border-color: var(--brand-maroon, #800000);
 }
 
 .carousel-control-btn:focus-visible,
-.carousel-controls-bar .carousel-control:focus-visible {
+.carousel-controls-bar .carousel-control:focus-visible,
+.carousel-controls-bar .carousel-prev:focus-visible,
+.carousel-controls-bar .carousel-next:focus-visible,
+.carousel-controls-bar .carousel-pause:focus-visible {
     outline: 2px solid var(--accent-gold, #C5A059);
     outline-offset: 2px;
 }
@@ -413,15 +422,15 @@ body.dark-mode .carousel-controls-bar {
     outline-offset: 2px;
 }
 
-.carousel-prev {
+.hero-carousel-track .carousel-prev {
     left: 1.25rem;
 }
 
-.carousel-next {
+.hero-carousel-track .carousel-next {
     right: 1.25rem;
 }
 
-.carousel-pause {
+.hero-carousel-track .carousel-pause {
     top: auto;
     bottom: 1rem;
     right: 1.25rem;
@@ -432,12 +441,12 @@ body.dark-mode .carousel-controls-bar {
     background: rgba(17, 24, 39, 0.65);
 }
 
-.carousel-pause:hover {
+.hero-carousel-track .carousel-pause:hover {
     background: rgba(128, 0, 0, 0.95);
 }
 
 /* Indicators */
-.carousel-indicators {
+.hero-carousel-track .carousel-indicators {
     position: absolute;
     bottom: 1.15rem;
     left: 50%;
@@ -451,7 +460,7 @@ body.dark-mode .carousel-controls-bar {
     list-style: none;
 }
 
-.carousel-dot {
+.hero-carousel-track .carousel-dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
@@ -462,14 +471,14 @@ body.dark-mode .carousel-controls-bar {
     padding: 0;
 }
 
-.carousel-dot.active {
+.hero-carousel-track .carousel-dot.active {
     background: var(--accent-gold, #C5A059);
     width: 26px;
     border-radius: 9999px;
     border-color: transparent;
 }
 
-.carousel-dot:focus-visible {
+.hero-carousel-track .carousel-dot:focus-visible {
     outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
 }
