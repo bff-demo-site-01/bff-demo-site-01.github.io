@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - MSR Tent Mart</title>
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
     <meta name="description" content="Privacy Policy for MSR Tent Mart product catalogue website. Learn how customer enquiries and technical data are handled.">
     <link rel="canonical" href="https://bff-demo-site-01.github.io/privacy/">
     <!-- Remove noindex when the owner approves this page. -->

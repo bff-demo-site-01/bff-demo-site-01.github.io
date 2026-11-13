@@ -489,13 +489,13 @@ async function initAllProductsPage() {
 
         function renderToolbar() {
             const pillsHtml = [
-                `<a class="filter-pill ${activeCategoryId === 'all' ? 'active' : ''}" data-cat="all">
+                `<button type="button" class="filter-pill ${activeCategoryId === 'all' ? 'active' : ''}" data-cat="all" aria-pressed="${activeCategoryId === 'all' ? 'true' : 'false'}">
                     All Products <span class="pill-count">${data.products.length}</span>
-                </a>`
+                </button>`
             ].concat(data.categories.map(c => `
-                <a class="filter-pill ${activeCategoryId === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}">
-                    <i class="${c.icon} me-1"></i>${escapeHtml(c.name)} <span class="pill-count">${c.productCount}</span>
-                </a>
+                <button type="button" class="filter-pill ${activeCategoryId === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}" aria-pressed="${activeCategoryId === c.id ? 'true' : 'false'}">
+                    <i class="${c.icon} me-1" aria-hidden="true"></i>${escapeHtml(c.name)} <span class="pill-count">${c.productCount}</span>
+                </button>
             `)).join('');
 
             return `
@@ -575,8 +575,12 @@ async function initAllProductsPage() {
                 const pill = e.target.closest('.filter-pill');
                 if (!pill) return;
                 activeCategoryId = pill.getAttribute('data-cat');
-                pillsWrap.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pillsWrap.querySelectorAll('.filter-pill').forEach(p => {
+                    p.classList.remove('active');
+                    p.setAttribute('aria-pressed', 'false');
+                });
                 pill.classList.add('active');
+                pill.setAttribute('aria-pressed', 'true');
                 filterAndRender();
             });
         }
@@ -586,9 +590,15 @@ async function initAllProductsPage() {
             searchQuery = '';
             if (searchInput) searchInput.value = '';
             if (pillsWrap) {
-                pillsWrap.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pillsWrap.querySelectorAll('.filter-pill').forEach(p => {
+                    p.classList.remove('active');
+                    p.setAttribute('aria-pressed', 'false');
+                });
                 const allPill = pillsWrap.querySelector('[data-cat="all"]');
-                if (allPill) allPill.classList.add('active');
+                if (allPill) {
+                    allPill.classList.add('active');
+                    allPill.setAttribute('aria-pressed', 'true');
+                }
             }
             filterAndRender();
         };
@@ -610,15 +620,15 @@ async function initHomePage() {
         if (servicesRow) {
             // Render dynamic category cards
             servicesRow.innerHTML = data.categories.map(c => `
-                <div class="col-12 col-sm-6 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3 mb-4">
                     <div class="service-card">
                         <div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}">
                             <i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i>
                         </div>
                         <h4>${escapeHtml(c.name)} Collection</h4>
                         <p>${escapeHtml(c.description)}</p>
-                        <span class="badge bg-light text-dark mb-2">${c.productCount} items</span>
-                        <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-2">View Collection</a>
+                        <span class="badge mb-3">${c.productCount} items</span>
+                        <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
                     </div>
                 </div>
             `).join('');
@@ -643,15 +653,15 @@ async function initCategoriesPage() {
         const sorted = [...data.categories].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
         grid.innerHTML = sorted.map(c => `
-            <div class="col-12 col-sm-6 col-lg-3">
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
                 <div class="service-card">
                     <div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}">
                         <i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i>
                     </div>
                     <h4>${escapeHtml(c.name)} Collection</h4>
                     <p>${escapeHtml(c.description)}</p>
-                    <span class="badge bg-light text-dark mb-2">${c.productCount} items</span>
-                    <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-2">View Collection</a>
+                    <span class="badge mb-3">${c.productCount} items</span>
+                    <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
                 </div>
             </div>
         `).join('');
@@ -673,8 +683,8 @@ function getSharedContactBlockHtml(options = {}) {
         return `
             <h5>Contact</h5>
             <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fab fa-whatsapp text-success"></i> WhatsApp Enquiry
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
             </a>
             <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a></p>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `<p class="small mt-1 mb-0"><a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="footer-text-muted"><i class="fas fa-envelope me-2"></i>${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a></p>` : ''}
@@ -696,9 +706,9 @@ function getSharedContactBlockHtml(options = {}) {
                 </a>
             </div>
             <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 text-secondary fw-semibold mb-0">
-                <span><i class="fas fa-phone-alt me-1 text-muted"></i> Direct WhatsApp:</span>
+                <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
                 <span class="d-inline-flex align-items-center gap-2">
-                    <a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link text-dark text-nowrap fw-bold">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="footer-phone-link text-dark text-nowrap fw-bold">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
                     <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
                         <i class="far fa-copy" aria-hidden="true"></i>
                         <span class="copy-btn-text">Copy</span>
@@ -836,6 +846,7 @@ async function loadComponents() {
         setActiveNavigation();
         initLazyBackgrounds();
         initHeroCarousel();
+        updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
         return;
     }
 
@@ -871,6 +882,7 @@ async function loadComponents() {
         setActiveNavigation();
         initLazyBackgrounds();
         initHeroCarousel();
+        updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
     } catch (error) {
         console.error('Error loading shared components:', error);
     }
@@ -953,6 +965,18 @@ function initHeroCarousel() {
             }
         });
 
+        dots.forEach((dot, idx) => {
+            const isActive = (idx === currentIndex);
+            dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            if (isActive) {
+                dot.setAttribute('aria-current', 'true');
+                dot.classList.add('active');
+            } else {
+                dot.removeAttribute('aria-current');
+                dot.classList.remove('active');
+            }
+        });
+
         let isUserPaused = false;
         let isHovered = false;
         let isFocused = false;
@@ -965,6 +989,8 @@ function initHeroCarousel() {
             slides[currentIndex].classList.remove('active');
             if (dots[currentIndex]) {
                 dots[currentIndex].classList.remove('active');
+                dots[currentIndex].setAttribute('aria-selected', 'false');
+                dots[currentIndex].removeAttribute('aria-current');
             }
 
             currentIndex = (newIndex + slides.length) % slides.length;
@@ -972,6 +998,8 @@ function initHeroCarousel() {
             slides[currentIndex].classList.add('active');
             if (dots[currentIndex]) {
                 dots[currentIndex].classList.add('active');
+                dots[currentIndex].setAttribute('aria-selected', 'true');
+                dots[currentIndex].setAttribute('aria-current', 'true');
             }
         }
 
@@ -1067,10 +1095,100 @@ function initHeroCarousel() {
     });
 }
 
+// ==========================================
+// 11. THEME ENGINE (Section B)
+// ==========================================
+const THEME_STORAGE_KEY = 'msr-theme';
+
+function getStoredTheme() {
+    try {
+        return localStorage.getItem(THEME_STORAGE_KEY);
+    } catch (e) {
+        return null;
+    }
+}
+
+function setStoredTheme(theme) {
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (e) {}
+}
+
+function getSystemTheme() {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+    const activeTheme = theme || getStoredTheme() || getSystemTheme() || 'light';
+    const isDark = (activeTheme === 'dark');
+    document.documentElement.setAttribute('data-theme', activeTheme);
+    if (isDark) {
+        document.documentElement.classList.add('dark-mode');
+        if (document.body) document.body.classList.add('dark-mode');
+    } else {
+        document.documentElement.classList.remove('dark-mode');
+        if (document.body) document.body.classList.remove('dark-mode');
+    }
+    updateThemeToggleButtons(activeTheme);
+}
+
+function updateThemeToggleButtons(theme) {
+    const isDark = (theme === 'dark');
+    const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    const iconClass = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    const textLabel = isDark ? 'Light' : 'Dark';
+
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        const icon = btn.querySelector('i');
+        if (icon) {
+            icon.className = iconClass;
+        }
+        const textSpan = btn.querySelector('.theme-toggle-text');
+        if (textSpan) {
+            textSpan.textContent = textLabel;
+        }
+    });
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || (document.documentElement.classList.contains('dark-mode') ? 'dark' : 'light');
+    const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+    setStoredTheme(newTheme);
+    applyTheme(newTheme);
+}
+
+window.toggleTheme = toggleTheme;
+
+function initThemeListeners() {
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.theme-toggle-btn');
+        if (btn) {
+            e.preventDefault();
+            toggleTheme();
+        }
+    });
+
+    if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!getStoredTheme()) {
+                applyTheme(e.matches ? 'dark' : 'light');
+            }
+        });
+    }
+
+    applyTheme(getStoredTheme() || getSystemTheme());
+}
+
 if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initHeroCarousel);
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeroCarousel();
+            initThemeListeners();
+        });
     } else {
         initHeroCarousel();
+        initThemeListeners();
     }
 }

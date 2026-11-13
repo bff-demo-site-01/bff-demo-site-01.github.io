@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Use - MSR Tent Mart</title>
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
     <meta name="description" content="Terms of Use for the MSR Tent Mart product catalogue website. Factual guidelines for browsing products and making enquiries.">
     <link rel="canonical" href="https://bff-demo-site-01.github.io/terms/">
     <!-- Remove noindex when the owner approves this page. -->

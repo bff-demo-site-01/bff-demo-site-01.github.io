@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mums Collection - MSR Tent Mart</title>
 
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -41,7 +55,7 @@
     <meta name="theme-color" content="#800000">
 
     <!-- Preload LCP Slide Image -->
-    <link rel="preload" as="image" href="../assets/images/products/mums/mums-group.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="../assets/images/products/mums-peach-mm-ph-001.jpg" fetchpriority="high">
 </head>
 <body>
     <!-- Header will be loaded dynamically -->
@@ -52,12 +66,12 @@
         <section class="hero-carousel" aria-label="Mums collection carousel">
             <div class="hero-carousel-track">
                 <picture class="carousel-slide active">
-                    <source type="image/webp" srcset="../assets/images/products/mums/mums-group-480w.webp 480w, ../assets/images/products/mums/mums-group-768w.webp 768w, ../assets/images/products/mums/mums-group.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
-                    <img src="../assets/images/products/mums/mums-group.jpg" alt="MSR Tent Mart mums collection color swatches" fetchpriority="high" width="800" height="600">
+                    <source type="image/webp" srcset="../assets/images/products/mums-peach-mm-ph-001.webp">
+                    <img src="../assets/images/products/mums-peach-mm-ph-001.jpg" alt="MSR Tent Mart mums peach flower" fetchpriority="high" width="800" height="600">
                 </picture>
                 <picture class="carousel-slide">
-                    <source type="image/webp" srcset="../assets/images/products/mums-peach-mm-ph-001.webp">
-                    <img src="../assets/images/products/mums-peach-mm-ph-001.jpg" alt="MSR Tent Mart mums peach flower" loading="lazy" decoding="async" width="800" height="600">
+                    <source type="image/webp" srcset="../assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp 480w, ../assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp 810w" sizes="(max-width: 768px) 100vw, 810px">
+                    <img src="../assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg" alt="MSR Tent Mart floral decoration backdrop" loading="lazy" decoding="async" width="810" height="1080">
                 </picture>
             </div>
             <div class="carousel-controls-bar">

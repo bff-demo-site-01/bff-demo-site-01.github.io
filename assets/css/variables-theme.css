@@ -1,48 +1,40 @@
-/* ==========================================
-   MSR TENT MART - THEME & COLORS
-   Color palette, typography, and theme variables
-   Reusable across all pages
-   ========================================== */
+/* =======================================================================
+   MSR TENT MART - COMMON THEME SYSTEM (V10)
+   Central theme definition for the entire site.
+   Fixed palette semantic tokens, light/dark modes, and brand exceptions.
+   Editing this single file restyles the entire site.
+   ======================================================================= */
 
 :root {
-    /* Brand Colors */
-    --primary-color: #800000;
-    --accent-gold: #C5A059;
-    --accent-gold-text: #8A6D2F;
-    
-    /* Background Colors */
-    --background-light: #f8f5f5;
-    --background-dark: #230f0f;
-    --background-dark-shade: rgba(35, 15, 15, 0.5);
-    
-    /* Text Colors */
-    --text-light: #1f2937;
-    --text-dark: #f3f4f6;
-    --text-muted-light: #4b5563;
-    --text-muted-medium: #4b5563;
-    --text-muted-dark: #374151;
-    
-    /* Footer Colors */
-    --footer-bg: #111827;
-    --footer-border: #1f2937;
-    --footer-text-muted: #9ca3af;
-    
-    /* Border Colors */
-    --border-light: #e5e7eb;
-    --border-dark: #374151;
-    --border-primary-light: rgba(128, 0, 0, 0.1);
-    
-    /* Background Utility Colors */
-    --bg-slate-50: #f9fafb;
-    --bg-slate-800: #1f2937;
-    --bg-slate-900: #111827;
-    --bg-primary-light: rgba(128, 0, 0, 0.2);
-    --bg-primary-lighter: rgba(128, 0, 0, 0.1);
-    --bg-gold-light: rgba(197, 160, 89, 0.2);
-    --border-gold-light: rgba(197, 160, 89, 0.3); /* gold border tint */
-    
-    /* Typography */
-    --font-primary: 'Manrope', sans-serif;
+    /* ==========================================
+       LIGHT MODE (Default Palette)
+       ========================================== */
+    --color-bg: #FAF7F2;               /* page background (warm off-white) */
+    --color-surface: #FFFFFF;          /* cards, panels */
+    --color-text: #1A1A1A;             /* primary text (13:1+ on bg/surface) */
+    --color-text-secondary: #5A5A5A;   /* secondary text (6.9:1 on white) */
+    --color-primary: #800000;          /* maroon: buttons, key actions */
+    --color-primary-hover: #660000;    /* hover/pressed step for primary */
+    --color-on-primary: #FFFFFF;       /* text/icons on primary (10.9:1) */
+    --color-accent: #C5A059;           /* gold: LARGE decorative accents, borders, icons */
+    --color-accent-text: #7A6212;      /* gold used AS text (5.7:1 on white/cream) */
+    --color-border: #E3DACB;           /* hairlines, card borders */
+    --color-footer-bg: #111827;        /* footer surface */
+    --color-footer-text: #F3F4F6;      /* footer text/links */
+    --color-focus: #800000;            /* visible focus ring */
+    --color-disabled-text: #9E9E9E;    /* disabled text on disabled bg */
+    --color-disabled-bg: #EDEDED;      /* disabled surface */
+
+    /* ==========================================
+       BRAND EXCEPTIONS
+       ========================================== */
+    --color-whatsapp: #075E54;         /* accessible WhatsApp green; pair ONLY with white text/icon (7.6:1) */
+    --color-instagram: #E1306C;        /* Instagram brand accent */
+
+    /* ==========================================
+       TYPOGRAPHY
+       ========================================== */
+    --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-size-badge: 0.875rem;
     --font-size-small: 0.875rem;
     --font-size-base: 1rem;
@@ -53,7 +45,7 @@
     --font-size-4xl: 2.25rem;
     --font-size-5xl: 3rem;
     --font-size-6xl: 4.5rem;
-    
+
     /* Font Weights */
     --fw-light: 300;
     --fw-normal: 400;
@@ -61,13 +53,16 @@
     --fw-semibold: 600;
     --fw-bold: 700;
     --fw-extrabold: 800;
-    
+
     /* Border Radius */
+    --radius-sm: 0.25rem;
     --radius-default: 0.5rem;
+    --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-xl: 1.5rem;
+    --radius-2xl: 1.5rem;
     --radius-full: 9999px;
-    
+
     /* Spacing */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -79,87 +74,159 @@
     --space-12: 3rem;
     --space-16: 4rem;
     --space-24: 6rem;
-    
-    /* Shadow */
+
+    /* Shadow Tokens */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
     /* Z-Index */
     --z-sticky: 1000;
     --z-dropdown: 1050;
     --z-modal: 1060;
-    
+
     /* Transitions */
     --transition-fast: 0.15s ease;
     --transition-base: 0.3s ease;
     --transition-slow: 0.5s ease;
     --transition-slower: 0.7s ease;
 
-    /* Nav Accent (green border and hover) */
-    --nav-accent: #2d6a2d;
-    --nav-accent-shadow: rgba(45, 106, 45, 0.25);
-    
-    /* White utility */
-    --color-white: #ffffff;
-    
-    /* Neutral text: form labels, strong body text */
-    --text-neutral: #374151;
-    
-    /* Light border utility (non-primary) */
-    --border-muted: #e5e5e5;
-    --border-form-muted: #f0f0f0;
-    
-    /* Primary color hover / opacity variant */
-    --primary-hover: rgba(128, 0, 0, 0.9);
-    --primary-focus-ring: rgba(128, 0, 0, 0.1);
+    /* ==========================================
+       SEMANTIC BACKWARDS-COMPATIBILITY ALIASES
+       Map legacy CSS variable names to the new semantic tokens
+       ========================================== */
+    --primary-color: var(--color-primary);
+    --primary-hover: var(--color-primary-hover);
+    --brand-maroon: var(--color-primary);
+    --accent-gold: var(--color-accent);
+    --accent-gold-text: var(--color-accent-text);
+    --background-light: var(--color-bg);
+    --background-dark: var(--color-bg);
+    --background-dark-shade: var(--color-bg);
+    --text-light: var(--color-text);
+    --text-dark: var(--color-text);
+    --text-muted-light: var(--color-text-secondary);
+    --text-muted-medium: var(--color-text-secondary);
+    --text-muted-dark: var(--color-text-secondary);
+    --text-neutral: var(--color-text);
+    --color-white: var(--color-surface);
+    --border-light: var(--color-border);
+    --border-dark: var(--color-border);
+    --border-muted: var(--color-border);
+    --border-form-muted: var(--color-border);
+    --footer-bg: var(--color-footer-bg);
+    --footer-border: var(--color-border);
+    --footer-text-muted: var(--color-footer-text);
+    --bg-slate-50: var(--color-bg);
+    --bg-slate-800: var(--color-surface);
+    --bg-slate-900: var(--color-bg);
+    --bg-product-img: var(--color-bg);
+    --bg-product-img-dark: var(--color-surface);
+    --bg-contact-form-dark: var(--color-surface);
+    --bg-contact-input-dark: var(--color-bg);
+    --nav-accent: var(--color-primary);
+    --nav-accent-shadow: rgba(128, 0, 0, 0.2);
+    --primary-focus-ring: rgba(128, 0, 0, 0.15);
     --primary-search-ring: rgba(128, 0, 0, 0.15);
-    
-    /* Product card image bg */
-    --bg-product-img: #f1f3f5;
-    --bg-product-img-dark: #181111;
-    
-    /* Overlay / badge bg */
-    --bg-badge-dark: rgba(35, 15, 15, 0.85);
-    --bg-overlay-dark: rgba(0, 0, 0, 0.6);
-    
-    /* Gallery hover overlay */
+    --bg-primary-light: rgba(128, 0, 0, 0.08);
+    --bg-primary-lighter: rgba(128, 0, 0, 0.04);
+    --bg-gold-light: rgba(197, 160, 89, 0.15);
+    --border-gold-light: rgba(197, 160, 89, 0.35);
+    --bg-badge-dark: rgba(17, 24, 39, 0.85);
+    --bg-overlay-dark: rgba(0, 0, 0, 0.65);
     --gallery-hover-overlay: rgba(128, 0, 0, 0.8);
-    
-    /* Experience badge dark */
-    --bg-experience-dark: rgba(35, 15, 15, 0.9);
-    
-    /* Hero badge */
+    --bg-experience-dark: var(--color-surface);
     --bg-hero-badge: rgba(0, 0, 0, 0.55);
-    --hero-badge-text: #f5e6c8; /* warm cream for hero badge text */
-    
-    /* Hero description text */
+    --hero-badge-text: #f5e6c8;
     --hero-desc-color: #e5e7eb;
-    
-    /* Contact form dark bg */
-    --bg-contact-form-dark: #1f2937;
-    --bg-contact-input-dark: #111827;
-
-    /* Border radius extra sizes */
-    --radius-sm: 0.25rem;
-    --radius-md: 0.75rem;
-    --radius-2xl: 1.5rem;
-
-    /* Additional shadow */
-    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-/* ==========================================
-   DARK MODE OVERRIDES
-   ========================================== */
+/* =======================================================================
+   DARK MODE
+   Follows system setting (prefers-color-scheme: dark) or explicit user toggle
+   ======================================================================= */
 
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(.light-mode) {
+        --color-bg: #111827;               /* page background (navy) */
+        --color-surface: #1F2937;          /* cards, panels */
+        --color-text: #F3F4F6;             /* primary text (17:1 on bg) */
+        --color-text-secondary: #C0C7D1;   /* secondary text (~8.6:1 on bg) */
+        --color-primary: #B04343;          /* lighter maroon action (white text 5.5:1; 3:1+ boundary vs navy) */
+        --color-primary-hover: #A63A3A;    /* hover/pressed step for primary */
+        --color-on-primary: #FFFFFF;
+        --color-accent: #D9B36A;           /* lighter gold (9:1 on navy); safe for text and accents */
+        --color-accent-text: #D9B36A;
+        --color-border: #374151;
+        --color-footer-bg: #0B1220;        /* footer stays darkest surface */
+        --color-footer-text: #F3F4F6;
+        --color-focus: #D9B36A;            /* visible focus ring */
+        --color-disabled-text: #6B7280;    /* on --color-disabled-bg #1F2937 */
+        --color-disabled-bg: #1F2937;
+    }
+}
+
+/* Explicit Dark Mode Overrides (via data-theme="dark", html.dark-mode, or body.dark-mode) */
+[data-theme="dark"],
+html.dark-mode,
 body.dark-mode {
-    --background-light: var(--background-dark);
-    --text-light: var(--text-dark);
-    --text-muted-light: #9ca3af;
-    --text-muted-medium: #9ca3af;
-    --text-muted-dark: #d1d5db;
-    --border-light: var(--border-dark);
-    --accent-gold-text: var(--accent-gold);
+    --color-bg: #111827;
+    --color-surface: #1F2937;
+    --color-text: #F3F4F6;
+    --color-text-secondary: #C0C7D1;
+    --color-primary: #B04343;
+    --color-primary-hover: #A63A3A;
+    --color-on-primary: #FFFFFF;
+    --color-accent: #D9B36A;
+    --color-accent-text: #D9B36A;
+    --color-border: #374151;
+    --color-footer-bg: #0B1220;
+    --color-footer-text: #F3F4F6;
+    --color-focus: #D9B36A;
+    --color-disabled-text: #6B7280;
+    --color-disabled-bg: #1F2937;
+
+    --bg-primary-light: rgba(176, 67, 67, 0.15);
+    --bg-primary-lighter: rgba(176, 67, 67, 0.08);
+    --bg-gold-light: rgba(217, 179, 106, 0.15);
+    --border-gold-light: rgba(217, 179, 106, 0.35);
+    --primary-focus-ring: rgba(217, 179, 106, 0.3);
+    --primary-search-ring: rgba(217, 179, 106, 0.3);
+}
+
+/* Explicit Light Mode Overrides (via data-theme="light", html.light-mode, or body.light-mode) */
+[data-theme="light"],
+html.light-mode,
+body.light-mode {
+    --color-bg: #FAF7F2;
+    --color-surface: #FFFFFF;
+    --color-text: #1A1A1A;
+    --color-text-secondary: #5A5A5A;
+    --color-primary: #800000;
+    --color-primary-hover: #660000;
+    --color-on-primary: #FFFFFF;
+    --color-accent: #C5A059;
+    --color-accent-text: #7A6212;
+    --color-border: #E3DACB;
+    --color-footer-bg: #111827;
+    --color-footer-text: #F3F4F6;
+    --color-focus: #800000;
+    --color-disabled-text: #9E9E9E;
+    --color-disabled-bg: #EDEDED;
+}
+
+/* =======================================================================
+   PHOTO & MEDIA PROTECTION
+   Product/gallery photos: never recoloured, filtered, inverted or distorted in dark mode.
+   ======================================================================= */
+img, picture, svg, video, canvas {
+    filter: none !important;
+}
+
+/* Visible focus styles across all interactive elements */
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
 }

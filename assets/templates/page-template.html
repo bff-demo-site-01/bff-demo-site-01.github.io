@@ -9,6 +9,20 @@
          Format: "Page Name - MSR Tent Mart"
          ============================================================ -->
     <title>PAGE TITLE - MSR Tent Mart</title>
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
 
     <!-- ============================================================
          STEP 2: Write a unique meta description under 160 characters.

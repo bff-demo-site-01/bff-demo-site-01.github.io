@@ -1,42 +1,30 @@
-/* ==========================================
-   MSR TENT MART - PAGE TEMPLATE STYLES
-   Template/example for creating new page-specific CSS files.
-   Copy this file, rename it, and use it for a new page.
-   ========================================== */
-
-/* 
-   How to use this template:
-   1. Copy this file and rename it to your page name (e.g., services.css, gallery.css)
-   2. Replace "contact" with your page name
-   3. Use CSS variables from variables-theme.css
-   4. Use animation classes from globals.css
-   5. Link all three CSS files in your HTML:
-      - variables-theme.css
-      - globals.css
-      - your-page.css
-*/
+/* =======================================================================
+   MSR TENT MART - PAGE TEMPLATE STYLES (V10)
+   Standardized styling for sub-pages, forms, and template blocks.
+   Fully styled with central semantic theme tokens.
+   ======================================================================= */
 
 /* ==========================================
    PAGE HEADER (if different from homepage)
    ========================================== */
 
 .contact-page-header {
-    background: linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 70%, transparent));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
     padding: var(--space-24) 0;
-    color: white;
+    color: var(--color-on-primary);
     animation: fadeIn var(--transition-base) ease-out;
 }
 
 .contact-page-title {
     font-size: var(--font-size-5xl);
     font-weight: var(--fw-extrabold);
-    color: white;
+    color: var(--color-on-primary);
     margin: 0;
 }
 
 .contact-page-subtitle {
     font-size: var(--font-size-lg);
-    color: var(--accent-gold);
+    color: var(--color-accent);
     margin-top: var(--space-2);
 }
 
@@ -45,15 +33,12 @@
    ========================================== */
 
 .contact-form-wrapper {
-    background-color: white;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     padding: var(--space-12);
     box-shadow: var(--shadow-xl);
     animation: slideInUp var(--transition-base) ease-out 0.2s both;
-}
-
-body.dark-mode .contact-form-wrapper {
-    background-color: var(--bg-experience-dark);
 }
 
 .form-group-custom {
@@ -63,15 +48,11 @@ body.dark-mode .contact-form-wrapper {
 .form-group-custom label {
     display: block;
     font-weight: var(--fw-semibold);
-    color: var(--text-light);
+    color: var(--color-text);
     margin-bottom: var(--space-2);
     font-size: var(--font-size-sm);
     letter-spacing: 0.02em;
     text-transform: uppercase;
-}
-
-body.dark-mode .form-group-custom label {
-    color: var(--text-dark);
 }
 
 .form-group-custom input,
@@ -79,28 +60,21 @@ body.dark-mode .form-group-custom label {
 .form-group-custom select {
     width: 100%;
     padding: var(--space-4);
-    border: 2px solid var(--border-light);
-    background-color: var(--bg-slate-50);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     border-radius: var(--radius-lg);
     font-family: var(--font-primary);
     font-size: var(--font-size-base);
     transition: all var(--transition-base);
 }
 
-body.dark-mode .form-group-custom input,
-body.dark-mode .form-group-custom textarea,
-body.dark-mode .form-group-custom select {
-    background-color: var(--bg-slate-800);
-    border-color: var(--border-dark);
-    color: white;
-}
-
 .form-group-custom input:focus,
 .form-group-custom textarea:focus,
 .form-group-custom select:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--primary-focus-ring);
 }
 
 /* ==========================================
@@ -108,55 +82,44 @@ body.dark-mode .form-group-custom select {
    ========================================== */
 
 .contact-info-card {
-    background-color: white;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-8);
     text-align: center;
-    border-top: 4px solid var(--primary-color);
+    border-top: 4px solid var(--color-primary);
     animation: slideInUp var(--transition-base) ease-out;
     transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-body.dark-mode .contact-info-card {
-    background-color: rgba(35, 15, 15, 0.8);
-    border-top-color: var(--accent-gold);
 }
 
 .contact-info-card:hover {
     transform: translateY(-0.5rem);
     box-shadow: var(--shadow-xl);
+    border-color: var(--color-accent);
 }
 
 .contact-info-icon-large {
     width: 64px;
     height: 64px;
-    background: linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 70%, transparent));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto var(--space-4);
-    color: white;
+    color: var(--color-on-primary);
     font-size: var(--font-size-4xl);
 }
 
 .contact-info-card h3 {
-    color: var(--text-light);
+    color: var(--color-text);
     font-weight: var(--fw-bold);
     margin-bottom: var(--space-2);
 }
 
-body.dark-mode .contact-info-card h3 {
-    color: white;
-}
-
 .contact-info-card p {
-    color: var(--text-muted-light);
+    color: var(--color-text-secondary);
     margin: 0;
-}
-
-body.dark-mode .contact-info-card p {
-    color: var(--text-muted-medium);
 }
 
 /* ==========================================
@@ -164,8 +127,8 @@ body.dark-mode .contact-info-card p {
    ========================================== */
 
 .btn-primary-large {
-    background: linear-gradient(135deg, var(--primary-color), rgba(128, 0, 0, 0.8));
-    color: white;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
     border: none;
     padding: var(--space-4) var(--space-8);
     border-radius: var(--radius-full);
@@ -183,15 +146,15 @@ body.dark-mode .contact-info-card p {
 }
 
 .btn-primary-large:hover {
-    background: linear-gradient(135deg, rgba(128, 0, 0, 0.9), var(--primary-color));
+    background: var(--color-primary-hover);
     transform: scale(1.05);
     box-shadow: var(--shadow-lg);
 }
 
 .btn-secondary-outline {
     background-color: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
     padding: var(--space-3) var(--space-6);
     border-radius: var(--radius-full);
     font-weight: var(--fw-semibold);
@@ -200,8 +163,8 @@ body.dark-mode .contact-info-card p {
 }
 
 .btn-secondary-outline:hover {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
 }
 
 /* ==========================================
@@ -262,7 +225,7 @@ body.dark-mode .contact-info-card p {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(128, 0, 0, 0.3), rgba(197, 160, 89, 0.2));
+    background: linear-gradient(135deg, rgba(128, 0, 0, 0.25), rgba(197, 160, 89, 0.2));
     z-index: 1;
 }
 
@@ -270,6 +233,7 @@ body.dark-mode .contact-info-card p {
     width: 100%;
     height: auto;
     display: block;
+    filter: none !important;
 }
 
 /* ==========================================
@@ -277,28 +241,21 @@ body.dark-mode .contact-info-card p {
    ========================================== */
 
 .testimonial-card {
-    background-color: white;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     padding: var(--space-10);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
     animation: slideInUp var(--transition-base) ease-out;
 }
 
-body.dark-mode .testimonial-card {
-    background-color: rgba(35, 15, 15, 0.8);
-}
-
 .testimonial-quote {
     font-size: var(--font-size-lg);
     font-style: italic;
-    color: var(--text-light);
+    color: var(--color-text);
     margin-bottom: var(--space-6);
     line-height: var(--space-8);
     quotes: '"' '"';
-}
-
-body.dark-mode .testimonial-quote {
-    color: var(--text-dark);
 }
 
 .testimonial-quote::before {
@@ -308,7 +265,7 @@ body.dark-mode .testimonial-quote {
     line-height: 0.1;
     margin-right: 0.25rem;
     margin-top: 0.5rem;
-    color: var(--accent-gold);
+    color: var(--color-accent);
     font-weight: var(--fw-bold);
 }
 
@@ -325,22 +282,18 @@ body.dark-mode .testimonial-quote {
     border-radius: 50%;
     background-size: cover;
     background-position: center;
-    border: 2px solid var(--accent-gold);
+    border: 2px solid var(--color-accent);
 }
 
 .testimonial-author-name {
     font-weight: var(--fw-bold);
-    color: var(--text-light);
+    color: var(--color-text);
     margin-bottom: 0;
-}
-
-body.dark-mode .testimonial-author-name {
-    color: white;
 }
 
 .testimonial-author-title {
     font-size: var(--font-size-sm);
-    color: var(--accent-gold);
+    color: var(--color-accent-text);
     margin-bottom: 0;
 }
 
@@ -388,6 +341,7 @@ body.dark-mode .testimonial-author-name {
 .responsive-heading {
     font-size: var(--font-size-2xl);
     font-weight: var(--fw-extrabold);
+    color: var(--color-text);
 }
 
 @media (min-width: 768px) {
@@ -399,70 +353,5 @@ body.dark-mode .testimonial-author-name {
 @media (min-width: 992px) {
     .responsive-heading {
         font-size: var(--font-size-5xl);
-    }
-}
-
-/* ==========================================
-   SPECIAL EFFECTS
-   ========================================== */
-
-.badge-accent {
-    display: inline-block;
-    background-color: var(--bg-gold-light);
-    color: var(--accent-gold);
-    padding: var(--space-1) var(--space-4);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-sm);
-    font-weight: var(--fw-semibold);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-.divider-accent {
-    width: 4rem;
-    height: 4px;
-    background: linear-gradient(to right, var(--primary-color), var(--accent-gold));
-    border-radius: 2px;
-    margin: var(--space-4) 0;
-}
-
-.card-with-border {
-    position: relative;
-    padding: var(--space-8);
-    border-left: 4px solid var(--primary-color);
-    background-color: var(--bg-slate-50);
-}
-
-body.dark-mode .card-with-border {
-    background-color: var(--bg-slate-800);
-}
-
-/* ==========================================
-   MOBILE-FIRST RESPONSIVE ADJUSTMENTS
-   ========================================== */
-
-@media (max-width: 576px) {
-    .hide-mobile {
-        display: none;
-    }
-    
-    .text-mobile-center {
-        text-align: center;
-    }
-    
-    .stack-mobile {
-        flex-direction: column;
-    }
-}
-
-@media (min-width: 768px) {
-    .show-md {
-        display: block;
-    }
-}
-
-@media (min-width: 992px) {
-    .show-lg {
-        display: block;
     }
 }
