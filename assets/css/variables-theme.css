@@ -26,10 +26,27 @@
     --color-disabled-bg: #EDEDED;      /* disabled surface */
 
     /* ==========================================
-       BRAND EXCEPTIONS
+       BRAND EXCEPTIONS & SPECIFIC TOKENS (P3a)
        ========================================== */
     --color-whatsapp: #075E54;         /* accessible WhatsApp green; pair ONLY with white text/icon (7.6:1) */
+    --color-whatsapp-hover: #054840;   /* pressed/hover step for WhatsApp actions */
     --color-instagram: #E1306C;        /* Instagram brand accent */
+    --color-logo-plate: #FAF7F2;       /* named brand exception plate for dark contexts */
+    --shadow-logo-plate: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --color-error: #dc3545;            /* copy failure and error token */
+    --color-carousel-overlay-bg: rgba(17, 24, 39, 0.5);
+    --color-carousel-overlay-border: rgba(255, 255, 255, 0.3);
+    --color-carousel-overlay-hover: rgba(128, 0, 0, 0.9);
+    --color-carousel-pause-bg: rgba(17, 24, 39, 0.65);
+    --color-carousel-pause-hover: rgba(128, 0, 0, 0.95);
+    --color-carousel-dot-legacy-bg: rgba(255, 255, 255, 0.55);
+    --color-carousel-dot-legacy-border: rgba(0, 0, 0, 0.3);
+
+    /* Outline Button Tokens (P2b) */
+    --color-btn-outline-text: var(--color-primary);
+    --color-btn-outline-border: var(--color-primary);
+    --color-btn-outline-hover-bg: var(--color-primary);
+    --color-btn-outline-hover-text: var(--color-on-primary);
 
     /* ==========================================
        TYPOGRAPHY
@@ -165,6 +182,10 @@
         --color-focus: #D9B36A;            /* visible focus ring */
         --color-disabled-text: #6B7280;    /* on --color-disabled-bg #1F2937 */
         --color-disabled-bg: #1F2937;
+        --color-btn-outline-text: var(--color-accent);
+        --color-btn-outline-border: var(--color-accent);
+        --color-btn-outline-hover-bg: var(--color-accent);
+        --color-btn-outline-hover-text: #111827;
     }
 }
 
@@ -187,6 +208,10 @@ body.dark-mode {
     --color-focus: #D9B36A;
     --color-disabled-text: #6B7280;
     --color-disabled-bg: #1F2937;
+    --color-btn-outline-text: var(--color-accent);
+    --color-btn-outline-border: var(--color-accent);
+    --color-btn-outline-hover-bg: var(--color-accent);
+    --color-btn-outline-hover-text: #111827;
 
     --bg-primary-light: rgba(176, 67, 67, 0.15);
     --bg-primary-lighter: rgba(176, 67, 67, 0.08);
@@ -215,6 +240,10 @@ body.light-mode {
     --color-focus: #800000;
     --color-disabled-text: #9E9E9E;
     --color-disabled-bg: #EDEDED;
+    --color-btn-outline-text: var(--color-primary);
+    --color-btn-outline-border: var(--color-primary);
+    --color-btn-outline-hover-bg: var(--color-primary);
+    --color-btn-outline-hover-text: var(--color-on-primary);
 }
 
 /* =======================================================================

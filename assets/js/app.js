@@ -382,7 +382,7 @@ function renderProductCard(product, category) {
                     <div class="product-category-tag">${escapeHtml(categoryName)}</div>
                     <h4 class="product-card-title">${escapeHtml(product.name)}</h4>
                     <p class="product-card-desc mb-2">
-                        ${isGroup ? '<small class="text-muted"><i class="fas fa-info-circle me-1"></i>Part of ' + escapeHtml(categoryName) + ' color series</small>' : '<small class="text-muted">Premium event decor material</small>'}
+                        ${isGroup ? '<small><i class="fas fa-info-circle me-1"></i>Part of ' + escapeHtml(categoryName) + ' color series</small>' : '<small>Premium event decor material</small>'}
                     </p>
                     <div class="product-meta-row">
                         ${priceHtml}
@@ -541,12 +541,14 @@ async function initAllProductsPage() {
             if (grid) {
                 if (filtered.length === 0) {
                     grid.innerHTML = `
-                        <div class="col-12 text-center py-5">
-                            <div class="text-muted">
-                                <i class="fas fa-box-open fs-1 mb-3 d-block text-secondary"></i>
-                                <h5>No matching products found</h5>
-                                <p class="small">Try adjusting your search terms or clearing category filters.</p>
-                                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="clearFilters()">Reset Filters</button>
+                        <div class="col-12 text-center py-5 empty-search-state">
+                            <div class="empty-search-box p-4 mx-auto" style="max-width: 440px;">
+                                <i class="fas fa-search fs-1 mb-3 d-block empty-search-icon" aria-hidden="true"></i>
+                                <h5 class="fw-bold mb-2 empty-search-title">No products found</h5>
+                                <p class="small mb-3 empty-search-desc">We couldn't find any products matching your search. Try checking for typos or resetting your search filters.</p>
+                                <button type="button" class="btn btn-sm btn-reset-search" onclick="clearFilters()">
+                                    <i class="fas fa-undo-alt me-1" aria-hidden="true"></i> Reset Filters
+                                </button>
                             </div>
                         </div>
                     `;
@@ -692,12 +694,12 @@ function getSharedContactBlockHtml(options = {}) {
     }
 
     return `
-        <div class="shared-contact-card p-4 p-md-5 rounded-4 shadow-sm border bg-white text-center">
+        <div class="shared-contact-card p-4 p-md-5 rounded-4 shadow-sm border text-center">
             <div class="mb-3">
                 <i class="fab fa-whatsapp text-success display-4"></i>
             </div>
             <h3 class="h4 fw-bold mb-2">WhatsApp Enquiry</h3>
-            <p class="text-muted mb-4">
+            <p class="mb-4">
                 Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
             </p>
             <div class="d-flex justify-content-center mb-3">
@@ -705,10 +707,10 @@ function getSharedContactBlockHtml(options = {}) {
                     <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
                 </a>
             </div>
-            <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 text-secondary fw-semibold mb-0">
+            <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
                 <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
                 <span class="d-inline-flex align-items-center gap-2">
-                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="footer-phone-link text-dark text-nowrap fw-bold">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
                     <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
                         <i class="far fa-copy" aria-hidden="true"></i>
                         <span class="copy-btn-text">Copy</span>
@@ -717,8 +719,8 @@ function getSharedContactBlockHtml(options = {}) {
             </div>
             <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `
-            <p class="mt-3 mb-0 text-muted">
-                <i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="text-decoration-underline text-dark">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a>
+            <p class="mt-3 mb-0">
+                <i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="contact-card-phone-link text-decoration-underline">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a>
             </p>
             ` : ''}
         </div>
@@ -1047,6 +1049,30 @@ function initHeroCarousel() {
             dot.addEventListener('click', () => {
                 updateSlide(idx);
                 startTimer();
+            });
+
+            // Arrow-key roving focus movement between dots (P3b)
+            dot.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    targetIdx = (idx + 1) % dots.length;
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    targetIdx = (idx - 1 + dots.length) % dots.length;
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    targetIdx = dots.length - 1;
+                }
+
+                if (targetIdx !== null) {
+                    dots[targetIdx].focus();
+                    updateSlide(targetIdx);
+                    startTimer();
+                }
             });
         });
 

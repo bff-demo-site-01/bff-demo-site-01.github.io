@@ -165,6 +165,31 @@ header {
     }
 }
 
+/* ==========================================
+   HEADER LOGO DARK MODE BACKING PLATE (P2c)
+   Matches footer cream plate; preserves approved size and centered position
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(.light-mode) .nav-logo img {
+        background-color: var(--color-logo-plate) !important;
+        padding: 0.35rem 0.75rem !important;
+        border-radius: var(--radius-md) !important;
+        box-shadow: var(--shadow-logo-plate) !important;
+        box-sizing: border-box;
+    }
+}
+
+[data-theme="dark"] .nav-logo img,
+html.dark-mode .nav-logo img,
+body.dark-mode .nav-logo img {
+    background-color: var(--color-logo-plate) !important;
+    padding: 0.35rem 0.75rem !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-logo-plate) !important;
+    box-sizing: border-box;
+}
+
 .navbar-desktop.open .nav-menu {
     display: flex;
     flex-direction: column;
@@ -234,16 +259,6 @@ header {
 .theme-toggle-btn:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
-}
-
-@media (max-width: 991.98px) {
-    .navbar-desktop.open .theme-toggle-btn {
-        margin-top: 0.75rem;
-        margin-bottom: 0.5rem;
-        width: 100%;
-        justify-content: center;
-        padding: 0.65rem 1rem;
-    }
 }
 
 /* DESKTOP — hamburger hidden, logo absolutely centered */
@@ -429,9 +444,9 @@ header {
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
-    background: rgba(17, 24, 39, 0.5);
+    background: var(--color-carousel-overlay-bg);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--color-carousel-overlay-border);
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -444,7 +459,7 @@ header {
 }
 
 .carousel-control:hover {
-    background: rgba(128, 0, 0, 0.9);
+    background: var(--color-carousel-overlay-hover);
     border-color: var(--accent-gold);
     color: #ffffff;
 }
@@ -470,11 +485,11 @@ header {
     width: 36px;
     height: 36px;
     font-size: 0.85rem;
-    background: rgba(17, 24, 39, 0.65);
+    background: var(--color-carousel-pause-bg);
 }
 
 .hero-carousel-track .carousel-pause:hover {
-    background: rgba(128, 0, 0, 0.95);
+    background: var(--color-carousel-pause-hover);
 }
 
 /* Indicators */
@@ -496,8 +511,8 @@ header {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(0, 0, 0, 0.3);
+    background: var(--color-carousel-dot-legacy-bg);
+    border: 1px solid var(--color-carousel-dot-legacy-border);
     cursor: pointer;
     transition: all 0.3s ease;
     padding: 0;
@@ -595,14 +610,14 @@ header {
 
 .hero-intro-section .btn-hero-secondary {
     background-color: transparent;
-    color: var(--color-primary);
-    border: 2px solid var(--color-primary);
+    color: var(--color-btn-outline-text);
+    border: 2px solid var(--color-btn-outline-border);
 }
 
 .hero-intro-section .btn-hero-secondary:hover {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--color-btn-outline-hover-bg);
+    border-color: var(--color-btn-outline-hover-bg);
+    color: var(--color-btn-outline-hover-text);
 }
 
 /* ==========================================
@@ -875,8 +890,8 @@ header {
 }
 
 .service-card .btn-outline-primary {
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
+    border: 1px solid var(--color-btn-outline-border);
+    color: var(--color-btn-outline-text);
     background-color: transparent;
     border-radius: var(--radius-full);
     font-weight: 600;
@@ -887,9 +902,9 @@ header {
 }
 
 .service-card .btn-outline-primary:hover {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--color-btn-outline-hover-bg);
+    border-color: var(--color-btn-outline-hover-bg);
+    color: var(--color-btn-outline-hover-text);
 }
 
 .service-card .btn-outline-primary:focus-visible {
@@ -1042,7 +1057,7 @@ header {
 }
 
 .gallery-view-all {
-    color: var(--color-primary);
+    color: var(--color-btn-outline-text);
     font-weight: 700;
     text-decoration: none;
     display: flex;
@@ -1052,7 +1067,7 @@ header {
 }
 
 .gallery-view-all:hover {
-    color: var(--color-primary-hover);
+    color: var(--color-btn-outline-hover-bg);
     gap: 0.75rem;
 }
 
@@ -1383,9 +1398,9 @@ footer {
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-md);
-    background-color: #FAF7F2;
+    background-color: var(--color-logo-plate);
     padding: 0.45rem 0.85rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-logo-plate);
     flex-shrink: 0;
 }
 
@@ -1508,7 +1523,7 @@ footer {
 }
 
 .footer-whatsapp-btn:hover {
-    background-color: #054840 !important;
+    background-color: var(--color-whatsapp-hover) !important;
     color: #ffffff !important;
     transform: translateY(-1px);
 }
@@ -1601,8 +1616,8 @@ footer {
    ========================================== */
 
 .shared-contact-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-surface) !important;
+    border: 1px solid var(--color-border) !important;
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
     transition: transform var(--transition-base), box-shadow var(--transition-base);
@@ -1612,7 +1627,8 @@ footer {
     color: var(--color-text);
 }
 
-.shared-contact-card p {
+.shared-contact-card p,
+.shared-contact-card .contact-phone-wrapper {
     color: var(--color-text-secondary);
 }
 
@@ -1647,8 +1663,8 @@ footer {
 }
 
 .btn-copy-phone.copy-failed {
-    background-color: #dc3545 !important;
-    border-color: #dc3545 !important;
+    background-color: var(--color-error) !important;
+    border-color: var(--color-error) !important;
     color: #ffffff !important;
 }
 

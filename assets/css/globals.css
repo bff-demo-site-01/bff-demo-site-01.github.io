@@ -709,9 +709,65 @@ footer .footer-phone-link:hover {
     text-decoration: underline;
 }
 
-.shared-contact-card .footer-phone-link:hover,
-.shared-contact-card .footer-phone-link:focus-visible {
+/* ==========================================
+   SHARED CONTACT CARD PHONE LINK (P1b)
+   Dedicated readable styling independent of footer
+   ========================================== */
+
+.contact-card-phone-link {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--transition-fast);
+}
+
+.contact-card-phone-link:hover {
     color: var(--color-primary);
     text-decoration: underline;
+}
+
+.contact-card-phone-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* ==========================================
+   ABOUT PAGE CARD LINKS (P1d)
+   ========================================== */
+
+.category-card-link,
+.about-collection-card a {
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
+}
+
+.category-card-link:hover,
+.about-collection-card a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+/* ==========================================
+   LEGAL PAGE BODY TEXT (P2d)
+   ========================================== */
+
+.legal-body-text {
+    color: var(--color-text-secondary) !important;
+}
+
+/* ==========================================
+   OUTLINE BUTTON PALETTE OVERRIDE (P2b)
+   ========================================== */
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-btn-outline-text);
+    --bs-btn-border-color: var(--color-btn-outline-border);
+    --bs-btn-hover-color: var(--color-btn-outline-hover-text);
+    --bs-btn-hover-bg: var(--color-btn-outline-hover-bg);
+    --bs-btn-hover-border-color: var(--color-btn-outline-hover-bg);
+    --bs-btn-active-color: var(--color-btn-outline-hover-text);
+    --bs-btn-active-bg: var(--color-btn-outline-hover-bg);
+    --bs-btn-active-border-color: var(--color-btn-outline-hover-bg);
 }
 
