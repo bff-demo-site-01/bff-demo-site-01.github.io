@@ -261,6 +261,17 @@ body.dark-mode .nav-logo img {
     outline-offset: 2px;
 }
 
+.hamburger:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+.nav-link-desktop:focus-visible,
+.navbar-desktop.open .nav-link-desktop:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
 /* DESKTOP — hamburger hidden, logo absolutely centered */
 @media (min-width: 992px) {
     .nav-menu {
@@ -575,6 +586,15 @@ body.dark-mode .nav-logo img {
 
 .hero-intro-section .hero-title .accent {
     color: var(--color-accent-text);
+}
+
+.hero-intro-section .hero-tagline {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.35;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
 }
 
 .hero-intro-section .hero-description {

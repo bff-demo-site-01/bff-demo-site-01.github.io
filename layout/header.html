@@ -1,18 +1,27 @@
     <header>
         <!-- Sticky Navigation Bar -->
         <nav class="navbar navbar-desktop sticky-top" id="main-nav">
-            <div class="nav-menu">
+            <a href="/" class="nav-logo">
+                <img src="../assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" />
+            </a>
+
+            <!-- Mobile only -->
+            <button class="hamburger d-lg-none" aria-label="Toggle navigation" type="button" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
                 <ul class="nav-left list-unstyled mb-0">
-                    <li><a class="nav-link-desktop" href="../index.html">Home</a></li>
-                    <li><a class="nav-link-desktop" href="../index.html#services">Collections</a></li>
-                    <li><a class="nav-link-desktop" href="../categories/index.html">All Categories</a></li>
-                    <li><a class="nav-link-desktop" href="../products/index.html">Our Products</a></li>
+                    <li><a class="nav-link-desktop" href="/">Home</a></li>
+                    <li><a class="nav-link-desktop" href="/#services">Collections</a></li>
+                    <li><a class="nav-link-desktop" href="/categories/">All Categories</a></li>
+                    <li><a class="nav-link-desktop" href="/products/">Our Products</a></li>
                 </ul>
 
                 <ul class="nav-right list-unstyled mb-0">
-                    <li><a class="nav-link-desktop" href="../about/index.html">About</a></li>
-                    <li><a class="nav-link-desktop" href="../index.html#gallery">Gallery</a></li>
-                    <li><a class="nav-link-desktop" href="../contact/index.html">Contact</a></li>
+                    <li><a class="nav-link-desktop" href="/about/">About</a></li>
+                    <li><a class="nav-link-desktop" href="/#gallery">Gallery</a></li>
+                    <li><a class="nav-link-desktop" href="/contact/">Contact</a></li>
                     <li>
                         <button type="button" class="theme-toggle-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
                             <i class="fas fa-moon" aria-hidden="true"></i>
@@ -21,14 +30,5 @@
                     </li>
                 </ul>
             </div>
-
-            <a href="../index.html" class="nav-logo">
-                <img src="../assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" />
-            </a>
-
-            <!-- Mobile only -->
-            <button class="hamburger d-lg-none" aria-label="Toggle navigation" type="button" onclick="document.getElementById('main-nav').classList.toggle('open')">
-                <span></span><span></span><span></span>
-            </button>
         </nav>
     </header>

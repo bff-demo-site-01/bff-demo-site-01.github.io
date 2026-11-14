@@ -409,7 +409,11 @@ async function initCategoryPage(categoryId) {
         const categoryProducts = data.products.filter(p => p.categoryId.toLowerCase() === categoryId.toLowerCase());
 
         // Update page meta / hero if present
-        document.title = `${category.name} Collection - MSR Tent Mart`;
+        if (categoryId.toLowerCase() === 'sofa') {
+            document.title = 'Wedding & Event Sofa Collection | MSR Tent Mart';
+        } else {
+            document.title = `${category.name} Collection - MSR Tent Mart`;
+        }
 
         const heroTitle = document.querySelector('.hero-title');
         if (heroTitle) {
@@ -616,6 +620,16 @@ async function initAllProductsPage() {
 // 8. HOMEPAGE SERVICES INITIALIZATION
 // ==========================================
 async function initHomePage() {
+    const categoryButtonLabels = {
+        'sofa': 'View Wedding Sofas',
+        'mate': 'View Mate Seating',
+        'screen': 'View Decorative Screens',
+        'flower': 'View Floral Arrangements',
+        'bouquet': 'View Bouquets',
+        'mums': 'View Chrysanthemums',
+        'carnation': 'View Carnations'
+    };
+
     try {
         const data = await fetchCatalogueData();
         const servicesRow = document.querySelector('#services .row.gap-responsive');
@@ -630,7 +644,7 @@ async function initHomePage() {
                         <h4>${escapeHtml(c.name)} Collection</h4>
                         <p>${escapeHtml(c.description)}</p>
                         <span class="badge mb-3">${c.productCount} items</span>
-                        <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                        <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">${categoryButtonLabels[c.id.toLowerCase()] || 'View Collection'}</a>
                     </div>
                 </div>
             `).join('');
@@ -846,6 +860,7 @@ async function loadComponents() {
         renderFooterSocial();
         renderFooterCopyright();
         setActiveNavigation();
+        initNavigation();
         initLazyBackgrounds();
         initHeroCarousel();
         updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
@@ -882,6 +897,7 @@ async function loadComponents() {
         renderFooterSocial();
         renderFooterCopyright();
         setActiveNavigation();
+        initNavigation();
         initLazyBackgrounds();
         initHeroCarousel();
         updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
@@ -917,11 +933,11 @@ function setActiveNavigation() {
         const href = link.getAttribute('href') || '';
 
         if (isHome) {
-            if (href.endsWith('index.html') && !href.includes('#') && !href.includes('/')) {
+            if (href === '/' || href === './' || href === 'index.html' || (href.endsWith('index.html') && !href.includes('#') && !href.includes('/'))) {
                 link.classList.add('active');
             }
         } else if (isCategoriesIndex) {
-            if (href.includes('categories/index.html') || href.endsWith('/categories/')) {
+            if (href === '/categories/' || href.includes('categories/index.html') || href.endsWith('/categories/')) {
                 link.classList.add('active');
             }
         } else if (isProducts || isCategoryPage) {
@@ -939,6 +955,75 @@ function setActiveNavigation() {
         }
     });
 }
+
+function initNavigation() {
+    const mainNav = document.getElementById('main-nav');
+    if (!mainNav) return;
+    if (mainNav.dataset.navInitialized === 'true') return;
+    mainNav.dataset.navInitialized = 'true';
+
+    const hamburger = mainNav.querySelector('.hamburger');
+    const navMenu = mainNav.querySelector('.nav-menu');
+    const navLinks = mainNav.querySelectorAll('.nav-link-desktop');
+
+    function closeMenu(returnFocusToHamburger) {
+        if (!mainNav.classList.contains('open')) return;
+        mainNav.classList.remove('open');
+        if (hamburger) {
+            hamburger.setAttribute('aria-expanded', 'false');
+            if (returnFocusToHamburger) {
+                hamburger.focus();
+            }
+        }
+    }
+
+    function openMenu() {
+        if (mainNav.classList.contains('open')) return;
+        mainNav.classList.add('open');
+        if (hamburger) {
+            hamburger.setAttribute('aria-expanded', 'true');
+        }
+        const firstLink = navMenu ? navMenu.querySelector('a.nav-link-desktop, a[href]') : null;
+        if (firstLink) {
+            firstLink.focus();
+        }
+    }
+
+    function toggleMenu() {
+        if (mainNav.classList.contains('open')) {
+            closeMenu(true);
+        } else {
+            openMenu();
+        }
+    }
+
+    if (hamburger) {
+        hamburger.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleMenu();
+        });
+    }
+
+    // Activate a menu link -> menu closes, normal navigation/scroll proceeds (do NOT force focus back to hamburger)
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            closeMenu(false);
+        });
+    });
+
+    // Escape closes mobile menu if open
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+            if (mainNav.classList.contains('open')) {
+                e.preventDefault();
+                closeMenu(true);
+            }
+        }
+    });
+}
+
+window.initNavigation = initNavigation;
+window.setActiveNavigation = setActiveNavigation;
 
 // ==========================================
 // 10. HERO IMAGE CAROUSEL ENGINE (V8)
@@ -1212,9 +1297,11 @@ if (typeof document !== 'undefined') {
         document.addEventListener('DOMContentLoaded', () => {
             initHeroCarousel();
             initThemeListeners();
+            initNavigation();
         });
     } else {
         initHeroCarousel();
         initThemeListeners();
+        initNavigation();
     }
 }

@@ -11,7 +11,7 @@
     <title>MSR Tent Mart & Decoration Materials</title>
 
     <script>
-        (function() {
+        (function () {
             try {
                 var saved = localStorage.getItem('msr-theme');
                 var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -20,7 +20,7 @@
                 if (theme === 'dark') {
                     document.documentElement.classList.add('dark-mode');
                 }
-            } catch(e) {}
+            } catch (e) { }
         })();
     </script>
 
@@ -31,34 +31,45 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Preload Hero LCP Image early in <head> with responsive imagesrcset and imagesizes matching <picture> -->
-    <link rel="preload" as="image" type="image/webp" href="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp" imagesrcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" imagesizes="(max-width: 480px) 480px, (max-width: 768px) 768px, 1200px" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp"
+        imagesrcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w"
+        imagesizes="(max-width: 480px) 480px, (max-width: 768px) 768px, 1200px" fetchpriority="high">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome for icons (loaded non-render-blocking with fallback) -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"
+        media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    </noscript>
 
     <!-- MSR Tent Mart Custom Stylesheets -->
     <link href="assets/css/variables-theme.css" rel="stylesheet">
     <link href="assets/css/globals.css" rel="stylesheet">
     <link href="assets/css/index.css" rel="stylesheet">
     <link href="assets/css/catalogue.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="assets/css/catalogue.css" rel="stylesheet"></noscript>
+    <noscript>
+        <link href="assets/css/catalogue.css" rel="stylesheet">
+    </noscript>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="MSR Tent Mart supplies event decoration materials: sofa sets, mate covers, floral screens, artificial flowers, bouquets, mums, and carnations for weddings and events.">
+    <meta name="description"
+        content="MSR Tent Mart supplies event decoration materials: sofa sets, mate covers, floral screens, artificial flowers, bouquets, mums, and carnations for weddings and events.">
     <link rel="canonical" href="https://bff-demo-site-01.github.io/">
     <!-- Open Graph -->
     <meta property="og:title" content="MSR Tent Mart & Decoration Materials">
-    <meta property="og:description" content="MSR Tent Mart supplies event decoration materials: sofa sets, mate covers, floral screens, artificial flowers, bouquets, mums, and carnations for weddings and events.">
+    <meta property="og:description"
+        content="MSR Tent Mart supplies event decoration materials: sofa sets, mate covers, floral screens, artificial flowers, bouquets, mums, and carnations for weddings and events.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bff-demo-site-01.github.io/">
-    <meta property="og:image" content="https://bff-demo-site-01.github.io/assets/images/gallery/msr-tent-mart-hero-img.png">
+    <meta property="og:image"
+        content="https://bff-demo-site-01.github.io/assets/images/gallery/msr-tent-mart-hero-img.png">
     <!-- JSON-LD Organization -->
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"MSR Tent Mart","url":"https://bff-demo-site-01.github.io/"}
@@ -73,22 +84,35 @@
 
 <body>
 
-        <header>
+    <header>
 
         <!-- Sticky Navigation Bar -->
 
         <nav class="navbar navbar-desktop sticky-top" id="main-nav">
 
-            <div class="nav-menu">
+            <a href="/" class="nav-logo">
+                <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" />
+            </a>
+
+            <!-- Mobile only -->
+
+            <button class="hamburger d-lg-none" aria-label="Toggle navigation" type="button" aria-expanded="false"
+                aria-controls="nav-menu">
+
+                <span></span><span></span><span></span>
+
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
                 <ul class="nav-left list-unstyled mb-0">
 
-                    <li><a class="nav-link-desktop" href="index.html">Home</a></li>
+                    <li><a class="nav-link-desktop" href="/">Home</a></li>
 
-                    <li><a class="nav-link-desktop" href="index.html#services">Collections</a></li>
+                    <li><a class="nav-link-desktop" href="/#services">Collections</a></li>
 
-                    <li><a class="nav-link-desktop" href="categories/index.html">All Categories</a></li>
+                    <li><a class="nav-link-desktop" href="/categories/">All Categories</a></li>
 
-                    <li><a class="nav-link-desktop" href="products/index.html">Our Products</a></li>
+                    <li><a class="nav-link-desktop" href="/products/">Our Products</a></li>
 
                 </ul>
 
@@ -96,14 +120,15 @@
 
                 <ul class="nav-right list-unstyled mb-0">
 
-                    <li><a class="nav-link-desktop" href="about/index.html">About</a></li>
+                    <li><a class="nav-link-desktop" href="/about/">About</a></li>
 
-                    <li><a class="nav-link-desktop" href="index.html#gallery">Gallery</a></li>
+                    <li><a class="nav-link-desktop" href="/#gallery">Gallery</a></li>
 
-                    <li><a class="nav-link-desktop" href="contact/index.html">Contact</a></li>
+                    <li><a class="nav-link-desktop" href="/contact/">Contact</a></li>
 
                     <li>
-                        <button type="button" class="theme-toggle-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+                        <button type="button" class="theme-toggle-btn" aria-label="Switch to dark theme"
+                            title="Switch to dark theme">
                             <i class="fas fa-moon" aria-hidden="true"></i>
                             <span class="theme-toggle-text visually-hidden">Dark</span>
                         </button>
@@ -111,22 +136,6 @@
 
                 </ul>
             </div>
-
-
-
-            <a href="index.html" class="nav-logo">
-                <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" />
-            </a>
-
-
-
-            <!-- Mobile only -->
-
-            <button class="hamburger d-lg-none" aria-label="Toggle navigation" type="button" onclick="document.getElementById('main-nav').classList.toggle('open')">
-
-                <span></span><span></span><span></span>
-
-            </button>
 
         </nav>
 
@@ -140,26 +149,53 @@
         <section class="hero-carousel" aria-label="Featured showcase carousel">
             <div class="hero-carousel-track">
                 <picture class="carousel-slide active">
-                    <source type="image/webp" media="(max-width: 768px)" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w" sizes="(max-width: 480px) 480px, 768px">
-                    <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w" sizes="(max-width: 768px) 100vw, 1200px">
-                    <source media="(max-width: 768px)" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w" sizes="(max-width: 480px) 480px, 768px">
-                    <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.jpg" srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.jpg 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="MSR Tent Mart luxury event setup showcase" fetchpriority="high" width="1200" height="1200">
+                    <source type="image/webp" media="(max-width: 768px)"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w"
+                        sizes="(max-width: 480px) 480px, 768px">
+                    <source type="image/webp"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w"
+                        sizes="(max-width: 768px) 100vw, 1200px">
+                    <source media="(max-width: 768px)"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w"
+                        sizes="(max-width: 480px) 480px, 768px">
+                    <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.jpg"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.jpg 1200w"
+                        sizes="(max-width: 768px) 100vw, 1200px" alt="MSR Tent Mart luxury event setup showcase"
+                        fetchpriority="high" width="1200" height="1200">
                 </picture>
                 <picture class="carousel-slide">
-                    <source type="image/webp" srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp 810w" sizes="(max-width: 768px) 100vw, 810px">
-                    <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg" srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg 810w" sizes="(max-width: 768px) 100vw, 810px" alt="MSR Tent Mart red and white rose floral decoration backdrop" loading="lazy" decoding="async" width="810" height="1080">
+                    <source type="image/webp"
+                        srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp 810w"
+                        sizes="(max-width: 768px) 100vw, 810px">
+                    <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg"
+                        srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg 810w"
+                        sizes="(max-width: 768px) 100vw, 810px"
+                        alt="MSR Tent Mart red and white rose floral decoration backdrop" loading="lazy"
+                        decoding="async" width="810" height="1080">
                 </picture>
                 <picture class="carousel-slide">
-                    <source type="image/webp" srcset="assets/images/products/sofa/sofa-01-480w.webp 480w, assets/images/products/sofa/sofa-01-768w.webp 768w, assets/images/products/sofa/sofa-01.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
-                    <img src="assets/images/products/sofa/sofa-01.jpeg" alt="MSR Tent Mart premium wedding and event sofa seating setup" loading="lazy" decoding="async" width="800" height="600">
+                    <source type="image/webp"
+                        srcset="assets/images/products/sofa/sofa-01-480w.webp 480w, assets/images/products/sofa/sofa-01-768w.webp 768w, assets/images/products/sofa/sofa-01.webp 800w"
+                        sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/sofa/sofa-01.jpeg"
+                        alt="MSR Tent Mart premium wedding and event sofa seating setup" loading="lazy" decoding="async"
+                        width="800" height="600">
                 </picture>
                 <picture class="carousel-slide">
-                    <source type="image/webp" srcset="assets/images/products/flower/mf-pr-001-480w.webp 480w, assets/images/products/flower/mf-pr-001-768w.webp 768w, assets/images/products/flower/mf-pr-001.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
-                    <img src="assets/images/products/flower/mf-pr-001.jpg" alt="MSR Tent Mart elegant pink rose floral decoration runner" loading="lazy" decoding="async" width="800" height="600">
+                    <source type="image/webp"
+                        srcset="assets/images/products/flower/mf-pr-001-480w.webp 480w, assets/images/products/flower/mf-pr-001-768w.webp 768w, assets/images/products/flower/mf-pr-001.webp 800w"
+                        sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/flower/mf-pr-001.jpg"
+                        alt="MSR Tent Mart elegant pink rose floral decoration runner" loading="lazy" decoding="async"
+                        width="800" height="600">
                 </picture>
                 <picture class="carousel-slide">
-                    <source type="image/webp" srcset="assets/images/products/bouquet/mf-bw-017-480w.webp 480w, assets/images/products/bouquet/mf-bw-017-768w.webp 768w, assets/images/products/bouquet/mf-bw-017.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
-                    <img src="assets/images/products/bouquet/mf-bw-017.jpg" alt="MSR Tent Mart white rose bouquet centerpiece arrangement" loading="lazy" decoding="async" width="800" height="600">
+                    <source type="image/webp"
+                        srcset="assets/images/products/bouquet/mf-bw-017-480w.webp 480w, assets/images/products/bouquet/mf-bw-017-768w.webp 768w, assets/images/products/bouquet/mf-bw-017.webp 800w"
+                        sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/bouquet/mf-bw-017.jpg"
+                        alt="MSR Tent Mart white rose bouquet centerpiece arrangement" loading="lazy" decoding="async"
+                        width="800" height="600">
                 </picture>
             </div>
             <div class="carousel-controls-bar">
@@ -167,16 +203,22 @@
                     <i class="fas fa-chevron-left" aria-hidden="true"></i>
                 </button>
                 <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
-                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
-                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
-                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
-                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
-                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab"
+                        aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab"
+                        aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab"
+                        aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab"
+                        aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab"
+                        aria-selected="false"></button>
                 </div>
                 <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
                     <i class="fas fa-chevron-right" aria-hidden="true"></i>
                 </button>
-                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay"
+                    aria-pressed="false">
                     <i class="fas fa-pause" aria-hidden="true"></i>
                 </button>
             </div>
@@ -187,10 +229,14 @@
             <div class="container-max mx-auto px-responsive hero-intro-content">
                 <span class="hero-badge">Premium Event Solutions</span>
                 <h1 class="hero-title">
-                    Crafting Unforgettable <span class="accent">Event Spaces</span>
+                    Wedding &amp; Event <span class="accent">Decoration Materials</span>
                 </h1>
+                <p class="hero-tagline">
+                    Crafting Unforgettable Event Spaces
+                </p>
                 <p class="hero-description">
-                    The ultimate destination for luxury tents, sophisticated decor materials, and bespoke event styling that leaves a lasting impression.
+                    The ultimate destination for luxury tents, sophisticated decor materials, and bespoke event styling
+                    that leaves a lasting impression.
                 </p>
                 <div class="hero-buttons">
                     <a href="#services" class="btn btn-hero btn-hero-primary">View Collections</a>
@@ -239,7 +285,8 @@
 
                             <span class="badge mb-3">7 items</span>
 
-                            <a href="categories/sofa.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/sofa.html" class="btn btn-sm btn-outline-primary mt-auto">View Wedding
+                                Sofas</a>
 
                         </div>
 
@@ -265,7 +312,8 @@
 
                             <span class="badge mb-3">21 items</span>
 
-                            <a href="categories/mate.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/mate.html" class="btn btn-sm btn-outline-primary mt-auto">View Mate
+                                Seating</a>
 
                         </div>
 
@@ -291,7 +339,8 @@
 
                             <span class="badge mb-3">4 items</span>
 
-                            <a href="categories/screen.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/screen.html" class="btn btn-sm btn-outline-primary mt-auto">View
+                                Decorative Screens</a>
 
                         </div>
 
@@ -317,7 +366,8 @@
 
                             <span class="badge mb-3">21 items</span>
 
-                            <a href="categories/flower.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/flower.html" class="btn btn-sm btn-outline-primary mt-auto">View Floral
+                                Arrangements</a>
 
                         </div>
 
@@ -343,7 +393,8 @@
 
                             <span class="badge mb-3">4 items</span>
 
-                            <a href="categories/bouquet.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/bouquet.html" class="btn btn-sm btn-outline-primary mt-auto">View
+                                Bouquets</a>
 
                         </div>
 
@@ -369,7 +420,8 @@
 
                             <span class="badge mb-3">7 items</span>
 
-                            <a href="categories/mums.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/mums.html" class="btn btn-sm btn-outline-primary mt-auto">View
+                                Chrysanthemums</a>
 
                         </div>
 
@@ -395,7 +447,8 @@
 
                             <span class="badge mb-3">13 items</span>
 
-                            <a href="categories/carnation.html" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
+                            <a href="categories/carnation.html" class="btn btn-sm btn-outline-primary mt-auto">View
+                                Carnations</a>
 
                         </div>
 
@@ -421,8 +474,14 @@
 
                         <div class="experience-image">
                             <picture>
-                                <source type="image/webp" srcset="assets/images/products/sofa/ms-w1-001-480w.webp 480w, assets/images/products/sofa/ms-w1-001-768w.webp 768w, assets/images/products/sofa/ms-w1-001.webp 1000w" sizes="(max-width: 991px) 100vw, 50vw">
-                                <img src="assets/images/products/sofa/ms-w1-001.jpg" srcset="assets/images/products/sofa/ms-w1-001-480w.jpg 480w, assets/images/products/sofa/ms-w1-001-768w.jpg 768w, assets/images/products/sofa/ms-w1-001.jpg 1000w" sizes="(max-width: 991px) 100vw, 50vw" alt="MSR Tent Mart premium event setup with elegant sofa seating" class="experience-img" loading="lazy" decoding="async" width="800" height="600">
+                                <source type="image/webp"
+                                    srcset="assets/images/products/sofa/ms-w1-001-480w.webp 480w, assets/images/products/sofa/ms-w1-001-768w.webp 768w, assets/images/products/sofa/ms-w1-001.webp 1000w"
+                                    sizes="(max-width: 991px) 100vw, 50vw">
+                                <img src="assets/images/products/sofa/ms-w1-001.jpg"
+                                    srcset="assets/images/products/sofa/ms-w1-001-480w.jpg 480w, assets/images/products/sofa/ms-w1-001-768w.jpg 768w, assets/images/products/sofa/ms-w1-001.jpg 1000w"
+                                    sizes="(max-width: 991px) 100vw, 50vw"
+                                    alt="MSR Tent Mart premium event setup with elegant sofa seating"
+                                    class="experience-img" loading="lazy" decoding="async" width="800" height="600">
                             </picture>
                             <div class="experience-badge">
 
@@ -460,7 +519,8 @@
 
                         <p class="why-choose-description">
 
-                            We don't just provide materials; we create experiences. Our commitment to quality and attention to detail makes us the preferred choice for premium event decorations.
+                            We don't just provide materials; we create experiences. Our commitment to quality and
+                            attention to detail makes us the preferred choice for premium event decorations.
 
                         </p>
 
@@ -559,14 +619,27 @@
                     <!-- Lazy background loading with noscript fallback for no-JS environments -->
                     <noscript>
                         <style>
-                            .gallery-item-1 { background-image: url('assets/images/products/sofa-white-ms-w1-001.jpg') !important; }
-                            .gallery-item-2 { background-image: url('assets/images/products/mate-5223-grey-mm-gy-001.jpg') !important; }
-                            .gallery-item-3 { background-image: url('assets/images/products/flower-pink-rose-mf-pr-001.jpg') !important; }
-                            .gallery-item-4 { background-image: url('assets/images/products/carnation-pink-mc-pk-001.jpg') !important; }
+                            .gallery-item-1 {
+                                background-image: url('assets/images/products/sofa-white-ms-w1-001.jpg') !important;
+                            }
+
+                            .gallery-item-2 {
+                                background-image: url('assets/images/products/mate-5223-grey-mm-gy-001.jpg') !important;
+                            }
+
+                            .gallery-item-3 {
+                                background-image: url('assets/images/products/flower-pink-rose-mf-pr-001.jpg') !important;
+                            }
+
+                            .gallery-item-4 {
+                                background-image: url('assets/images/products/carnation-pink-mc-pk-001.jpg') !important;
+                            }
                         </style>
                     </noscript>
 
-                    <a href="categories/sofa.html" class="gallery-item gallery-item-1" data-bg="assets/images/products/sofa-white-ms-w1-001.jpg" aria-label="Sofa White - View Sofa Collection">
+                    <a href="categories/sofa.html" class="gallery-item gallery-item-1"
+                        data-bg="assets/images/products/sofa-white-ms-w1-001.jpg"
+                        aria-label="Sofa White - View Sofa Collection">
 
                         <div class="gallery-item-content">
 
@@ -580,7 +653,9 @@
 
 
 
-                    <a href="categories/mate.html" class="gallery-item gallery-item-2" data-bg="assets/images/products/mate-5223-grey-mm-gy-001.jpg" aria-label="Mate 5223 Grey - View Mate Collection">
+                    <a href="categories/mate.html" class="gallery-item gallery-item-2"
+                        data-bg="assets/images/products/mate-5223-grey-mm-gy-001.jpg"
+                        aria-label="Mate 5223 Grey - View Mate Collection">
 
                         <div class="gallery-item-content">
 
@@ -594,7 +669,9 @@
 
 
 
-                    <a href="categories/flower.html" class="gallery-item gallery-item-3" data-bg="assets/images/products/flower-pink-rose-mf-pr-001.jpg" aria-label="Flower Pink Rose - View Flower Collection">
+                    <a href="categories/flower.html" class="gallery-item gallery-item-3"
+                        data-bg="assets/images/products/flower-pink-rose-mf-pr-001.jpg"
+                        aria-label="Flower Pink Rose - View Flower Collection">
 
                         <div class="gallery-item-content">
 
@@ -608,7 +685,9 @@
 
 
 
-                    <a href="categories/carnation.html" class="gallery-item gallery-item-4" data-bg="assets/images/products/carnation-pink-mc-pk-001.jpg" aria-label="Carnation Pink - View Carnation Collection">
+                    <a href="categories/carnation.html" class="gallery-item gallery-item-4"
+                        data-bg="assets/images/products/carnation-pink-mc-pk-001.jpg"
+                        aria-label="Carnation Pink - View Carnation Collection">
 
                         <div class="gallery-item-content">
 
@@ -642,7 +721,9 @@
                         <h2 class="section-title">Get in Touch With Us</h2>
                         <div class="section-divider ms-0"></div>
                         <p class="why-choose-description mb-4">
-                            We supply decorative event materials and tent mart essentials for weddings, receptions, and celebrations. Connect with us directly on WhatsApp to check availability, discuss requirements, or ask any questions.
+                            We supply decorative event materials and tent mart essentials for weddings, receptions, and
+                            celebrations. Connect with us directly on WhatsApp to check availability, discuss
+                            requirements, or ask any questions.
                         </p>
                         <div class="d-flex align-items-center gap-3">
                             <div class="contact-info-icon">
@@ -650,7 +731,8 @@
                             </div>
                             <div>
                                 <h5 class="mb-0 fw-bold">Quick WhatsApp Response</h5>
-                                <p class="small mb-0 legal-body-text">Prefilled product inquiries or general questions</p>
+                                <p class="small mb-0 legal-body-text">Prefilled product inquiries or general questions
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -662,16 +744,22 @@
                                 </div>
                                 <h3 class="h4 fw-bold mb-2">WhatsApp Enquiry</h3>
                                 <p class="mb-4">
-                                    Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
+                                    Chat with us directly on WhatsApp to check availability, discuss custom
+                                    requirements, or request pricing for our event decoration items.
                                 </p>
                                 <div class="d-flex justify-content-center mb-3">
-                                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
+                                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials."
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
                                         <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
                                     </a>
                                 </div>
-                                <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
+                                <div
+                                    class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
                                     <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
-                                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">+91&nbsp;63845&nbsp;00051</a>
+                                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials."
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="contact-card-phone-link text-nowrap fw-bold">+91&nbsp;63845&nbsp;00051</a>
                                 </div>
                             </div>
                         </div>
@@ -692,15 +780,18 @@
                 <div class="col-span-1 md:col-span-1">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
-                            <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart" class="footer-brand-logo" />
+                            <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart"
+                                class="footer-brand-logo" />
                         </div>
                         <div class="footer-brand-title">MSR TENT MART</div>
                     </div>
                     <p class="footer-description">
-                        Setting the standard for premium event materials and tent solutions. Making every celebration extraordinary.
+                        Setting the standard for premium event materials and tent solutions. Making every celebration
+                        extraordinary.
                     </p>
                     <div class="footer-social">
-                        <a href="https://www.instagram.com/msr.tentmart.decorations" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <a href="https://www.instagram.com/msr.tentmart.decorations" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
                     </div>
@@ -709,44 +800,48 @@
                 <div class="footer-column">
                     <h5>Quick Links</h5>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html#services">Collections</a></li>
-                        <li><a href="products/index.html">Our Products</a></li>
-                        <li><a href="categories/index.html">All Categories</a></li>
-                        <li><a href="about/index.html">About Us</a></li>
-                        <li><a href="index.html#gallery">Gallery</a></li>
-                        <li><a href="contact/index.html">Contact Us</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/#services">Collections</a></li>
+                        <li><a href="/products/">Our Products</a></li>
+                        <li><a href="/categories/">All Categories</a></li>
+                        <li><a href="/about/">About Us</a></li>
+                        <li><a href="/#gallery">Gallery</a></li>
+                        <li><a href="/contact/">Contact Us</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-column">
                     <h5>Categories</h5>
                     <ul>
-                        <li><a href="categories/sofa.html">Sofa Collection</a></li>
-                        <li><a href="categories/mate.html">Mate Collection</a></li>
-                        <li><a href="categories/screen.html">Screen Collection</a></li>
-                        <li><a href="categories/flower.html">Flower Collection</a></li>
-                        <li><a href="categories/bouquet.html">Bouquet Collection</a></li>
-                        <li><a href="categories/mums.html">Mums Collection</a></li>
-                        <li><a href="categories/carnation.html">Carnation Collection</a></li>
+                        <li><a href="/categories/sofa.html">Sofa Collection</a></li>
+                        <li><a href="/categories/mate.html">Mate Collection</a></li>
+                        <li><a href="/categories/screen.html">Screen Collection</a></li>
+                        <li><a href="/categories/flower.html">Flower Collection</a></li>
+                        <li><a href="/categories/bouquet.html">Bouquet Collection</a></li>
+                        <li><a href="/categories/mums.html">Mums Collection</a></li>
+                        <li><a href="/categories/carnation.html">Carnation Collection</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-column" data-shared-contact="footer">
                     <h5>Contact</h5>
-                    <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
-                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                    <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.
+                    </p>
+                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials."
+                        target="_blank" rel="noopener noreferrer"
+                        class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
                     </a>
-                    <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+916384500051" class="footer-phone-link">+91 63845 00051</a></p>
+                    <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a
+                            href="tel:+916384500051" class="footer-phone-link">+91 63845 00051</a></p>
                 </div>
             </div>
 
             <div class="footer-bottom-row">
                 <p>&copy; 2026 MSR Tent Mart</p>
                 <div class="footer-bottom-links">
-                    <a href="privacy/index.html">Privacy Policy</a>
-                    <a href="terms/index.html">Terms of Use</a>
+                    <a href="/privacy/">Privacy Policy</a>
+                    <a href="/terms/">Terms of Use</a>
                 </div>
             </div>
         </div>
@@ -760,7 +855,7 @@
 
     <script>
 
-        document.addEventListener('DOMContentLoaded', async function() {
+        document.addEventListener('DOMContentLoaded', async function () {
 
             await loadComponents();
 
@@ -780,7 +875,7 @@
 
 
 
-            const observer = new IntersectionObserver(function(entries) {
+            const observer = new IntersectionObserver(function (entries) {
 
                 entries.forEach(entry => {
 
@@ -805,24 +900,6 @@
             });
 
 
-
-            // Mobile menu close on link click
-
-            const navLinks = document.querySelectorAll('.nav-link-desktop');
-
-            const mainNav = document.getElementById('main-nav');
-
-
-
-            navLinks.forEach(link => {
-
-                link.addEventListener('click', function() {
-
-                    mainNav.classList.remove('open');
-
-                });
-
-            });
 
         });
 

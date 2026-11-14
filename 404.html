@@ -94,6 +94,9 @@
                     if (hp) {
                         hp.innerHTML = hHtml;
                         adaptComponentLinks(hp, './');
+                        if (typeof initNavigation === 'function') initNavigation();
+                        if (typeof setActiveNavigation === 'function') setActiveNavigation();
+                        if (typeof updateThemeToggleButtons === 'function') updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
                     }
                 }
                 const fResp = await fetch('/layout/footer.html');
