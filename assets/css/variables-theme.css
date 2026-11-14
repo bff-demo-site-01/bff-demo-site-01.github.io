@@ -48,6 +48,9 @@
     --color-btn-outline-hover-bg: var(--color-primary);
     --color-btn-outline-hover-text: var(--color-on-primary);
 
+    /* Code Token (Fix 5) */
+    --color-code: var(--color-primary);
+
     /* ==========================================
        TYPOGRAPHY
        ========================================== */
@@ -186,6 +189,7 @@
         --color-btn-outline-border: var(--color-accent);
         --color-btn-outline-hover-bg: var(--color-accent);
         --color-btn-outline-hover-text: #111827;
+        --color-code: var(--color-accent);
     }
 }
 
@@ -212,6 +216,7 @@ body.dark-mode {
     --color-btn-outline-border: var(--color-accent);
     --color-btn-outline-hover-bg: var(--color-accent);
     --color-btn-outline-hover-text: #111827;
+    --color-code: var(--color-accent);
 
     --bg-primary-light: rgba(176, 67, 67, 0.15);
     --bg-primary-lighter: rgba(176, 67, 67, 0.08);
@@ -244,6 +249,9 @@ body.light-mode {
     --color-btn-outline-border: var(--color-primary);
     --color-btn-outline-hover-bg: var(--color-primary);
     --color-btn-outline-hover-text: var(--color-on-primary);
+
+    /* Code Token (Fix 5) */
+    --color-code: var(--color-primary);
 }
 
 /* =======================================================================

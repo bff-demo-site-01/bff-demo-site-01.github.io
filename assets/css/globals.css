@@ -190,8 +190,9 @@ a {
     color: var(--color-text);
 }
 
-.text-muted {
-    color: var(--color-text-secondary);
+.text-muted,
+.text-secondary {
+    color: var(--color-text-secondary) !important;
 }
 
 .text-white {
@@ -770,4 +771,60 @@ footer .footer-phone-link:hover {
     --bs-btn-active-bg: var(--color-btn-outline-hover-bg);
     --bs-btn-active-border-color: var(--color-btn-outline-hover-bg);
 }
+
+/* ==========================================
+   SECONDARY OUTLINE BUTTON THEME (Fix 4)
+   ========================================== */
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--color-text-secondary);
+    --bs-btn-border-color: var(--color-text-secondary);
+    --bs-btn-hover-color: var(--color-surface);
+    --bs-btn-hover-bg: var(--color-text-secondary);
+    --bs-btn-hover-border-color: var(--color-text-secondary);
+    --bs-btn-active-color: var(--color-surface);
+    --bs-btn-active-bg: var(--color-text-secondary);
+    --bs-btn-active-border-color: var(--color-text-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(.light-mode) .btn-outline-secondary {
+        --bs-btn-hover-color: var(--color-bg);
+    }
+}
+
+[data-theme="dark"] .btn-outline-secondary,
+html.dark-mode .btn-outline-secondary,
+body.dark-mode .btn-outline-secondary {
+    --bs-btn-hover-color: var(--color-bg);
+}
+
+/* ==========================================
+   CODE ELEMENT ACCESSIBLE COLOR (Fix 5)
+   ========================================== */
+
+code {
+    color: var(--color-code, var(--color-primary)) !important;
+}
+
+/* ==========================================
+   ALERT INFO DARK MODE THEME (Fix 2)
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(.light-mode) .alert-info {
+        background-color: #142334;
+        border-color: #1e3a5a;
+        color: #bae6fd;
+    }
+}
+
+[data-theme="dark"] .alert-info,
+html.dark-mode .alert-info,
+body.dark-mode .alert-info {
+    background-color: #142334;
+    border-color: #1e3a5a;
+    color: #bae6fd;
+}
+
 
