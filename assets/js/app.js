@@ -78,6 +78,8 @@ function renderPictureOrImg(rawPath, altText, extraAttrs = '', isGroup = false, 
     const cleanKey = rawPath.replace(/^(\.\.\/|\.\/|\/)/, '');
     const basePath = getBasePath();
     const groupStyle = isGroup ? ' style="opacity: 0.9;"' : '';
+    const dimensions = _imageManifestCache?.images?.[cleanKey];
+    if (dimensions?.width && dimensions?.height) extraAttrs += ` width="${dimensions.width}" height="${dimensions.height}"`;
     const errorAttr = productCode ? ` onerror="handleProductImageError(this, '${escapeHtml(productCode)}')"` : '';
 
     if (_imageManifestCache && _imageManifestCache.images && _imageManifestCache.images[cleanKey]) {
@@ -175,7 +177,7 @@ function showEnquiryNoticeModal(product, message) {
             <button class="enquiry-modal-close" aria-label="Close modal" onclick="closeEnquiryModal()">&times;</button>
             <div class="text-center mb-3">
                 <i class="fab fa-whatsapp text-success fs-1 mb-2"></i>
-                <h3 id="enquiry-modal-title" class="fs-4 fw-bold">Product Enquiry</h3>
+                <h2 id="enquiry-modal-title" class="fs-4 fw-bold">Product Enquiry</h2>
                 <span class="badge bg-secondary">${escapeHtml(product.code)}</span>
             </div>
             
@@ -369,9 +371,9 @@ function renderProductCard(product, category) {
                 </div>
                 <div class="product-card-body">
                     <div class="product-category-tag">${escapeHtml(categoryName)}</div>
-                    <h4 class="product-card-title">${escapeHtml(product.name)}</h4>
+                    <h3 class="product-card-title">${escapeHtml(product.name)}</h3>
                     <p class="product-card-desc mb-2">
-                        ${isGroup ? '<small><i class="fas fa-info-circle me-1"></i>Part of ' + escapeHtml(categoryName) + ' color series</small>' : '<small>Premium event decor material</small>'}
+                        <small>${escapeHtml(product.description || `${categoryName} for weddings and events.`)}</small>
                     </p>
                     <div class="product-meta-row">
                         ${priceHtml}
@@ -466,6 +468,17 @@ async function initCategoryPage(categoryId) {
 // ==========================================
 // 7. ALL-PRODUCTS PAGE INITIALIZATION
 // ==========================================
+function renderProductGroups(products, categories) {
+    return categories.map(category => {
+        const items = products.filter(p => p.categoryId === category.id);
+        if (!items.length) return '';
+        return `<section class="col-12" aria-labelledby="group-${escapeHtml(category.id)}">
+            <h2 class="h3 section-title mb-4" id="group-${escapeHtml(category.id)}">${escapeHtml(category.name)} Collection</h2>
+            <div class="row gap-responsive">${items.map(p => renderProductCard(p, category)).join('')}</div>
+        </section>`;
+    }).join('');
+}
+
 function renderCatalogueToolbar(data, activeCategoryId = 'all', searchQuery = '') {
             const pillsHtml = [
                 `<button type="button" class="filter-pill ${activeCategoryId === 'all' ? 'active' : ''}" data-cat="all" aria-pressed="${activeCategoryId === 'all' ? 'true' : 'false'}">
@@ -541,7 +554,7 @@ async function initAllProductsPage() {
                         <div class="col-12 text-center py-5 empty-search-state">
                             <div class="empty-search-box p-4 mx-auto" style="max-width: 440px;">
                                 <i class="fas fa-search fs-1 mb-3 d-block empty-search-icon" aria-hidden="true"></i>
-                                <h5 class="fw-bold mb-2 empty-search-title">No products found</h5>
+                                <h2 class="h5 fw-bold mb-2 empty-search-title">No products found</h2>
                                 <p class="small mb-3 empty-search-desc">We couldn't find any products matching your search. Try checking for typos or resetting your search filters.</p>
                                 <button type="button" class="btn btn-sm btn-reset-search" onclick="clearFilters()">
                                     <i class="fas fa-undo-alt me-1" aria-hidden="true"></i> Reset Filters
@@ -550,10 +563,7 @@ async function initAllProductsPage() {
                         </div>
                     `;
                 } else {
-                    grid.innerHTML = filtered.map(p => {
-                        const cat = data.categories.find(c => c.id === p.categoryId);
-                        return renderProductCard(p, cat);
-                    }).join('');
+                    grid.innerHTML = renderProductGroups(filtered, data.categories);
                     initProductImageLoaders(grid);
                 }
             }
@@ -634,7 +644,7 @@ async function initHomePage() {
                         <div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}">
                             <i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i>
                         </div>
-                        <h4>${escapeHtml(c.name)} Collection</h4>
+                        <h3 class="h4">${escapeHtml(c.name)} Collection</h3>
                         <p>${escapeHtml(c.description)}</p>
                         <span class="badge mb-3">${c.productCount} items</span>
                         <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">${categoryButtonLabels[c.id.toLowerCase()] || 'View Collection'}</a>
@@ -668,7 +678,7 @@ async function initCategoriesPage() {
                     <div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}">
                         <i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i>
                     </div>
-                    <h4>${escapeHtml(c.name)} Collection</h4>
+                    <h3 class="h4">${escapeHtml(c.name)} Collection</h3>
                     <p>${escapeHtml(c.description)}</p>
                     <span class="badge mb-3">${c.productCount} items</span>
                     <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
@@ -691,7 +701,7 @@ function getSharedContactBlockHtml(options = {}) {
 
     if (isFooter) {
         return `
-            <h5>Contact</h5>
+            <h2 class="h5">Contact</h2>
             <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
                 <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
@@ -706,7 +716,7 @@ function getSharedContactBlockHtml(options = {}) {
             <div class="mb-3">
                 <i class="fab fa-whatsapp text-success display-4"></i>
             </div>
-            <h3 class="h4 fw-bold mb-2">WhatsApp Enquiry</h3>
+            <h2 class="h4 fw-bold mb-2">WhatsApp Enquiry</h2>
             <p class="mb-4">
                 Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
             </p>

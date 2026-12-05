@@ -10,6 +10,20 @@ const write = (p, s) => fs.writeFileSync(path.join(root, p), s);
 const data = JSON.parse(read('assets/json/product_list.json'));
 const originalPages = new Map();
 const manifest = JSON.parse(read('assets/json/image-manifest.json'));
+// SHA-384 computed from the exact, unchanged CDN versions in this site.
+const cdnIntegrity = JSON.parse(read('tools/cdn-integrity.json'));
+function secureCdnTags(html) {
+    return html.replace(/<(?:link|script)\b[^>]*>/g, tag => {
+        const url = /(?:href|src)="([^"]+)"/.exec(tag)?.[1];
+        if (!cdnIntegrity[url]) return tag;
+        return tag.replace(/\s+(?:integrity|crossorigin)="[^"]*"/g, '').replace(/>$/, ` integrity="${cdnIntegrity[url]}" crossorigin="anonymous">`);
+    });
+}
+function skipLink(html) {
+    html = html.replace(/\s*<a class="skip-link"[^>]*>Skip to main content<\/a>/g, '');
+    html = html.replace(/(<body\b[^>]*>)/, '$1\n    <a class="skip-link" href="#main-content">Skip to main content</a>');
+    return html.replace(/<main\b([^>]*)>/, (_, attrs) => `<main${attrs.replace(/\s+(?:id|tabindex)="[^"]*"/g, '')} id="main-content" tabindex="-1">`);
+}
 const context = vm.createContext({ console, URL, window: { location: {} } });
 vm.runInContext(read('assets/js/site-config.js'), context);
 vm.runInContext(read('assets/js/app.js'), context);
@@ -59,13 +73,14 @@ function shared(html) {
 
 // Keep public partials useful for pages created from the page template too.
 const header = shared(read('layout/header.html'));
-const footer = shared(read('layout/footer.html'));
+const footer = secureCdnTags(shared(read('layout/footer.html')));
 write('layout/header.html', header);
 write('layout/footer.html', footer);
+write('assets/templates/page-template.html', secureCdnTags(skipLink(read('assets/templates/page-template.html'))));
 
 const basic = [
-    ['index.html', '/', config.BUSINESS_NAME, 'Wedding and event decoration materials for rent, for sale and decoration in Trichy and all over Tamil Nadu. Enquire on WhatsApp.'],
-    ['products/index.html', '/products/', `All Products | ${config.SHORT_NAME}`, 'Browse wedding and event decoration materials: sofas, traditional seating, screens, artificial flowers and bouquets. Ask on WhatsApp.'],
+    ['index.html', '/', `Wedding & Event Materials in Trichy | ${config.SHORT_NAME}`, 'Wedding and event decoration materials for rent, for sale and decoration in Trichy and all over Tamil Nadu. Enquire on WhatsApp.'],
+    ['products/index.html', '/products/', `Event Products in Trichy | ${config.SHORT_NAME}`, 'Wedding and event decoration materials in Trichy and across Tamil Nadu. Browse our collections and enquire on WhatsApp.'],
     ['categories/index.html', '/categories/', `All Collections | ${config.SHORT_NAME}`, 'Explore sofa, mate, screen, flower, bouquet, mums and carnation collections. Message us on WhatsApp for prices and availability.'],
     ['about/index.html', '/about/', `About | ${config.BUSINESS_NAME}`, 'Learn about our wedding and event decoration materials for rent, for sale and decoration across Trichy and Tamil Nadu.'],
     ['contact/index.html', '/contact/', `Contact | ${config.BUSINESS_NAME}`, 'Message us on WhatsApp for wedding and event decoration prices and availability. We reply within 1 day.'],
@@ -73,7 +88,7 @@ const basic = [
     ['terms/index.html', '/terms/', `Terms of Use | ${config.SHORT_NAME}`, 'Read the terms of use for this wedding and event decoration catalogue. Contact us on WhatsApp with questions.'],
     ['404.html', '/404.html', `Page Not Found | ${config.SHORT_NAME}`, 'This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.']
 ];
-const pages = basic.concat(data.categories.map(c => [c.pageUrl, '/' + c.pageUrl, `${c.name} Collection | ${config.SHORT_NAME}`, c.description]));
+const pages = basic.concat(data.categories.map(c => [c.pageUrl, '/' + c.pageUrl, `Wedding ${c.name} Collection | ${config.SHORT_NAME}, Trichy`, `${c.name} collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.`]));
 const productImage = p => p.image || p.groupImage;
 function cards(products) {
     return products.map(p => {
@@ -85,7 +100,7 @@ function categoryCards(base) {
     return data.categories.map(c => `<div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card">
             <div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>
-            <h4>${esc(c.name)} Collection</h4><p>${esc(c.description)}</p>
+            <h3 class="h4">${esc(c.name)} Collection</h3><p>${esc(c.description)}</p>
             <span class="badge mb-3">${data.products.filter(p => p.categoryId === c.id).length} items</span>
             <a href="${base}${esc(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View ${esc(c.name)} Collection</a>
         </div></div>`).join('\n');
@@ -104,7 +119,7 @@ function schemas(url, title, description, category, file) {
             itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item: isList ? {
                 '@type': 'CollectionPage', name: `${item.name} Collection`, url: absolute(item.pageUrl)
             } : {
-                '@type': 'Thing', name: item.name, url: `${url}#${encodeURIComponent(item.id)}`, image: absolute(productImage(item)),
+                '@type': 'Thing', name: item.name, description: item.description, url: `${url}#${encodeURIComponent(item.id)}`, image: absolute(productImage(item)),
                 identifier: { '@type': 'PropertyValue', propertyID: 'sku', value: item.code }
             } }))
         } });
@@ -117,6 +132,7 @@ function schemas(url, title, description, category, file) {
 }
 function metadata(url, title, description, category, file) {
     if (title.length >= 60 || description.length >= 160) throw new Error(`Metadata too long: ${file}`);
+    if ((category || file === 'index.html' || file === 'products/index.html') && (description.length < 110 || description.length > 155)) throw new Error(`Local description must be 110-155 characters: ${file}`);
     const image = absolute(config.SHARE_IMAGE);
     return `<title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
@@ -134,6 +150,10 @@ for (const [file, route, title, description] of pages) {
     const base = file.includes('/') ? '../' : '';
     let html = read(file);
     originalPages.set(file, html);
+    if (file === 'about/index.html' || file === 'contact/index.html') {
+        html = html.replace(/\s*<meta name="robots" content="noindex"\s*\/?>/g, '').replace(/\s*<!-- Remove noindex when the owner approves this page\. -->/g, '');
+    }
+    if (file === '404.html' && !/<meta name="robots" content="noindex"/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
     html = html.replace(/<!-- NOJS-IMAGES -->\s*<noscript>[\s\S]*?<\/noscript>\s*/g, '');
     // These tags are all owned by the build. Preserve robots, theme and resource tags.
     html = html.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->\s*/g, '');
@@ -182,34 +202,46 @@ for (const [file, route, title, description] of pages) {
         html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${items.length} Items)`);
     } else if (file === 'products/index.html') {
         let toolbar = context.renderCatalogueToolbar(data);
-        toolbar = fill(toolbar, /<div class="row gap-responsive" id="all-products-grid"[^>]*>/, cards(data.products), true);
+        toolbar = fill(toolbar, /<div class="row gap-responsive" id="all-products-grid"[^>]*>/, context.renderProductGroups(data.products, data.categories), true);
         toolbar = fill(toolbar, /<div class="results-count-bar text-center" id="results-count"[^>]*>/, `Showing <strong>${data.products.length}</strong> of ${data.products.length} products`);
         html = fill(html, /<div id="products-container"[^>]*>/, marker('PRODUCTS', toolbar));
     } else if (file === 'categories/index.html') html = fill(html, /<div class="row gap-responsive" id="categories-grid"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
 
-    // Product image descriptions refer only to existing names/codes, with honest group labels.
+    // Specific descriptions for legacy carousel photos without a catalogue image key.
+    const carouselAlts = {
+        'assets/images/gallery/msr-tent-mart-hero-img-opt.jpg': 'Floral canopy above an event table beneath draped fabric',
+        'assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg': 'Round arrangements of red and white flowers',
+        'assets/images/products/sofa/sofa-01.jpeg': 'White sofas arranged in rows inside an event hall',
+        'assets/images/products/mate/mate-02.jpeg': 'Cyan and white repeating pattern on a mate roll',
+        'assets/images/products/mate/mate-07.jpeg': 'Coffee-coloured mate roll with a repeating outlined pattern',
+        'assets/images/products/mums-peach-mm-ph-001.jpg': 'Mums collection reference poster showing multiple flower colours',
+        'assets/images/products/carnation-pink-mc-pk-001.jpg': 'Carnation collection reference poster showing multiple flower colours'
+    };
     html = html.replace(/<img\b[^>]*>/g, tag => {
         const src = /\bsrc="([^"]+)"/.exec(tag)?.[1]?.replace(/^(\.\.\/|\.\/|\/)/, '');
+        const dimensions = manifest.images[src];
+        if (dimensions?.width && dimensions?.height) {
+            tag = tag.replace(/\s+(?:width|height)="[^"]*"/g, '').replace(/\s*\/?>$/, ` width="${dimensions.width}" height="${dimensions.height}">`);
+        }
         let alt;
         if (src?.includes('logo')) alt = `${config.BUSINESS_NAME} logo`;
         else {
             const product = data.products.find(p => p.image === src);
             const group = data.categories.find(c => c.groupImage === src);
-            if (product) alt = `${product.name} - Code: ${product.code}`;
+            if (product) alt = product.altText;
             else if (group && !tag.includes('onerror=')) alt = `${group.name} collection reference`;
             else if (tag.includes('onerror=')) return tag;
-            else if (src?.includes('/sofa/')) alt = 'Sofa collection';
-            else if (src?.includes('/mate/')) alt = 'Mate collection';
-            else alt = 'Wedding and event decoration materials';
+            else if (carouselAlts[src]) alt = carouselAlts[src];
+            else alt = /\balt="([^"]*)"/.exec(tag)?.[1] || 'Wedding and event decoration materials';
         }
         return /\balt="[^"]*"/.test(tag) ? tag.replace(/\balt="[^"]*"/, `alt="${esc(alt)}"`) : tag.replace(/\s*\/?>$/, ` alt="${esc(alt)}">`);
     });
     if ((category || file === 'products/index.html') && !html.includes('<!-- NOJS-IMAGES -->')) html = html.replace('</head>', '<!-- NOJS-IMAGES -->\n<noscript><style>.product-img-wrap img { opacity: 1; }.product-img-wrap::before { display: none; }</style></noscript>\n</head>');
-    write(file, html);
+    write(file, secureCdnTags(skipLink(html)));
     console.log(`${file}: ${(html.match(/class="product-card"/g) || []).length} product cards`);
 }
 
-const indexable = pages.filter(([file]) => file === 'index.html' || file.startsWith('categories/') || file === 'products/index.html');
+const indexable = pages.filter(([file]) => !['privacy/index.html', 'terms/index.html', '404.html'].includes(file));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);
 // Keep prior dates for unchanged output. A supplied date makes release builds reproducible.
 const previousSitemap = read('sitemap.xml');
@@ -221,4 +253,11 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
     const date = read(file) === originalPages.get(file) && dates.has(url) ? dates.get(url) : today;
     return `  <url><loc>${esc(url)}</loc><lastmod>${date}</lastmod></url>`;
 }).join('\n')}\n</urlset>\n`);
-write('llms.txt', `# ${config.BUSINESS_NAME}\n\n> ${config.SUMMARY}\n\n${config.INTRO}\n\nWe supply: ${config.PRODUCT_TYPES.join(', ')}.\nService area: ${config.SERVICE_AREA}.\nEnquire on WhatsApp: ${config.WHATSAPP_DISPLAY} (https://wa.me/${config.WHATSAPP_NUMBER}).\n${config.ENQUIRY_TEXT}\n\n## Pages\n${indexable.map(([, route, title]) => `- [${title}](${absolute(route)})`).join('\n')}\n\n## Social links\n${Object.entries(config.SOCIAL).map(([name, url]) => `- [${name}](${url})`).join('\n')}\n`);
+// Keep existing discovery labels stable; this update adds About and Contact only.
+function discoveryTitle(file, title) {
+    if (file === 'index.html') return config.BUSINESS_NAME;
+    if (file === 'products/index.html') return `All Products | ${config.SHORT_NAME}`;
+    const category = data.categories.find(c => c.pageUrl === file);
+    return category ? `${category.name} Collection | ${config.SHORT_NAME}` : title;
+}
+write('llms.txt', `# ${config.BUSINESS_NAME}\n\n> ${config.SUMMARY}\n\n${config.INTRO}\n\nWe supply: ${config.PRODUCT_TYPES.join(', ')}.\nService area: ${config.SERVICE_AREA}.\nEnquire on WhatsApp: ${config.WHATSAPP_DISPLAY} (https://wa.me/${config.WHATSAPP_NUMBER}).\n${config.ENQUIRY_TEXT}\n\n## Pages\n${indexable.map(([file, route, title]) => `- [${discoveryTitle(file, title)}](${absolute(route)})`).join('\n')}\n\n## Social links\n${Object.entries(config.SOCIAL).map(([name, url]) => `- [${name}](${url})`).join('\n')}\n`);

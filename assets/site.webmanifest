@@ -1,7 +1,7 @@
 {
-  "name": "MSR Tent Mart",
+  "name": "MSR Tent Mart & Decorations",
   "short_name": "MSR Tent Mart",
-  "description": "Premium event materials, luxury tents, and decoration supplies.",
+  "description": "Wedding and event decoration materials in Trichy",
   "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#f8f5f5",
@@ -24,4 +24,3 @@
     }
   ]
 }
-

@@ -11,7 +11,7 @@ header {
     position: relative;
 }
 
-/* NAV LAYOUT — Split nav with centered logo */
+/* NAV LAYOUT â€” Split nav with centered logo */
 .navbar-desktop {
     display: flex;
     align-items: center;
@@ -99,7 +99,7 @@ header {
     width: 100%;
 }
 
-/* MOBILE — Logo centered, hamburger right (matches Bootstrap lg = 992px) */
+/* MOBILE â€” Logo centered, hamburger right (matches Bootstrap lg = 992px) */
 @media (max-width: 991.98px) {
     .navbar-desktop {
         padding: 8px 1rem;
@@ -272,7 +272,7 @@ body.dark-mode .nav-logo img {
     outline-offset: 2px;
 }
 
-/* DESKTOP — hamburger hidden, logo absolutely centered */
+/* DESKTOP â€” hamburger hidden, logo absolutely centered */
 @media (min-width: 992px) {
     .nav-menu {
         display: contents;
@@ -883,7 +883,7 @@ body.dark-mode .nav-logo img {
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-.service-card h4 {
+.service-card :is(h4, h3) {
     font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-text);
@@ -992,7 +992,7 @@ body.dark-mode .nav-logo img {
     gap: 1rem;
 }
 
-.experience-badge-text h5 {
+.experience-badge-text :is(h5, h3) {
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--color-text);
@@ -1039,7 +1039,7 @@ body.dark-mode .nav-logo img {
     font-size: 1.5rem;
 }
 
-.why-choose-item h5 {
+.why-choose-item :is(h5, h3) {
     font-weight: 700;
     color: var(--color-text);
     margin-bottom: 0.25rem;
@@ -1178,7 +1178,7 @@ body.dark-mode .nav-logo img {
     opacity: 1;
 }
 
-.gallery-item-content h5 {
+.gallery-item-content :is(h5, h3) {
     font-weight: bold;
     margin-bottom: 0.25rem;
 }
@@ -1278,13 +1278,13 @@ body.dark-mode .contact-section {
     font-size: 1.25rem;
 }
 
-.contact-info-item h5 {
+.contact-info-item :is(h5, h3) {
     font-weight: bold;
     color: var(--text-light);
     font-size: 1.125rem;
 }
 
-body.dark-mode .contact-info-item h5 {
+body.dark-mode .contact-info-item :is(h5, h3) {
     color: white;
 }
 
@@ -1479,7 +1479,7 @@ footer {
     color: #ffffff;
 }
 
-.footer-column h5 {
+.footer-column :is(h5, h2) {
     font-weight: 700;
     font-size: 1.125rem;
     color: #ffffff;
@@ -1643,7 +1643,7 @@ footer {
     transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.shared-contact-card h3 {
+.shared-contact-card :is(h3, h2) {
     color: var(--color-text);
 }
 
