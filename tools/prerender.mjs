@@ -82,8 +82,8 @@ const basic = [
     ['index.html', '/', `Wedding & Event Materials in Trichy | ${config.SHORT_NAME}`, 'Wedding and event decoration materials for rent, for sale and decoration in Trichy and all over Tamil Nadu. Enquire on WhatsApp.'],
     ['products/index.html', '/products/', `Event Products in Trichy | ${config.SHORT_NAME}`, 'Wedding and event decoration materials in Trichy and across Tamil Nadu. Browse our collections and enquire on WhatsApp.'],
     ['categories/index.html', '/categories/', `All Collections | ${config.SHORT_NAME}`, 'Explore sofa, mate, screen, flower, bouquet, mums and carnation collections. Message us on WhatsApp for prices and availability.'],
-    ['about/index.html', '/about/', `About | ${config.BUSINESS_NAME}`, 'Learn about our wedding and event decoration materials for rent, for sale and decoration across Trichy and Tamil Nadu.'],
-    ['contact/index.html', '/contact/', `Contact | ${config.BUSINESS_NAME}`, 'Message us on WhatsApp for wedding and event decoration prices and availability. We reply within 1 day.'],
+    ['about/index.html', '/about/', `About | ${config.BUSINESS_NAME}`, 'Learn about MSR Tent Mart in Trichy: wedding and event decoration materials for rent, for sale and decoration across Tamil Nadu.'],
+    ['contact/index.html', '/contact/', `Contact | ${config.BUSINESS_NAME}`, 'Message us on WhatsApp for wedding and event decoration prices and availability in Trichy and Tamil Nadu. We reply within 1 day.'],
     ['privacy/index.html', '/privacy/', `Privacy Policy | ${config.SHORT_NAME}`, 'Read the privacy policy for this wedding and event decoration catalogue and WhatsApp enquiries.'],
     ['terms/index.html', '/terms/', `Terms of Use | ${config.SHORT_NAME}`, 'Read the terms of use for this wedding and event decoration catalogue. Contact us on WhatsApp with questions.'],
     ['404.html', '/404.html', `Page Not Found | ${config.SHORT_NAME}`, 'This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.']
