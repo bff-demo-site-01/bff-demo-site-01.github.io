@@ -86,11 +86,11 @@
     {
       "id": "sofa-ms-w1-001",
       "code": "MS_W1_001",
-      "name": "Sofa White",
+      "name": "Sofa White - W1_001",
       "categoryId": "sofa",
       "displayOrder": 1,
       "image": "assets/images/products/sofa/ms-w1-001.jpg",
-      "altText": "Sofa White - Code: MS_W1_001",
+      "altText": "Sofa White - W1_001 - Code: MS_W1_001",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.01 PM.jpeg",
       "pdfPage": 1
@@ -134,11 +134,11 @@
     {
       "id": "sofa-ms-w2-005",
       "code": "MS_W2_005",
-      "name": "Sofa White",
+      "name": "Sofa White - W2_005",
       "categoryId": "sofa",
       "displayOrder": 5,
       "image": "assets/images/products/sofa/ms-w2-005.jpg",
-      "altText": "Sofa White - Code: MS_W2_005",
+      "altText": "Sofa White - W2_005 - Code: MS_W2_005",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.03 PM.jpeg",
       "pdfPage": 2
@@ -170,11 +170,11 @@
     {
       "id": "sofa-ms-w3-008",
       "code": "MS_W3_008",
-      "name": "Sofa White",
+      "name": "Sofa White - W3_008",
       "categoryId": "sofa",
       "displayOrder": 8,
       "image": "assets/images/products/sofa/ms-w3-008.jpg",
-      "altText": "Sofa White - Code: MS_W3_008",
+      "altText": "Sofa White - W3_008 - Code: MS_W3_008",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.04 PM (3).jpeg",
       "pdfPage": 2
@@ -182,11 +182,11 @@
     {
       "id": "sofa-ms-w4-009",
       "code": "MS_W4_009",
-      "name": "Sofa White",
+      "name": "Sofa White - W4_009",
       "categoryId": "sofa",
       "displayOrder": 9,
       "image": "assets/images/products/sofa/ms-w4-009.jpg",
-      "altText": "Sofa White - Code: MS_W4_009",
+      "altText": "Sofa White - W4_009 - Code: MS_W4_009",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.04 PM.jpeg",
       "pdfPage": 3
@@ -194,11 +194,11 @@
     {
       "id": "sofa-ms-rd-0010",
       "code": "MS_RD_0010",
-      "name": "Sofa Red",
+      "name": "Sofa Red - RD_0010",
       "categoryId": "sofa",
       "displayOrder": 10,
       "image": "assets/images/products/sofa/ms-rd-0010.jpg",
-      "altText": "Sofa Red - Code: MS_RD_0010",
+      "altText": "Sofa Red - RD_0010 - Code: MS_RD_0010",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.05 PM (1).jpeg",
       "pdfPage": 3
@@ -218,11 +218,11 @@
     {
       "id": "sofa-ms-w5-012",
       "code": "MS_W5_012",
-      "name": "Sofa White",
+      "name": "Sofa White - W5_012",
       "categoryId": "sofa",
       "displayOrder": 12,
       "image": "assets/images/products/sofa/ms-w5-012.jpg",
-      "altText": "Sofa White - Code: MS_W5_012",
+      "altText": "Sofa White - W5_012 - Code: MS_W5_012",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.05 PM.jpeg",
       "pdfPage": 3
@@ -230,11 +230,11 @@
     {
       "id": "sofa-ms-rd-013",
       "code": "MS_RD_013",
-      "name": "Sofa Red",
+      "name": "Sofa Red - RD_013",
       "categoryId": "sofa",
       "displayOrder": 13,
       "image": "assets/images/products/sofa/ms-rd-013.jpg",
-      "altText": "Sofa Red - Code: MS_RD_013",
+      "altText": "Sofa Red - RD_013 - Code: MS_RD_013",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.06 PM (1).jpeg",
       "pdfPage": 4
@@ -242,11 +242,11 @@
     {
       "id": "sofa-ms-l1-014",
       "code": "MS_L1_014",
-      "name": "Sofa Lavender",
+      "name": "Sofa Lavender - L1_014",
       "categoryId": "sofa",
       "displayOrder": 14,
       "image": "assets/images/products/sofa/ms-l1-014.jpg",
-      "altText": "Sofa Lavender - Code: MS_L1_014",
+      "altText": "Sofa Lavender - L1_014 - Code: MS_L1_014",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.06 PM (2).jpeg",
       "pdfPage": 4
@@ -254,11 +254,11 @@
     {
       "id": "sofa-ms-w6-015",
       "code": "MS_W6_015",
-      "name": "Sofa White",
+      "name": "Sofa White - W6_015",
       "categoryId": "sofa",
       "displayOrder": 15,
       "image": "assets/images/products/sofa/ms-w6-015.jpg",
-      "altText": "Sofa White - Code: MS_W6_015",
+      "altText": "Sofa White - W6_015 - Code: MS_W6_015",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.06 PM.jpeg",
       "pdfPage": 4
@@ -290,11 +290,11 @@
     {
       "id": "sofa-ms-l2-018",
       "code": "MS_L2_018",
-      "name": "Sofa Lavender",
+      "name": "Sofa Lavender - L2_018",
       "categoryId": "sofa",
       "displayOrder": 18,
       "image": "assets/images/products/sofa/ms-l2-018.jpg",
-      "altText": "Sofa Lavender - Code: MS_L2_018",
+      "altText": "Sofa Lavender - L2_018 - Code: MS_L2_018",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.07 PM (3).jpeg",
       "pdfPage": 5
@@ -314,11 +314,11 @@
     {
       "id": "sofa-ms-w7-020",
       "code": "MS_W7_020",
-      "name": "Sofa White",
+      "name": "Sofa White - W7_020",
       "categoryId": "sofa",
       "displayOrder": 20,
       "image": "assets/images/products/sofa/ms-w7-020.jpg",
-      "altText": "Sofa White - Code: MS_W7_020",
+      "altText": "Sofa White - W7_020 - Code: MS_W7_020",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.08 PM (1).jpeg",
       "pdfPage": 5
@@ -326,11 +326,11 @@
     {
       "id": "sofa-ms-l3-021",
       "code": "MS_L3_021",
-      "name": "Sofa Lavender",
+      "name": "Sofa Lavender - L3_021",
       "categoryId": "sofa",
       "displayOrder": 21,
       "image": "assets/images/products/sofa/ms-l3-021.jpg",
-      "altText": "Sofa Lavender - Code: MS_L3_021",
+      "altText": "Sofa Lavender - L3_021 - Code: MS_L3_021",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.08 PM (2).jpeg",
       "pdfPage": 5
@@ -338,11 +338,11 @@
     {
       "id": "sofa-ms-w8-022",
       "code": "MS_W8_022",
-      "name": "Sofa White",
+      "name": "Sofa White - W8_022",
       "categoryId": "sofa",
       "displayOrder": 22,
       "image": "assets/images/products/sofa/ms-w8-022.jpg",
-      "altText": "Sofa White - Code: MS_W8_022",
+      "altText": "Sofa White - W8_022 - Code: MS_W8_022",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.08 PM.jpeg",
       "pdfPage": 6
@@ -350,11 +350,11 @@
     {
       "id": "sofa-ms-w9-023",
       "code": "MS_W9_023",
-      "name": "Sofa White",
+      "name": "Sofa White - W9_023",
       "categoryId": "sofa",
       "displayOrder": 23,
       "image": "assets/images/products/sofa/ms-w9-023.jpg",
-      "altText": "Sofa White - Code: MS_W9_023",
+      "altText": "Sofa White - W9_023 - Code: MS_W9_023",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.09 PM.jpeg",
       "pdfPage": 6
@@ -638,11 +638,11 @@
     {
       "id": "flower-mf-wr-002",
       "code": "MF_WR_002",
-      "name": "Flower White Red",
+      "name": "Flower White Red - WR_002",
       "categoryId": "flower",
       "displayOrder": 47,
       "image": "assets/images/products/flower/mf-wr-002.jpg",
-      "altText": "Flower White Red - Code: MF_WR_002",
+      "altText": "Flower White Red - WR_002 - Code: MF_WR_002",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05119.jpg.jpeg",
       "pdfPage": 10
@@ -650,11 +650,11 @@
     {
       "id": "flower-mf-r-003",
       "code": "MF_R_003",
-      "name": "Flower Red",
+      "name": "Flower Red - Runner",
       "categoryId": "flower",
       "displayOrder": 48,
       "image": "assets/images/products/flower/mf-r-003.jpg",
-      "altText": "Flower Red - Code: MF_R_003",
+      "altText": "Flower Red - Runner - Code: MF_R_003",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05123.jpg.jpeg",
       "pdfPage": 10
@@ -686,11 +686,11 @@
     {
       "id": "flower-mf-we-006",
       "code": "MF_WE_006",
-      "name": "Flower White",
+      "name": "Flower White - Hanging Flower Set",
       "categoryId": "flower",
       "displayOrder": 51,
       "image": "assets/images/products/flower/mf-we-006.jpg",
-      "altText": "Flower White - Code: MF_WE_006",
+      "altText": "Flower White - Hanging Flower Set - Code: MF_WE_006",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05130.jpg.jpeg",
       "pdfPage": 11
@@ -710,11 +710,11 @@
     {
       "id": "flower-mf-rd-008",
       "code": "MF_RD_008",
-      "name": "Flower Red",
+      "name": "Flower Red - Hanging Flower Set",
       "categoryId": "flower",
       "displayOrder": 53,
       "image": "assets/images/products/flower/mf-rd-008.jpg",
-      "altText": "Flower Red - Code: MF_RD_008",
+      "altText": "Flower Red - Hanging Flower Set - Code: MF_RD_008",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05137.jpg.jpeg",
       "pdfPage": 11
@@ -734,11 +734,11 @@
     {
       "id": "flower-mf-w-010",
       "code": "MF_W_010",
-      "name": "Flower White",
+      "name": "Flower White - Runner W_010",
       "categoryId": "flower",
       "displayOrder": 55,
       "image": "assets/images/products/flower/mf-w-010.jpg",
-      "altText": "Flower White - Code: MF_W_010",
+      "altText": "Flower White - Runner W_010 - Code: MF_W_010",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05144.jpg.jpeg",
       "pdfPage": 12
@@ -746,11 +746,11 @@
     {
       "id": "flower-mf-wr-011",
       "code": "MF_WR_011",
-      "name": "Flower White Red",
+      "name": "Flower White Red - WR_011",
       "categoryId": "flower",
       "displayOrder": 56,
       "image": "assets/images/products/flower/mf-wr-011.jpg",
-      "altText": "Flower White Red - Code: MF_WR_011",
+      "altText": "Flower White Red - WR_011 - Code: MF_WR_011",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05148.jpg.jpeg",
       "pdfPage": 12
@@ -758,11 +758,11 @@
     {
       "id": "flower-mf-pwr1-012",
       "code": "MF_PWR1_012",
-      "name": "Flower Pink White Red",
+      "name": "Flower Pink White Red - PWR1_012",
       "categoryId": "flower",
       "displayOrder": 57,
       "image": "assets/images/products/flower/mf-pwr1-012.jpg",
-      "altText": "Flower Pink White Red - Code: MF_PWR1_012",
+      "altText": "Flower Pink White Red - PWR1_012 - Code: MF_PWR1_012",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05150.jpg.jpeg",
       "pdfPage": 12
@@ -770,11 +770,11 @@
     {
       "id": "flower-mf-pwr2-013",
       "code": "MF_PWR2_013",
-      "name": "Flower Pink White Red",
+      "name": "Flower Pink White Red - PWR2_013",
       "categoryId": "flower",
       "displayOrder": 58,
       "image": "assets/images/products/flower/mf-pwr2-013.jpg",
-      "altText": "Flower Pink White Red - Code: MF_PWR2_013",
+      "altText": "Flower Pink White Red - PWR2_013 - Code: MF_PWR2_013",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05155.jpg.jpeg",
       "pdfPage": 12
@@ -782,11 +782,11 @@
     {
       "id": "flower-mf-w-014",
       "code": "MF_W_014",
-      "name": "Flower White",
+      "name": "Flower White - Runner W_014",
       "categoryId": "flower",
       "displayOrder": 59,
       "image": "assets/images/products/flower/mf-w-014.jpg",
-      "altText": "Flower White - Code: MF_W_014",
+      "altText": "Flower White - Runner W_014 - Code: MF_W_014",
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05157.jpg.jpeg",
       "pdfPage": 13
