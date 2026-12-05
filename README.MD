@@ -2,7 +2,29 @@
 
 Static website for MSR Tent Mart, a supplier of event decoration materials.
 
-No build step needed. No frameworks. Plain HTML, CSS, and JavaScript.
+Plain HTML, CSS, and JavaScript, with no application framework or runtime package dependencies. Generated HTML is checked in so the catalogue is readable without JavaScript.
+
+## Regenerate the site
+
+Run from the repository root (Node.js, no npm install needed):
+
+```bash
+node tools/prerender.mjs
+```
+
+Run this after changing shared facts, catalogue data, shared layouts, or page metadata, and include the generated HTML, robots.txt, sitemap.xml and llms.txt with the source changes. The command does not commit or publish anything.
+
+- `assets/js/site-config.js` is the source of truth for the final site URL, business name, WhatsApp number, social links and shared business facts. The browser and generator read the same file.
+- `assets/json/product_list.json` owns the 77 product records, seven categories, product codes and image paths. Preserve verified product names, codes and image mappings; do not invent specifications. Changes to verified records require the owner's instructions.
+- `tools/prerender.mjs` owns page titles/descriptions, schema and crawler files. Add new pages to its page list. Generated blocks have marker comments; edit their sources and rebuild rather than editing generated cards.
+- `assets/js/app.js` supplies the same card, image, enquiry and toolbar renderers to the build and browser. Initial cards are retained; search and filters replace the grid without duplicating cards.
+- `layout/header.html` and `layout/footer.html` supply static navigation on every normal page, including Home. Their social/contact blocks are generated from shared configuration.
+- `SITE_URL` points to the final domain. Canonicals, social URLs, structured data, sitemap and llms.txt therefore point there while this copy is still hosted on GitHub Pages. Relative site navigation continues to work on the current host.
+- `BUILD_DATE=YYYY-MM-DD` may be supplied as an environment variable for reproducible sitemap dates. Otherwise the build uses the current date in India; unchanged pages retain their previous dates.
+
+Privacy, Terms, About and Contact retain their existing `noindex` directives. The original 404 page had no robots directive; the build preserves that state and excludes it from the sitemap. Privacy and Terms body wording is preserved.
+
+Before publishing, check raw HTML card counts (Products 77; Sofa 23, Mate 16, Screen 6, Flower 16, Bouquet 4, Mums 7, Carnation 5), valid JSON-LD, local links, search/reset, mobile navigation, and both themes. ItemList uses an identifier labelled `sku`, without Product rich-result markup, offers or numeric prices. Group reference photos remain group references.
 
 ---
 
@@ -20,8 +42,8 @@ bff-demo-site-01.github.io/
 │   ├── mums.html
 │   ├── screen.html
 │   └── sofa.html
-├── about/index.html            ← Placeholder (content pending)
-├── contact/index.html          ← Placeholder (content pending)
+├── about/index.html            ← Business overview (noindex)
+├── contact/index.html          ← WhatsApp contact and social links (noindex)
 ├── 404.html                    ← Custom 404 error page
 │
 ├── assets/
@@ -32,6 +54,7 @@ bff-demo-site-01.github.io/
 │   │   ├── catalogue.css       ← Product card and modal styles
 │   │   └── template-page.css   ← Pattern for new content page CSS
 │   ├── js/
+│   │   ├── site-config.js      ← Shared business facts and final site URL
 │   │   └── app.js              ← All site logic and product rendering
 │   ├── json/
 │   │   └── product_list.json   ← Product catalogue data (77 products — do not edit manually)
@@ -43,11 +66,13 @@ bff-demo-site-01.github.io/
 │       └── page-template.html  ← Copy this to start a new content page
 │
 ├── layout/
-│   ├── header.html             ← Shared site header (loaded by JavaScript)
-│   └── footer.html             ← Shared site footer (loaded by JavaScript)
+│   ├── header.html             ← Shared header, embedded by the generator
+│   └── footer.html             ← Shared footer, embedded by the generator
 │
 ├── robots.txt
 ├── sitemap.xml
+├── llms.txt                    ← Short factual summary and page links
+├── tools/prerender.mjs         ← Dependency-free static HTML generator
 ├── .htaccess                   ← Apache config for future host (does nothing on GitHub Pages)
 ├── assets/site.webmanifest     ← Web app manifest for browser icons
 └── README.MD                   ← This file
@@ -73,9 +98,8 @@ Then open **http://127.0.0.1:8080/**
   Read the comments inside it before enabling any redirects.
 - **`assets/json/product_list.json`** is the product data source. Do not edit it by hand.
   All 77 product codes must stay exactly as they are.
-- **`about/`** and **`contact/`** pages are placeholders. Add real content there when the client provides it.
-- The shared header and footer (`layout/header.html`, `layout/footer.html`) are loaded by
-  `loadComponents()` in `app.js`. The home page (`index.html`) has these inlined instead.
+- **`about/`** and **`contact/`** contain business/contact content and remain noindex.
+- Shared headers and footers are embedded at build time. `loadComponents()` only fetches them for pages that do not yet have prerendered components.
 
 ---
 
@@ -85,7 +109,7 @@ Then open **http://127.0.0.1:8080/**
 2. Update the `<title>`, `<meta name="description">`, and `<link rel="canonical">` in the `<head>`.
 3. Update the Open Graph tags (`og:title`, `og:description`, `og:url`).
 4. Write your page content inside the `<main>` section.
-5. Add the new URL to `sitemap.xml`.
+5. Register the page and its metadata in `tools/prerender.mjs`, check path handling in `getBasePath()`, and regenerate. Only indexable pages belong in the sitemap.
 6. Add a link in `layout/footer.html` if needed.
 7. Create a page-specific CSS file in `assets/css/` only if needed. Use only variables from `variables-theme.css`.
 

@@ -6,23 +6,12 @@
     "categoryCount": 7,
     "pdfSource": "Product List-Code - v001.pdf"
   },
-  "config": {
-    "whatsappNumber": "",
-    "whatsappCandidateNumbers": [
-      "6384500051",
-      "8838318549"
-    ],
-    "whatsappStatus": "UNCONFIRMED_DESTINATION",
-    "whatsappEnabled": false,
-    "currencySymbol": "\u20b9",
-    "missingPriceLabel": "Price on Request"
-  },
   "categories": [
     {
       "id": "sofa",
       "name": "Sofa",
       "displayOrder": 1,
-      "description": "Exquisite range of premium sofa sets designed for elegant seating arrangements in weddings, corporate events, and special occasions.",
+      "description": "Sofa sets for weddings and events. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-couch",
       "pageUrl": "categories/sofa.html",
       "heroImage": "assets/images/products/sofa/ms-w1-001.jpg",
@@ -32,7 +21,7 @@
       "id": "mate",
       "name": "Mate",
       "displayOrder": 2,
-      "description": "Traditional and modern mate collections for cultural celebrations and wedding seating.",
+      "description": "Traditional seating for weddings and events. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-chair",
       "pageUrl": "categories/mate.html",
       "heroImage": "assets/images/products/mate/mm-gy-001.jpg",
@@ -42,7 +31,7 @@
       "id": "screen",
       "name": "Screen",
       "displayOrder": 3,
-      "description": "Decorative stage screens and elegant stall backdrops for privacy, stages, and ambiance.",
+      "description": "Decorative screens and backdrops for weddings and events.",
       "icon": "fas fa-columns",
       "pageUrl": "categories/screen.html",
       "heroImage": "assets/images/products/screen/ms-w-001.jpg",
@@ -52,7 +41,7 @@
       "id": "flower",
       "name": "Flower",
       "displayOrder": 4,
-      "description": "Beautiful floral runners, hanging flower sets, and decorative floral arrangements.",
+      "description": "Artificial flowers, floral runners and hanging flower sets for weddings and events.",
       "icon": "fas fa-flower",
       "pageUrl": "categories/flower.html",
       "heroImage": "assets/images/products/flower/mf-pr-001.jpg",
@@ -62,7 +51,7 @@
       "id": "bouquet",
       "name": "Bouquet",
       "displayOrder": 5,
-      "description": "Stunning floral bouquets and bowl centerpieces crafted for memorable events.",
+      "description": "Bouquets for weddings and events. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-seedling",
       "pageUrl": "categories/bouquet.html",
       "heroImage": "assets/images/products/bouquet/mf-bw-017.jpg",
@@ -72,7 +61,7 @@
       "id": "mums",
       "name": "Mums",
       "displayOrder": 6,
-      "description": "Chrysanthemum flower collections in diverse shades for vibrant festive decor.",
+      "description": "Mums collection for wedding and event decoration. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-spa",
       "pageUrl": "categories/mums.html",
       "heroImage": "assets/images/products/mums/mums-group.jpg",
@@ -84,7 +73,7 @@
       "id": "carnation",
       "name": "Carnation",
       "displayOrder": 7,
-      "description": "Classic carnation collections in vibrant shades for elegant celebrations.",
+      "description": "Carnation collection for wedding and event decoration. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-leaf",
       "pageUrl": "categories/carnation.html",
       "heroImage": "assets/images/products/carnation/carnation-group.jpg",
@@ -102,7 +91,6 @@
       "displayOrder": 1,
       "image": "assets/images/products/sofa/ms-w1-001.jpg",
       "altText": "Sofa White - Code: MS_W1_001",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.01 PM.jpeg",
       "pdfPage": 1
@@ -115,7 +103,6 @@
       "displayOrder": 2,
       "image": "assets/images/products/sofa/ms-yw-002.jpg",
       "altText": "Sofa Yellow - Code: MS_YW_002",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.02 PM.jpeg",
       "pdfPage": 1
@@ -128,7 +115,6 @@
       "displayOrder": 3,
       "image": "assets/images/products/sofa/ms-gy-003.jpg",
       "altText": "Sofa Grey - Code: MS_GY_003",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.03 PM (1).jpeg",
       "pdfPage": 1
@@ -141,7 +127,6 @@
       "displayOrder": 4,
       "image": "assets/images/products/sofa/ms-mn-004.jpg",
       "altText": "Sofa Maroon - Code: MS_MN_004",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.03 PM (2).jpeg",
       "pdfPage": 1
@@ -154,7 +139,6 @@
       "displayOrder": 5,
       "image": "assets/images/products/sofa/ms-w2-005.jpg",
       "altText": "Sofa White - Code: MS_W2_005",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.03 PM.jpeg",
       "pdfPage": 2
@@ -167,7 +151,6 @@
       "displayOrder": 6,
       "image": "assets/images/products/sofa/ms-ro-006.jpg",
       "altText": "Sofa Rose - Code: MS_RO_006",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.04 PM (1).jpeg",
       "pdfPage": 2
@@ -180,7 +163,6 @@
       "displayOrder": 7,
       "image": "assets/images/products/sofa/ms-ph-007.jpg",
       "altText": "Sofa Peach - Code: MS_PH_007",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.04 PM (2).jpeg",
       "pdfPage": 2
@@ -193,7 +175,6 @@
       "displayOrder": 8,
       "image": "assets/images/products/sofa/ms-w3-008.jpg",
       "altText": "Sofa White - Code: MS_W3_008",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.04 PM (3).jpeg",
       "pdfPage": 2
@@ -206,7 +187,6 @@
       "displayOrder": 9,
       "image": "assets/images/products/sofa/ms-w4-009.jpg",
       "altText": "Sofa White - Code: MS_W4_009",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.04 PM.jpeg",
       "pdfPage": 3
@@ -219,7 +199,6 @@
       "displayOrder": 10,
       "image": "assets/images/products/sofa/ms-rd-0010.jpg",
       "altText": "Sofa Red - Code: MS_RD_0010",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.05 PM (1).jpeg",
       "pdfPage": 3
@@ -232,7 +211,6 @@
       "displayOrder": 11,
       "image": "assets/images/products/sofa/ms-ab-011.jpg",
       "altText": "Sofa Astriek Blue - Code: MS_AB_011",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.05 PM (2).jpeg",
       "pdfPage": 3
@@ -245,7 +223,6 @@
       "displayOrder": 12,
       "image": "assets/images/products/sofa/ms-w5-012.jpg",
       "altText": "Sofa White - Code: MS_W5_012",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.05 PM.jpeg",
       "pdfPage": 3
@@ -258,7 +235,6 @@
       "displayOrder": 13,
       "image": "assets/images/products/sofa/ms-rd-013.jpg",
       "altText": "Sofa Red - Code: MS_RD_013",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.06 PM (1).jpeg",
       "pdfPage": 4
@@ -271,7 +247,6 @@
       "displayOrder": 14,
       "image": "assets/images/products/sofa/ms-l1-014.jpg",
       "altText": "Sofa Lavender - Code: MS_L1_014",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.06 PM (2).jpeg",
       "pdfPage": 4
@@ -284,7 +259,6 @@
       "displayOrder": 15,
       "image": "assets/images/products/sofa/ms-w6-015.jpg",
       "altText": "Sofa White - Code: MS_W6_015",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.06 PM.jpeg",
       "pdfPage": 4
@@ -297,7 +271,6 @@
       "displayOrder": 16,
       "image": "assets/images/products/sofa/ms-pk-016.jpg",
       "altText": "Sofa Pink - Code: MS_PK_016",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.07 PM (1).jpeg",
       "pdfPage": 4
@@ -310,7 +283,6 @@
       "displayOrder": 17,
       "image": "assets/images/products/sofa/ms-dg-017.jpg",
       "altText": "Sofa Dark Green - Code: MS_DG_017",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.07 PM (2).jpeg",
       "pdfPage": 5
@@ -323,7 +295,6 @@
       "displayOrder": 18,
       "image": "assets/images/products/sofa/ms-l2-018.jpg",
       "altText": "Sofa Lavender - Code: MS_L2_018",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.07 PM (3).jpeg",
       "pdfPage": 5
@@ -336,7 +307,6 @@
       "displayOrder": 19,
       "image": "assets/images/products/sofa/ms-be-019.jpg",
       "altText": "Sofa Blue - Code: MS_BE_019",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.07 PM.jpeg",
       "pdfPage": 5
@@ -349,7 +319,6 @@
       "displayOrder": 20,
       "image": "assets/images/products/sofa/ms-w7-020.jpg",
       "altText": "Sofa White - Code: MS_W7_020",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.08 PM (1).jpeg",
       "pdfPage": 5
@@ -362,7 +331,6 @@
       "displayOrder": 21,
       "image": "assets/images/products/sofa/ms-l3-021.jpg",
       "altText": "Sofa Lavender - Code: MS_L3_021",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.08 PM (2).jpeg",
       "pdfPage": 5
@@ -375,7 +343,6 @@
       "displayOrder": 22,
       "image": "assets/images/products/sofa/ms-w8-022.jpg",
       "altText": "Sofa White - Code: MS_W8_022",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.08 PM.jpeg",
       "pdfPage": 6
@@ -388,7 +355,6 @@
       "displayOrder": 23,
       "image": "assets/images/products/sofa/ms-w9-023.jpg",
       "altText": "Sofa White - Code: MS_W9_023",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Sofa/WhatsApp Image 2026-03-18 at 2.34.09 PM.jpeg",
       "pdfPage": 6
@@ -401,7 +367,6 @@
       "displayOrder": 24,
       "image": "assets/images/products/mate/mm-gy-001.jpg",
       "altText": "Mate 5223 Grey - Code: MM_GY_001",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.06 AM (1).jpeg",
       "pdfPage": 6
@@ -414,7 +379,6 @@
       "displayOrder": 25,
       "image": "assets/images/products/mate/mm-cn-002.jpg",
       "altText": "Mate 6574 Cyan - Code: MM_CN_002",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.06 AM (2).jpeg",
       "pdfPage": 6
@@ -427,7 +391,6 @@
       "displayOrder": 26,
       "image": "assets/images/products/mate/mm-rw-003.jpg",
       "altText": "Mate 5645 Rainbow - Code: MM_RW_003",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.06 AM.jpeg",
       "pdfPage": 6
@@ -440,7 +403,6 @@
       "displayOrder": 27,
       "image": "assets/images/products/mate/mm-rd1-004.jpg",
       "altText": "Mate 1261 Red - Code: MM_RD1_004",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.07 AM (1).jpeg",
       "pdfPage": 7
@@ -453,7 +415,6 @@
       "displayOrder": 28,
       "image": "assets/images/products/mate/mm-gd-005.jpg",
       "altText": "Mate 1284 Gold - Code: MM_GD_005",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.07 AM (2).jpeg",
       "pdfPage": 7
@@ -466,7 +427,6 @@
       "displayOrder": 29,
       "image": "assets/images/products/mate/mm-bn1-006.jpg",
       "altText": "Mate 6541 Brown - Code: MM_BN1_006",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.07 AM.jpeg",
       "pdfPage": 7
@@ -479,7 +439,6 @@
       "displayOrder": 30,
       "image": "assets/images/products/mate/mm-ce-007.jpg",
       "altText": "Mate 1111 Coffee - Code: MM_CE_007",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.08 AM (1).jpeg",
       "pdfPage": 7
@@ -492,7 +451,6 @@
       "displayOrder": 31,
       "image": "assets/images/products/mate/mm-lt-bn-008.jpg",
       "altText": "Mate 3881 LT Brown - Code: MM_LT BN_008",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.08 AM (2).jpeg",
       "pdfPage": 7
@@ -505,7 +463,6 @@
       "displayOrder": 32,
       "image": "assets/images/products/mate/mm-be-009.jpg",
       "altText": "Mate 5429 Beige - Code: MM_BE_009",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.08 AM.jpeg",
       "pdfPage": 8
@@ -518,7 +475,6 @@
       "displayOrder": 33,
       "image": "assets/images/products/mate/mm-rd2-010.jpg",
       "altText": "Mate 1633 Red - Code: MM_RD2_010",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.09 AM (1).jpeg",
       "pdfPage": 8
@@ -531,7 +487,6 @@
       "displayOrder": 34,
       "image": "assets/images/products/mate/mm-pe-011.jpg",
       "altText": "Shubham Mate 2999 Purple - Code: MM_PE_011",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.09 AM.jpeg",
       "pdfPage": 8
@@ -544,7 +499,6 @@
       "displayOrder": 35,
       "image": "assets/images/products/mate/mm-rd3-012.jpg",
       "altText": "Mate 3399 Red - Code: MM_RD3_012",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.10 AM (1).jpeg",
       "pdfPage": 8
@@ -557,7 +511,6 @@
       "displayOrder": 36,
       "image": "assets/images/products/mate/mm-rd4-013.jpg",
       "altText": "Shubham Mate 3500 Red - Code: MM_RD4_013",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.10 AM (2).jpeg",
       "pdfPage": 8
@@ -570,7 +523,6 @@
       "displayOrder": 37,
       "image": "assets/images/products/mate/mm-mn-014.jpg",
       "altText": "Shubham Mate 1470 Maroon - Code: MM_MN_014",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.10 AM (3).jpeg",
       "pdfPage": 8
@@ -583,7 +535,6 @@
       "displayOrder": 38,
       "image": "assets/images/products/mate/mm-bn2-015.jpg",
       "altText": "Shubham Mate 353 Brown - Code: MM_BN2_015",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.11 AM (2).jpeg",
       "pdfPage": 9
@@ -596,7 +547,6 @@
       "displayOrder": 39,
       "image": "assets/images/products/mate/mm-rd5-016.jpg",
       "altText": "Shubham Mate 1501 Red - Code: MM_RD5_016",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Mate/WhatsApp Image 2026-02-04 at 11.41.11 AM (1).jpeg",
       "pdfPage": 9
@@ -609,7 +559,6 @@
       "displayOrder": 40,
       "image": "assets/images/products/screen/ms-w-001.jpg",
       "altText": "Screen White - Code: MS_W_001",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Screen/DSC05170.jpg.jpeg",
       "pdfPage": 9
@@ -622,7 +571,6 @@
       "displayOrder": 41,
       "image": "assets/images/products/screen/ms-g-002.jpg",
       "altText": "Screen Green - Code: MS_G_002",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Screen/DSC05172.jpg.jpeg",
       "pdfPage": 9
@@ -635,7 +583,6 @@
       "displayOrder": 42,
       "image": "assets/images/products/screen/ms-l-003.jpg",
       "altText": "Screen Lavender - Code: MS_L_003",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Screen/DSC05173.jpg.jpeg",
       "pdfPage": 9
@@ -648,7 +595,6 @@
       "displayOrder": 43,
       "image": "assets/images/products/screen/ms-r-004.jpg",
       "altText": "Screen Red - Code: MS_R_004",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Screen/DSC05175.jpg.jpeg",
       "pdfPage": 10
@@ -661,7 +607,6 @@
       "displayOrder": 44,
       "image": "assets/images/products/screen/ms-b-005.jpg",
       "altText": "Screen Blue - Code: MS_B_005",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Screen/DSC05176.jpg.jpeg",
       "pdfPage": 10
@@ -674,7 +619,6 @@
       "displayOrder": 45,
       "image": "assets/images/products/screen/ms-gr-006.jpg",
       "altText": "Stall Screen Gold Red - Code: MS_GR_006",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "PDF page 10 extracted image (client supplied)",
       "pdfPage": 10
@@ -687,7 +631,6 @@
       "displayOrder": 46,
       "image": "assets/images/products/flower/mf-pr-001.jpg",
       "altText": "Flower Pink Rose - Code: MF_PR_001",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05114.jpg.jpeg",
       "pdfPage": 10
@@ -700,7 +643,6 @@
       "displayOrder": 47,
       "image": "assets/images/products/flower/mf-wr-002.jpg",
       "altText": "Flower White Red - Code: MF_WR_002",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05119.jpg.jpeg",
       "pdfPage": 10
@@ -713,7 +655,6 @@
       "displayOrder": 48,
       "image": "assets/images/products/flower/mf-r-003.jpg",
       "altText": "Flower Red - Code: MF_R_003",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05123.jpg.jpeg",
       "pdfPage": 10
@@ -726,7 +667,6 @@
       "displayOrder": 49,
       "image": "assets/images/products/flower/mf-ph-004.jpg",
       "altText": "Flower Peach - Code: MF_PH_004",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05127.jpg.jpeg",
       "pdfPage": 11
@@ -739,7 +679,6 @@
       "displayOrder": 50,
       "image": "assets/images/products/flower/mf-lr-005.jpg",
       "altText": "Flower Lavender - Code: MF_LR_005",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05129.jpg.jpeg",
       "pdfPage": 11
@@ -752,7 +691,6 @@
       "displayOrder": 51,
       "image": "assets/images/products/flower/mf-we-006.jpg",
       "altText": "Flower White - Code: MF_WE_006",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05130.jpg.jpeg",
       "pdfPage": 11
@@ -765,7 +703,6 @@
       "displayOrder": 52,
       "image": "assets/images/products/flower/mf-be-007.jpg",
       "altText": "Flower Blue - Code: MF_BE_007",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05135.jpg.jpeg",
       "pdfPage": 11
@@ -778,7 +715,6 @@
       "displayOrder": 53,
       "image": "assets/images/products/flower/mf-rd-008.jpg",
       "altText": "Flower Red - Code: MF_RD_008",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05137.jpg.jpeg",
       "pdfPage": 11
@@ -791,7 +727,6 @@
       "displayOrder": 54,
       "image": "assets/images/products/flower/mf-yw-009.jpg",
       "altText": "Flower Yellow White - Code: MF_YW_009",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05139.jpg.jpeg",
       "pdfPage": 12
@@ -804,7 +739,6 @@
       "displayOrder": 55,
       "image": "assets/images/products/flower/mf-w-010.jpg",
       "altText": "Flower White - Code: MF_W_010",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05144.jpg.jpeg",
       "pdfPage": 12
@@ -817,7 +751,6 @@
       "displayOrder": 56,
       "image": "assets/images/products/flower/mf-wr-011.jpg",
       "altText": "Flower White Red - Code: MF_WR_011",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05148.jpg.jpeg",
       "pdfPage": 12
@@ -830,7 +763,6 @@
       "displayOrder": 57,
       "image": "assets/images/products/flower/mf-pwr1-012.jpg",
       "altText": "Flower Pink White Red - Code: MF_PWR1_012",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05150.jpg.jpeg",
       "pdfPage": 12
@@ -843,7 +775,6 @@
       "displayOrder": 58,
       "image": "assets/images/products/flower/mf-pwr2-013.jpg",
       "altText": "Flower Pink White Red - Code: MF_PWR2_013",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05155.jpg.jpeg",
       "pdfPage": 12
@@ -856,7 +787,6 @@
       "displayOrder": 59,
       "image": "assets/images/products/flower/mf-w-014.jpg",
       "altText": "Flower White - Code: MF_W_014",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Runner/DSC05157.jpg.jpeg",
       "pdfPage": 13
@@ -869,7 +799,6 @@
       "displayOrder": 60,
       "image": "assets/images/products/flower/mf-pk-015.jpg",
       "altText": "Flower Pink - Code: MF_PK_015",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05159.jpg.jpeg",
       "pdfPage": 13
@@ -882,7 +811,6 @@
       "displayOrder": 61,
       "image": "assets/images/products/flower/mf-gn-016.jpg",
       "altText": "Flower Green - Code: MF_GN_016",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Hanging Flower set/DSC05161.jpg.jpeg",
       "pdfPage": 13
@@ -895,7 +823,6 @@
       "displayOrder": 62,
       "image": "assets/images/products/bouquet/mf-bw-017.jpg",
       "altText": "Bouquet White - Code: MF_BW_017",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Bowl/DSC05162.jpg.jpeg",
       "pdfPage": 14
@@ -908,7 +835,6 @@
       "displayOrder": 63,
       "image": "assets/images/products/bouquet/mf-bp-018.jpg",
       "altText": "Bouquet Pink - Code: MF_BP_018",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Bowl/DSC05165.jpg.jpeg",
       "pdfPage": 14
@@ -921,7 +847,6 @@
       "displayOrder": 64,
       "image": "assets/images/products/bouquet/mf-bwr-019.jpg",
       "altText": "Bouquet White Red - Code: MF_BWR_019",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Bowl/DSC05166.jpg.jpeg",
       "pdfPage": 14
@@ -934,7 +859,6 @@
       "displayOrder": 65,
       "image": "assets/images/products/bouquet/mf-bwp-020.jpg",
       "altText": "Bouquet White Pink - Code: MF_BWP_020",
-      "price": null,
       "isGroupPhoto": false,
       "originalSource": "Google-Drive-Images/MSR-TentMart-Files/Bowl/DSC05168.jpg.jpeg",
       "pdfPage": 15
@@ -948,8 +872,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums Peach (Code: MM_PH_001) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums Peach - Code: MM_PH_001",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -962,8 +885,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums Pink (Code: MM_PK_002) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums Pink - Code: MM_PK_002",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -976,8 +898,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums White (Code: MM_WE_003) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums White - Code: MM_WE_003",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -990,8 +911,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums Yellow (Code: MM_YW_004) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums Yellow - Code: MM_YW_004",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1004,8 +924,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums Maroon (Code: MM_MN_005) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums Maroon - Code: MM_MN_005",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1018,8 +937,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums Lavender (Code: MM_LR_006) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums Lavender - Code: MM_LR_006",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1032,8 +950,7 @@
       "image": null,
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Mums Red (Code: MM_RD_007) - Color variant in Big Mums collection",
-      "price": null,
+      "altText": "Mums Red - Code: MM_RD_007",
       "originalSource": "assets/images/gallery/msr-tent-mart_big-mums.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1046,8 +963,7 @@
       "image": null,
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Carnation Pink (Code: MC_PK_001) - Color variant in Carnation collection",
-      "price": null,
+      "altText": "Carnation Pink - Code: MC_PK_001",
       "originalSource": "assets/images/gallery/msr-tent-mart_carnation.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1060,8 +976,7 @@
       "image": null,
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Carnation Yellow (Code: MC_YW_002) - Color variant in Carnation collection",
-      "price": null,
+      "altText": "Carnation Yellow - Code: MC_YW_002",
       "originalSource": "assets/images/gallery/msr-tent-mart_carnation.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1074,8 +989,7 @@
       "image": null,
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Carnation Lavender (Code: MC_LR_003) - Color variant in Carnation collection",
-      "price": null,
+      "altText": "Carnation Lavender - Code: MC_LR_003",
       "originalSource": "assets/images/gallery/msr-tent-mart_carnation.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1088,8 +1002,7 @@
       "image": null,
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Carnation White (Code: MC_WE_004) - Color variant in Carnation collection",
-      "price": null,
+      "altText": "Carnation White - Code: MC_WE_004",
       "originalSource": "assets/images/gallery/msr-tent-mart_carnation.jpeg (Group reference poster)",
       "pdfPage": 15
     },
@@ -1102,8 +1015,7 @@
       "image": null,
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "isGroupPhoto": true,
-      "altText": "Carnation Red (Code: MC_RD_005) - Color variant in Carnation collection",
-      "price": null,
+      "altText": "Carnation Red - Code: MC_RD_005",
       "originalSource": "assets/images/gallery/msr-tent-mart_carnation.jpeg (Group reference poster)",
       "pdfPage": 15
     }

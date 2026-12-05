@@ -6,27 +6,13 @@
 // ==========================================
 // 1. CONFIGURATION & STATE
 // ==========================================
-const SITE_CONFIG = {
-    BUSINESS_NAME: 'MSR Tent Mart',
-    WHATSAPP_NUMBER: '916384500051',
-    WHATSAPP_DISPLAY: '+91 63845 00051',
-    BUSINESS_EMAIL: '', // If empty, email line is completely hidden
-    SOCIAL: {
-        linkedin: '',
-        instagram: 'https://www.instagram.com/msr.tentmart.decorations',
-        facebook: '',
-        youtube: '',
-        other: ''
-    }
-};
+const SITE_CONFIG = globalThis.MSR_SITE_CONFIG;
 
 const CATALOGUE_CONFIG = {
     whatsappNumber: SITE_CONFIG.WHATSAPP_NUMBER,
-    whatsappCandidateNumbers: ['+91 63845 00051'],
     whatsappStatus: 'CONFIRMED',
     whatsappEnabled: true,
-    currencySymbol: '₹',
-    missingPriceLabel: 'Price on Request',
+    missingPriceLabel: SITE_CONFIG.PRICE_LABEL,
     catalogueJsonPath: 'assets/json/product_list.json'
 };
 
@@ -140,8 +126,8 @@ async function fetchCatalogueData() {
 // ==========================================
 function buildEnquiryMessage(product, category) {
     const categoryName = category ? category.name : (product.categoryId || 'General');
-    const pageUrl = window.location.href.split('#')[0] + '#' + encodeURIComponent(product.id || product.code);
-    return `Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: ${product.name}\n• Product Code: ${product.code}\n• Category: ${categoryName}\n• Catalogue Link: ${pageUrl}\n\nPlease share price, availability, and rental details. Thank you!`;
+    const pageUrl = (window.location.href.split('#')[0]) + '#' + encodeURIComponent(product.id || product.code);
+    return `Hello ${SITE_CONFIG.SHORT_NAME},\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: ${product.name}\n• Product Code: ${product.code}\n• Category: ${categoryName}\n• Catalogue Link: ${pageUrl}\n\nPlease share price, availability, and rental details. Thank you!`;
 }
 
 async function handleProductEnquiry(productCode) {
@@ -258,6 +244,14 @@ function handleProductImageError(imgEl, code) {
 // ==========================================
 function initProductImageLoaders(container) {
     const root = container || document;
+    // Retain the existing current-page URL in prefilled enquiries after hydration.
+    root.querySelectorAll('a.btn-enquire').forEach(link => {
+        const product = _catalogueCache?.products.find(p => p.id === link.closest('[id]')?.id);
+        if (product) {
+            const category = _catalogueCache.categories.find(c => c.id === product.categoryId);
+            link.href = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(buildEnquiryMessage(product, category))}`;
+        }
+    });
     root.querySelectorAll('.product-img-wrap img').forEach(img => {
         const markLoaded = () => {
             img.classList.add('img-loaded');
@@ -343,12 +337,7 @@ function renderProductCard(product, category) {
         `;
     }
 
-    let priceHtml = '';
-    if (product.price !== null && product.price !== undefined && product.price > 0) {
-        priceHtml = `<span class="price-tag">${CATALOGUE_CONFIG.currencySymbol}${product.price}</span>`;
-    } else {
-        priceHtml = `<span class="price-tag enquiry-only">${CATALOGUE_CONFIG.missingPriceLabel}</span>`;
-    }
+    const priceHtml = `<span class="price-tag enquiry-only">${escapeHtml(CATALOGUE_CONFIG.missingPriceLabel)}</span>`;
 
     let enquireButtonHtml = '';
     if (CATALOGUE_CONFIG.whatsappEnabled && CATALOGUE_CONFIG.whatsappNumber) {
@@ -408,13 +397,7 @@ async function initCategoryPage(categoryId) {
 
         const categoryProducts = data.products.filter(p => p.categoryId.toLowerCase() === categoryId.toLowerCase());
 
-        // Update page meta / hero if present
-        if (categoryId.toLowerCase() === 'sofa') {
-            document.title = 'Wedding & Event Sofa Collection | MSR Tent Mart';
-        } else {
-            document.title = `${category.name} Collection - MSR Tent Mart`;
-        }
-
+        // The build owns metadata; retain the page-specific title.
         const heroTitle = document.querySelector('.hero-title');
         if (heroTitle) {
             heroTitle.innerHTML = `${escapeHtml(category.name)} <span class="accent">Collection</span>`;
@@ -451,7 +434,7 @@ async function initCategoryPage(categoryId) {
                             <div>
                                 <i class="fas fa-palette me-2 fs-5"></i>
                                 <strong>${escapeHtml(category.name)} Color Swatch Collection:</strong>
-                                All ${categoryProducts.length} color variants are available with verified individual codes. Source photography presents these shades together on the collection reference poster.
+                                Collection reference photo; check availability on WhatsApp.
                             </div>
                             ${category.groupImage ? `<a href="${resolveAssetPath(category.groupImage)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye me-1"></i>View Full Swatch Poster</a>` : ''}
                         </div>
@@ -459,7 +442,9 @@ async function initCategoryPage(categoryId) {
                 `;
             }
 
-            grid.innerHTML = noticeHtml + categoryProducts.map(p => renderProductCard(p, category)).join('');
+            if (grid.dataset.prerendered !== 'true') {
+                grid.innerHTML = noticeHtml + categoryProducts.map(p => renderProductCard(p, category)).join('');
+            }
             initProductImageLoaders(grid);
         }
     } catch (err) {
@@ -481,17 +466,7 @@ async function initCategoryPage(categoryId) {
 // ==========================================
 // 7. ALL-PRODUCTS PAGE INITIALIZATION
 // ==========================================
-async function initAllProductsPage() {
-    try {
-        const [data] = await Promise.all([fetchCatalogueData(), fetchImageManifest().catch(() => null)]);
-        const container = document.getElementById('products-container');
-        if (!container) return;
-
-        // Render toolbar (search + filter pills)
-        let activeCategoryId = 'all';
-        let searchQuery = '';
-
-        function renderToolbar() {
+function renderCatalogueToolbar(data, activeCategoryId = 'all', searchQuery = '') {
             const pillsHtml = [
                 `<button type="button" class="filter-pill ${activeCategoryId === 'all' ? 'active' : ''}" data-cat="all" aria-pressed="${activeCategoryId === 'all' ? 'true' : 'false'}">
                     All Products <span class="pill-count">${data.products.length}</span>
@@ -521,7 +496,20 @@ async function initAllProductsPage() {
             `;
         }
 
-        container.innerHTML = renderToolbar();
+
+async function initAllProductsPage() {
+    try {
+        const [data] = await Promise.all([fetchCatalogueData(), fetchImageManifest().catch(() => null)]);
+        const container = document.getElementById('products-container');
+        if (!container) return;
+
+        // Render toolbar (search + filter pills)
+        let activeCategoryId = 'all';
+        let searchQuery = '';
+
+
+        let usePrerenderedCards = Boolean(container.querySelector('#all-products-grid[data-prerendered]'));
+        if (!usePrerenderedCards) container.innerHTML = renderCatalogueToolbar(data);
 
         function filterAndRender() {
             const grid = document.getElementById('all-products-grid');
@@ -542,6 +530,11 @@ async function initAllProductsPage() {
                 countBar.innerHTML = `Showing <strong>${filtered.length}</strong> of ${data.products.length} products ${activeCategoryId !== 'all' ? `in <em>${escapeHtml(catName)}</em>` : ''}`;
             }
 
+            if (grid && usePrerenderedCards) {
+                usePrerenderedCards = false;
+                initProductImageLoaders(grid);
+                return;
+            }
             if (grid) {
                 if (filtered.length === 0) {
                     grid.innerHTML = `
@@ -633,7 +626,7 @@ async function initHomePage() {
     try {
         const data = await fetchCatalogueData();
         const servicesRow = document.querySelector('#services .row.gap-responsive');
-        if (servicesRow) {
+        if (servicesRow && servicesRow.dataset.prerendered !== 'true') {
             // Render dynamic category cards
             servicesRow.innerHTML = data.categories.map(c => `
                 <div class="col-12 col-sm-6 col-lg-3 mb-4">
@@ -666,6 +659,7 @@ async function initCategoriesPage() {
         const grid = document.getElementById('categories-grid');
         if (!grid) return;
 
+        if (grid.dataset.prerendered === 'true') { initLazyBackgrounds(grid); return; }
         const sorted = [...data.categories].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
         grid.innerHTML = sorted.map(c => `
@@ -693,7 +687,7 @@ async function initCategoriesPage() {
 // ==========================================
 function getSharedContactBlockHtml(options = {}) {
     const isFooter = options.variant === 'footer';
-    const waUrl = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello MSR Tent Mart, I would like to make an enquiry about your event decoration materials.')}`;
+    const waUrl = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${SITE_CONFIG.SHORT_NAME}, I would like to make an enquiry about your event decoration materials.`)}`;
 
     if (isFooter) {
         return `
@@ -852,8 +846,10 @@ function renderFooterCopyright() {
 // ==========================================
 async function loadComponents() {
     const basePath = getBasePath();
-    const headerPlaceholder = document.getElementById('header-placeholder');
-    const footerPlaceholder = document.getElementById('footer-placeholder');
+    const headerElement = document.getElementById('header-placeholder');
+    const headerPlaceholder = headerElement?.dataset.prerendered === 'true' ? null : headerElement;
+    const footerElement = document.getElementById('footer-placeholder');
+    const footerPlaceholder = footerElement?.dataset.prerendered === 'true' ? null : footerElement;
 
     if (!headerPlaceholder && !footerPlaceholder) {
         renderSharedContactBlocks();

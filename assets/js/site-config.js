@@ -1,0 +1,26 @@
+// Source of truth for shared business facts. Rebuild HTML after editing.
+globalThis.MSR_SITE_CONFIG = Object.freeze({
+    SITE_URL: 'https://www.msrtentmart.com',
+    BUSINESS_NAME: 'MSR Tent Mart & Decorations',
+    SHORT_NAME: 'MSR Tent Mart',
+    WHATSAPP_NUMBER: '916384500051',
+    get WHATSAPP_DISPLAY() {
+        const n = this.WHATSAPP_NUMBER;
+        return `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}`;
+    },
+    BUSINESS_EMAIL: '',
+    SOCIAL: Object.freeze({
+        instagram: 'https://www.instagram.com/msr.tentmart.decorations',
+        facebook: 'https://www.facebook.com/profile.php?id=61552281945753',
+        youtube: 'https://youtube.com/@msrtentmartdecorationmaterials'
+    }),
+    INTRO: 'We supply premium wedding and event decoration materials, including sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. We help customers create elegant and memorable event spaces.',
+    SUMMARY: 'Wedding and event decoration materials for rent, for sale and decoration.',
+    SERVICE_AREA: 'Trichy and all over Tamil Nadu',
+    ENQUIRY_TEXT: 'Message us on WhatsApp for prices and availability. We reply within 1 day.',
+    LOGO: 'assets/images/msr-tent-mart-logo-1.png',
+    SHARE_IMAGE: 'assets/images/gallery/msr-tent-mart-hero-img-opt.jpg',
+    PRODUCT_TYPES: Object.freeze(['Sofa sets', 'Traditional seating', 'Decorative screens', 'Artificial flowers', 'Bouquets', 'Backdrops', 'Carpets', 'Floral runners', 'Hanging flower sets']),
+    APPROVED_SERVICES: Object.freeze(['Customized Event Decoration', 'Customized Design Approach', 'Reliable Setup & Execution']),
+    PRICE_LABEL: 'Price on Request'
+});
