@@ -9,7 +9,11 @@ const read = p => fs.readFileSync(path.join(root, p), 'utf8').replaceAll('\r\n',
 const write = (p, s) => fs.writeFileSync(path.join(root, p), s);
 const pageConfig = JSON.parse(read('assets/json/pages.json'));
 const DOMAIN = pageConfig.domain;
-const data = JSON.parse(read('assets/json/product_list.json'));
+const data = JSON.parse(read('assets/json/products.json'));
+const productCardTemplate = read('assets/templates/partials/product-card.html').replace(/\n$/, '');
+const cta = JSON.parse(read('assets/json/cta.json'));
+const ctaTemplate = read('assets/templates/partials/whatsapp-cta.html');
+const ctaMarker = '<!-- WHATSAPP-CTA:START --><!-- WHATSAPP-CTA:END -->';
 const faq = JSON.parse(read('assets/json/faq.json'));
 const eventSentence = 'We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions.';
 const originalPages = new Map();
@@ -31,13 +35,51 @@ function skipLink(html) {
 const context = vm.createContext({ console, URL, window: { location: {} } });
 vm.runInContext(read('assets/js/site-config.js'), context);
 vm.runInContext(read('assets/js/app.js'), context);
-context.catalogue = data;
-context.manifest = manifest;
-vm.runInContext('_imageManifestCache = manifest;', context);
 const config = context.MSR_SITE_CONFIG;
 const esc = context.escapeHtml;
 const absolute = p => new URL(p, DOMAIN + '/').href;
 const marker = (name, html) => `<!-- ${name}:START -->\n${html.trim().replace(/[\t ]+$/gm, '')}\n<!-- ${name}:END -->`;
+
+const ctaFields = ['heading', 'message', 'button_label', 'direct_label', 'prefilled_text'];
+const ctaNumber = /^(\d{2})(\d{5})(\d{5})$/.exec(cta.whatsapp_number ?? '');
+if (!ctaNumber) throw new Error('cta.json: whatsapp_number must contain the two-digit country code and ten-digit phone number');
+if (!cta.default || !cta.variants || typeof cta.variants !== 'object' || Array.isArray(cta.variants)) {
+    throw new Error('cta.json: default and variants must be provided');
+}
+for (const field of ctaFields) {
+    if (typeof cta.default[field] !== 'string' || !cta.default[field]) {
+        throw new Error(`cta.json: missing default.${field}`);
+    }
+}
+for (const [file, variant] of Object.entries(cta.variants)) {
+    if (!pageConfig.pages.some(page => page.file === file) || !variant || typeof variant !== 'object' || Array.isArray(variant)) {
+        throw new Error(`cta.json: invalid variant for ${file}`);
+    }
+    for (const [field, value] of Object.entries(variant)) {
+        if (!ctaFields.includes(field) || typeof value !== 'string' || !value) {
+            throw new Error(`cta.json: invalid variants.${file}.${field}`);
+        }
+    }
+}
+
+function renderWhatsAppCta(file) {
+    const values = Object.fromEntries(ctaFields.map(field => [field, esc(cta.variants[file]?.[field] ?? cta.default[field])]));
+    values.whatsapp_number = ctaNumber[0];
+    values.display_number = `+${ctaNumber.slice(1).join('&nbsp;')}`;
+    let rendered = ctaTemplate.replace(/\$\{([^}]*)\}/g, (_, key) => {
+        if (!Object.hasOwn(values, key)) throw new Error(`${file}: unknown WhatsApp CTA placeholder ${key}`);
+        return values[key];
+    });
+    if (rendered.includes('${')) throw new Error(`${file}: unfilled WhatsApp CTA placeholder`);
+    if (file === 'terms/index.html') {
+        // The Terms card has the same markup, with its paragraph and attributes wrapped.
+        rendered = rendered.replace(' or request pricing', ' or\n                                request pricing')
+            .replaceAll('" target="_blank" rel="noopener noreferrer" class="',
+                '"\n                                    target="_blank" rel="noopener noreferrer"\n                                    class="')
+            .replace('<div class="contact-phone-wrapper', '<div\n                                class="contact-phone-wrapper');
+    }
+    return rendered.replace(/\n$/, '');
+}
 
 // Find an element's matching closing tag, including nested elements of its type.
 function elementRange(html, opening) {
@@ -78,17 +120,103 @@ function shared(html) {
 // Keep public partials useful for pages created from the page template too.
 const header = shared(read('layout/header.html'));
 const footer = secureCdnTags(shared(read('layout/footer.html')));
-write('layout/header.html', header);
-write('layout/footer.html', footer);
-write('assets/templates/page-template.html', secureCdnTags(skipLink(read('assets/templates/page-template.html'))));
 
 const pages = pageConfig.pages.map(page => [page.file, page.canonicalPath, page.title, page.description]);
-const productImage = p => p.image || p.groupImage;
-function cards(products) {
-    return products.map(p => {
-        if (!productImage(p) || !fs.existsSync(path.join(root, productImage(p)))) throw new Error(`Missing image: ${p.code}`);
-        return context.renderProductCard(p, data.categories.find(c => c.id === p.categoryId));
-    }).join('\n');
+const productAsset = product => product.image.replace(/^\.\.\//, '');
+const productLists = new Map();
+const productsById = new Map();
+const categoriesById = new Map(data.categories.map(category => [category.id, category]));
+const productFields = ['id', 'code', 'name', 'categoryId', 'description', 'price', 'image', 'altText', 'whatsappNumber', 'prefillText'];
+for (const product of data.products) {
+    for (const field of productFields) {
+        if (typeof product[field] !== 'string' || !product[field]) {
+            throw new Error(`products.json: ${product.id || product.code || '(unknown product)'} is missing ${field}`);
+        }
+    }
+    if (productsById.has(product.id)) throw new Error(`products.json: duplicate product id ${product.id}`);
+    if (!categoriesById.has(product.categoryId)) throw new Error(`products.json: unknown category ${product.categoryId} for ${product.id}`);
+    if (!/^\d+$/.test(product.whatsappNumber)) throw new Error(`products.json: invalid WhatsApp number for ${product.id}`);
+    if (!manifest.images[productAsset(product)]?.webp || !fs.existsSync(path.join(root, productAsset(product)))) {
+        throw new Error(`products.json: missing catalogue image or WebP manifest entry for ${product.id}`);
+    }
+    productsById.set(product.id, product);
+}
+const allProducts = new Map(data.categories.map(category => [category.id, []]));
+for (const product of data.products) allProducts.get(product.categoryId).push(product);
+if (productsById.size !== data.meta.productCount) throw new Error('products.json: Products page card count differs from meta.productCount');
+const orderedIds = [...allProducts.values()].flat().map(p => p.id);
+if (orderedIds.some((id, i) => id !== data.products[i].id)) throw new Error('products.json: Products page records must follow category order');
+productLists.set('products/index.html', allProducts);
+for (const category of data.categories) {
+    const items = category.productIds.map(id => {
+        const product = productsById.get(id);
+        if (!product) throw new Error(`products.json: ${category.pageUrl} references unknown product ${id}`);
+        if (product.categoryId !== category.id) throw new Error(`products.json: ${category.pageUrl} references product ${id} from another category`);
+        return product;
+    });
+    if (new Set(category.productIds).size !== category.productCount || items.length !== category.productCount || items.length !== allProducts.get(category.id).length) {
+        throw new Error(`products.json: ${category.pageUrl} card count or product order list does not match its category`);
+    }
+    productLists.set(category.pageUrl, new Map([[category.id, items]]));
+}
+
+function renderProductMedia(product, base) {
+    const entry = manifest.images[productAsset(product)];
+    const webpSrc = base + entry.webp;
+    const groupStyle = product.badge ? ' style="opacity: 0.9;"' : '';
+    const img = `alt="${esc(product.altText)}" loading="lazy" decoding="async"${groupStyle} onerror="handleProductImageError(this, '${esc(product.code)}')" width="${entry.width}" height="${entry.height}">`;
+    let picture;
+    if (entry.responsive?.length) {
+        const sizes = '(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw';
+        const webp = entry.responsive.map(r => `${base}${r.webp} ${r.width}w`).concat(`${webpSrc} ${entry.width}w`).join(', ');
+        const original = entry.responsive.filter(r => r.jpg).map(r => `${base}${r.jpg} ${r.width}w`).concat(`${product.image} ${entry.width}w`).join(', ');
+        picture = `<picture>
+                    <source type="image/webp" srcset="${esc(webp)}" sizes="${sizes}">
+                    <img src="${esc(product.image)}" srcset="${esc(original)}" sizes="${sizes}" ${img}
+                </picture>`;
+    } else {
+        picture = `<picture>
+                <source type="image/webp" srcset="${esc(webpSrc)}">
+                <img src="${esc(product.image)}" ${img}
+            </picture>`;
+    }
+    if (!product.badge) return picture;
+    return `
+            ${picture}
+            <span class="product-group-badge" title="Referenced in collection swatch poster">${esc(product.badge)}</span>
+        `;
+}
+
+function renderProductCard(product, category, route, base) {
+    const message = context.buildEnquiryMessage(product, category, absolute(route));
+    const values = {
+        id: esc(product.id), code: esc(product.code), name: esc(product.name), category: esc(category.name),
+        description: esc(product.description), price: esc(product.price), media: renderProductMedia(product, base),
+        enquiryHref: `https://wa.me/${product.whatsappNumber}?text=${encodeURIComponent(message)}`
+    };
+    const card = productCardTemplate.replace(/\$\{([^}]*)\}/g, (_, key) => {
+        if (!Object.hasOwn(values, key)) throw new Error(`product-card.html: unknown placeholder ${key} for ${product.id}`);
+        return values[key];
+    });
+    if (card.includes('${')) throw new Error(`product-card.html: unfilled placeholder for ${product.id}`);
+    return card.replace(/[\t ]+$/gm, '');
+}
+
+function injectProductLists(html, file, route, base) {
+    const groups = productLists.get(file);
+    if (!groups) return html;
+    const used = new Set();
+    const isIndex = file === 'products/index.html';
+    html = html.replace(/<!-- PRODUCT-LIST:([\w-]+) -->/g, (_, id, offset, source) => {
+        if (!groups.has(id) || used.has(id)) throw new Error(`${file}: unknown or repeated product list ${id}`);
+        used.add(id);
+        const cards = groups.get(id).map(product => renderProductCard(product, categoriesById.get(id), route, base));
+        // Category blocks have one extra LF between cards. Existing markers trim the first card.
+        const result = cards.join(isIndex ? '\n\n' : '\n\n\n');
+        return source.slice(0, offset).endsWith('<!-- PRODUCTS:START -->\n') ? result.trimStart() : result;
+    });
+    if (used.size !== groups.size || html.includes('<!-- PRODUCT-LIST:')) throw new Error(`${file}: missing or unfilled product list marker`);
+    return html;
 }
 function categoryCards(base) {
     return data.categories.map(c => `<div class="col-12 col-sm-6 col-lg-3 mb-4">
@@ -116,7 +244,7 @@ function schemas(url, title, description, category, file) {
             itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item: isList ? {
                 '@type': 'CollectionPage', name: `${item.name} Collection`, url: absolute(item.pageUrl)
             } : {
-                '@type': 'Thing', name: item.name, description: item.description, url: `${url}#${encodeURIComponent(item.id)}`, image: absolute(productImage(item)),
+                '@type': 'Thing', name: item.name, description: item.description, url: `${url}#${encodeURIComponent(item.id)}`, image: absolute(productAsset(item)),
                 identifier: { '@type': 'PropertyValue', propertyID: 'sku', value: item.code }
             } }))
         } });
@@ -144,12 +272,16 @@ function metadata(page, category) {
     ${schemas(url, title, description, category, file)}`;
 }
 
+const renderedPages = new Map();
 for (const [file, route, title, description] of pages) {
     context.window.location = { pathname: route, href: absolute(route) };
     const category = data.categories.find(c => c.pageUrl === file);
     const base = file.includes('/') ? '../' : '';
     const page = pageConfig.pages.find(page => page.file === file);
     let html = read(page.source);
+    html = injectProductLists(html, file, route, base);
+    if (html.includes(ctaMarker)) html = html.replace(ctaMarker, () => renderWhatsAppCta(file));
+    if (html.includes('<!-- WHATSAPP-CTA:')) throw new Error(`${file}: unfilled WhatsApp CTA include marker`);
     if (file === 'faq/index.html') html = fill(html, /<main\b[^>]*>/, read('assets/templates/faq-content.html'));
     if (file === 'faq/index.html') {
         fs.mkdirSync(path.join(root, 'faq'), { recursive: true });
@@ -204,16 +336,8 @@ for (const [file, route, title, description] of pages) {
         if (html.includes('id="footer-placeholder"')) html = fill(html, /<div id="footer-placeholder"[^>]*>/, marker('FOOTER', partialFooter), true);
     }
     if (category) {
-        const items = data.products.filter(p => p.categoryId === category.id);
-        const notice = category.hasGroupReferenceOnly ? `<div class="col-12 mb-4"><div class="alert alert-info py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" role="alert"><div><i class="fas fa-palette me-2 fs-5"></i><strong>${esc(category.name)} Color Swatch Collection:</strong> Collection reference photo; check availability on WhatsApp.</div><a href="${base}${esc(category.groupImage)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">View Full Swatch Poster</a></div></div>` : '';
-        html = fill(html, /<div class="row gap-responsive" id="products-grid"[^>]*>/, marker('PRODUCTS', notice + cards(items)), true);
         html = fill(html, /<p class="hero-description"[^>]*>/, esc(category.description));
-        html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${items.length} Items)`);
-    } else if (file === 'products/index.html') {
-        let toolbar = context.renderCatalogueToolbar(data);
-        toolbar = fill(toolbar, /<div class="row gap-responsive" id="all-products-grid"[^>]*>/, context.renderProductGroups(data.products, data.categories), true);
-        toolbar = fill(toolbar, /<div class="results-count-bar text-center" id="results-count"[^>]*>/, `Showing <strong>${data.products.length}</strong> of ${data.products.length} products`);
-        html = fill(html, /<div id="products-container"[^>]*>/, marker('PRODUCTS', toolbar));
+        html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${category.productCount} Items)`);
     } else if (file === 'categories/index.html') html = fill(html, /<div class="row gap-responsive" id="categories-grid"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
 
     if (file === 'about/index.html') {
@@ -249,7 +373,7 @@ for (const [file, route, title, description] of pages) {
         let alt;
         if (src?.includes('logo')) alt = `${config.BUSINESS_NAME} logo`;
         else {
-            const product = data.products.find(p => p.image === src);
+            const product = data.products.find(p => !p.badge && productAsset(p) === src);
             const group = data.categories.find(c => c.groupImage === src);
             if (product) alt = product.altText;
             else if (group && !tag.includes('onerror=')) alt = `${group.name} collection reference`;
@@ -260,9 +384,14 @@ for (const [file, route, title, description] of pages) {
         return /\balt="[^"]*"/.test(tag) ? tag.replace(/\balt="[^"]*"/, `alt="${esc(alt)}"`) : tag.replace(/\s*\/?>$/, ` alt="${esc(alt)}">`);
     });
     if ((category || file === 'products/index.html') && !html.includes('<!-- NOJS-IMAGES -->')) html = html.replace('</head>', '<!-- NOJS-IMAGES -->\n<noscript><style>.product-img-wrap img { opacity: 1; }.product-img-wrap::before { display: none; }</style></noscript>\n</head>');
-    write(file, secureCdnTags(skipLink(html)));
+    renderedPages.set(file, secureCdnTags(skipLink(html)));
     console.log(`${file}: ${(html.match(/class="product-card"/g) || []).length} product cards`);
 }
+// Finish rendering and validation before replacing any published page.
+write('layout/header.html', header);
+write('layout/footer.html', footer);
+write('assets/templates/page-template.html', secureCdnTags(skipLink(read('assets/templates/page-template.html'))));
+for (const [file, html] of renderedPages) write(file, html);
 
 const indexable = pages.filter(([file]) => !['privacy/index.html', 'terms/index.html', '404.html'].includes(file));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);

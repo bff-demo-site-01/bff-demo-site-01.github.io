@@ -9,11 +9,9 @@
 const SITE_CONFIG = globalThis.MSR_SITE_CONFIG;
 
 const CATALOGUE_CONFIG = {
-    whatsappNumber: SITE_CONFIG.WHATSAPP_NUMBER,
     whatsappStatus: 'CONFIRMED',
     whatsappEnabled: true,
-    missingPriceLabel: SITE_CONFIG.PRICE_LABEL,
-    catalogueJsonPath: 'assets/json/product_list.json'
+    catalogueJsonPath: 'assets/json/products.json'
 };
 
 let _catalogueCache = null;
@@ -54,59 +52,6 @@ function escapeHtml(str) {
 // ==========================================
 // 3. CATALOGUE DATA & IMAGE MANIFEST ACCESS
 // ==========================================
-let _imageManifestCache = null;
-
-async function fetchImageManifest() {
-    if (_imageManifestCache) return _imageManifestCache;
-    const manifestUrl = resolveAssetPath('assets/json/image-manifest.json');
-    try {
-        const response = await fetch(manifestUrl);
-        if (!response.ok) {
-            console.warn(`HTTP ${response.status} fetching image manifest; falling back to direct image paths`);
-            return null;
-        }
-        _imageManifestCache = await response.json();
-        return _imageManifestCache;
-    } catch (err) {
-        console.warn('Failed to load image manifest, using direct image paths:', err);
-        return null;
-    }
-}
-
-function renderPictureOrImg(rawPath, altText, extraAttrs = '', isGroup = false, productCode = '') {
-    if (!rawPath) return '';
-    const cleanKey = rawPath.replace(/^(\.\.\/|\.\/|\/)/, '');
-    const basePath = getBasePath();
-    const groupStyle = isGroup ? ' style="opacity: 0.9;"' : '';
-    const dimensions = _imageManifestCache?.images?.[cleanKey];
-    if (dimensions?.width && dimensions?.height) extraAttrs += ` width="${dimensions.width}" height="${dimensions.height}"`;
-    const errorAttr = productCode ? ` onerror="handleProductImageError(this, '${escapeHtml(productCode)}')"` : '';
-
-    if (_imageManifestCache && _imageManifestCache.images && _imageManifestCache.images[cleanKey]) {
-        const entry = _imageManifestCache.images[cleanKey];
-        if (entry.webp) {
-            const origSrc = basePath + (entry.original || cleanKey);
-            const webpSrc = basePath + entry.webp;
-            if (entry.responsive && entry.responsive.length > 0) {
-                const webpSrcset = entry.responsive.map(r => `${basePath}${r.webp} ${r.width}w`).concat(`${webpSrc} ${entry.width}w`).join(', ');
-                const origSrcset = entry.responsive.filter(r => r.jpg).map(r => `${basePath}${r.jpg} ${r.width}w`).concat(`${origSrc} ${entry.width}w`).join(', ');
-                const sizes = '(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw';
-                return `<picture>
-                    <source type="image/webp" srcset="${escapeHtml(webpSrcset)}" sizes="${sizes}">
-                    <img src="${escapeHtml(origSrc)}" srcset="${escapeHtml(origSrcset)}" sizes="${sizes}" alt="${escapeHtml(altText)}" ${extraAttrs}${groupStyle}${errorAttr}>
-                </picture>`;
-            }
-            return `<picture>
-                <source type="image/webp" srcset="${escapeHtml(webpSrc)}">
-                <img src="${escapeHtml(origSrc)}" alt="${escapeHtml(altText)}" ${extraAttrs}${groupStyle}${errorAttr}>
-            </picture>`;
-        }
-    }
-
-    const resolved = resolveAssetPath(rawPath);
-    return `<img src="${escapeHtml(resolved)}" alt="${escapeHtml(altText)}" ${extraAttrs}${groupStyle}${errorAttr}>`;
-}
-
 async function fetchCatalogueData() {
     if (_catalogueCache) return _catalogueCache;
     const jsonUrl = resolveAssetPath(CATALOGUE_CONFIG.catalogueJsonPath);
@@ -126,10 +71,15 @@ async function fetchCatalogueData() {
 // ==========================================
 // 4. SHARED ENQUIRY BUILDER & MODAL
 // ==========================================
-function buildEnquiryMessage(product, category) {
-    const categoryName = category ? category.name : (product.categoryId || 'General');
-    const pageUrl = (window.location.href.split('#')[0]) + '#' + encodeURIComponent(product.id || product.code);
-    return `Hello ${SITE_CONFIG.SHORT_NAME},\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: ${product.name}\n• Product Code: ${product.code}\n• Category: ${categoryName}\n• Catalogue Link: ${pageUrl}\n\nPlease share price, availability, and rental details. Thank you!`;
+function buildEnquiryMessage(product, category, pageHref = window.location.href) {
+    const values = {
+        'Product Name': product.name,
+        'Product Code': product.code,
+        Category: category?.name || product.categoryId,
+        'Catalogue Link': `${pageHref.split('#')[0]}#${encodeURIComponent(product.id)}`
+    };
+    return product.prefillText.replace(/^(• (Product Name|Product Code|Category|Catalogue Link): ).*$/gm,
+        (_, prefix, field) => prefix + values[field]);
 }
 
 async function handleProductEnquiry(productCode) {
@@ -143,8 +93,8 @@ async function handleProductEnquiry(productCode) {
         const category = data.categories.find(c => c.id === product.categoryId);
         const message = buildEnquiryMessage(product, category);
 
-        if (CATALOGUE_CONFIG.whatsappEnabled && CATALOGUE_CONFIG.whatsappNumber) {
-            const cleanNumber = String(CATALOGUE_CONFIG.whatsappNumber).replace(/\D/g, '');
+        if (CATALOGUE_CONFIG.whatsappEnabled && product.whatsappNumber) {
+            const cleanNumber = String(product.whatsappNumber).replace(/\D/g, '');
             const waNumber = (cleanNumber.length === 10) ? ('91' + cleanNumber) : cleanNumber;
             const encoded = encodeURIComponent(message);
             const waUrl = `https://wa.me/${waNumber}?text=${encoded}`;
@@ -251,7 +201,7 @@ function initProductImageLoaders(container) {
         const product = _catalogueCache?.products.find(p => p.id === link.closest('[id]')?.id);
         if (product) {
             const category = _catalogueCache.categories.find(c => c.id === product.categoryId);
-            link.href = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(buildEnquiryMessage(product, category))}`;
+            link.href = `https://wa.me/${product.whatsappNumber}?text=${encodeURIComponent(buildEnquiryMessage(product, category))}`;
         }
     });
     root.querySelectorAll('.product-img-wrap img').forEach(img => {
@@ -316,81 +266,11 @@ function initLazyBackgrounds(container) {
 // ==========================================
 // 5. PRODUCT CARD RENDERING
 // ==========================================
-function renderProductCard(product, category) {
-    const categoryName = category ? category.name : '';
-    const hasImage = Boolean(product.image);
-    const isGroup = Boolean(product.isGroupPhoto);
-    const resolvedImg = hasImage ? resolveAssetPath(product.image) : (product.groupImage ? resolveAssetPath(product.groupImage) : '');
-
-    let imgBlock = '';
-    if (hasImage) {
-        imgBlock = renderPictureOrImg(product.image, product.altText || product.name, 'loading="lazy" decoding="async"', false, product.code);
-    } else if (isGroup && resolvedImg) {
-        imgBlock = `
-            ${renderPictureOrImg(product.groupImage, product.altText || product.name, 'loading="lazy" decoding="async"', true, product.code)}
-            <span class="product-group-badge" title="Referenced in collection swatch poster">Group Swatch</span>
-        `;
-    } else {
-        imgBlock = `
-            <div class="product-placeholder-wrap">
-                <i class="fas fa-palette"></i>
-                <span>Color Variant<br><small class="text-muted">${escapeHtml(product.code)}</small></span>
-            </div>
-        `;
-    }
-
-    const priceHtml = `<span class="price-tag enquiry-only">${escapeHtml(CATALOGUE_CONFIG.missingPriceLabel)}</span>`;
-
-    let enquireButtonHtml = '';
-    if (CATALOGUE_CONFIG.whatsappEnabled && CATALOGUE_CONFIG.whatsappNumber) {
-        const cleanNumber = String(CATALOGUE_CONFIG.whatsappNumber).replace(/\D/g, '');
-        const waNumber = (cleanNumber.length === 10) ? ('91' + cleanNumber) : cleanNumber;
-        const message = buildEnquiryMessage(product, category);
-        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
-        enquireButtonHtml = `
-            <a class="btn-enquire" href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="Inquire about ${escapeHtml(product.name)} on WhatsApp">
-                <i class="fab fa-whatsapp"></i> Inquire
-            </a>
-        `;
-    } else {
-        enquireButtonHtml = `
-            <button type="button" class="btn-enquire" onclick="handleProductEnquiry('${escapeHtml(product.code)}')">
-                <i class="fab fa-whatsapp"></i> Inquire
-            </button>
-        `;
-    }
-
-    const imgWrapClass = (!hasImage && !resolvedImg) ? 'product-img-wrap has-placeholder' : 'product-img-wrap';
-
-    return `
-        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="${escapeHtml(product.id)}">
-            <div class="product-card">
-                <div class="${imgWrapClass}">
-                    <span class="product-code-badge">${escapeHtml(product.code)}</span>
-                    ${imgBlock}
-                </div>
-                <div class="product-card-body">
-                    <div class="product-category-tag">${escapeHtml(categoryName)}</div>
-                    <h3 class="product-card-title">${escapeHtml(product.name)}</h3>
-                    <p class="product-card-desc mb-2">
-                        <small>${escapeHtml(product.description || `${categoryName} for weddings and events.`)}</small>
-                    </p>
-                    <div class="product-meta-row">
-                        ${priceHtml}
-                        ${enquireButtonHtml}
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-// ==========================================
 // 6. CATEGORY PAGE INITIALIZATION
 // ==========================================
 async function initCategoryPage(categoryId) {
     try {
-        const [data] = await Promise.all([fetchCatalogueData(), fetchImageManifest().catch(() => null)]);
+        const data = await fetchCatalogueData();
         const category = data.categories.find(c => c.id.toLowerCase() === categoryId.toLowerCase());
         if (!category) {
             console.error('Unknown category ID:', categoryId);
@@ -425,30 +305,8 @@ async function initCategoryPage(categoryId) {
             secLabel.innerHTML = `<i class="${category.icon} me-2"></i>${escapeHtml(category.name)} Collection`;
         }
 
-        // Render product grid
         const grid = document.getElementById('products-grid');
-        if (grid) {
-            let noticeHtml = '';
-            if (category.hasGroupReferenceOnly) {
-                noticeHtml = `
-                    <div class="col-12 mb-4">
-                        <div class="alert alert-info py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2" role="alert">
-                            <div>
-                                <i class="fas fa-palette me-2 fs-5"></i>
-                                <strong>${escapeHtml(category.name)} Color Swatch Collection:</strong>
-                                Collection reference photo; check availability on WhatsApp.
-                            </div>
-                            ${category.groupImage ? `<a href="${resolveAssetPath(category.groupImage)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye me-1"></i>View Full Swatch Poster</a>` : ''}
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (grid.dataset.prerendered !== 'true') {
-                grid.innerHTML = noticeHtml + categoryProducts.map(p => renderProductCard(p, category)).join('');
-            }
-            initProductImageLoaders(grid);
-        }
+        if (grid) initProductImageLoaders(grid);
     } catch (err) {
         console.error('Failed to init category page:', err);
         const grid = document.getElementById('products-grid');
@@ -468,64 +326,20 @@ async function initCategoryPage(categoryId) {
 // ==========================================
 // 7. ALL-PRODUCTS PAGE INITIALIZATION
 // ==========================================
-function renderProductGroups(products, categories) {
-    return categories.map(category => {
-        const items = products.filter(p => p.categoryId === category.id);
-        if (!items.length) return '';
-        return `<section class="col-12" aria-labelledby="group-${escapeHtml(category.id)}">
-            <h2 class="h3 section-title mb-4" id="group-${escapeHtml(category.id)}">${escapeHtml(category.name)} Collection</h2>
-            <div class="row gap-responsive">${items.map(p => renderProductCard(p, category)).join('')}</div>
-        </section>`;
-    }).join('');
-}
-
-function renderCatalogueToolbar(data, activeCategoryId = 'all', searchQuery = '') {
-            const pillsHtml = [
-                `<button type="button" class="filter-pill ${activeCategoryId === 'all' ? 'active' : ''}" data-cat="all" aria-pressed="${activeCategoryId === 'all' ? 'true' : 'false'}">
-                    All Products <span class="pill-count">${data.products.length}</span>
-                </button>`
-            ].concat(data.categories.map(c => `
-                <button type="button" class="filter-pill ${activeCategoryId === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}" aria-pressed="${activeCategoryId === c.id ? 'true' : 'false'}">
-                    <i class="${c.icon} me-1" aria-hidden="true"></i>${escapeHtml(c.name)} <span class="pill-count">${c.productCount}</span>
-                </button>
-            `)).join('');
-
-            return `
-                <div class="container-max mx-auto px-responsive pt-4">
-                    <div class="catalogue-toolbar">
-                        <div class="search-box-wrapper">
-                            <i class="fas fa-search"></i>
-                            <input type="text" id="catalogue-search" class="catalogue-search-input" 
-                                   placeholder="Search by product name, code (e.g. MS_W1_001)..." 
-                                   value="${escapeHtml(searchQuery)}" />
-                        </div>
-                        <div class="category-filter-pills" id="filter-pills-wrap">
-                            ${pillsHtml}
-                        </div>
-                    </div>
-                    <div class="results-count-bar text-center" id="results-count"></div>
-                    <div class="row gap-responsive" id="all-products-grid"></div>
-                </div>
-            `;
-        }
-
-
 async function initAllProductsPage() {
     try {
-        const [data] = await Promise.all([fetchCatalogueData(), fetchImageManifest().catch(() => null)]);
-        const container = document.getElementById('products-container');
-        if (!container) return;
-
-        // Render toolbar (search + filter pills)
+        const data = await fetchCatalogueData();
+        const grid = document.querySelector('#products-container #all-products-grid[data-prerendered]');
+        if (!grid) return;
+        const groups = Array.from(grid.children, section => {
+            const row = section.querySelector('.row.gap-responsive');
+            return { section, row, cards: Array.from(row.children) };
+        });
+        initProductImageLoaders(grid);
         let activeCategoryId = 'all';
         let searchQuery = '';
 
-
-        let usePrerenderedCards = Boolean(container.querySelector('#all-products-grid[data-prerendered]'));
-        if (!usePrerenderedCards) container.innerHTML = renderCatalogueToolbar(data);
-
         function filterAndRender() {
-            const grid = document.getElementById('all-products-grid');
             const countBar = document.getElementById('results-count');
             const q = searchQuery.trim().toLowerCase();
 
@@ -543,29 +357,34 @@ async function initAllProductsPage() {
                 countBar.innerHTML = `Showing <strong>${filtered.length}</strong> of ${data.products.length} products ${activeCategoryId !== 'all' ? `in <em>${escapeHtml(catName)}</em>` : ''}`;
             }
 
-            if (grid && usePrerenderedCards) {
-                usePrerenderedCards = false;
-                initProductImageLoaders(grid);
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-12 text-center py-5 empty-search-state">
+                        <div class="empty-search-box p-4 mx-auto" style="max-width: 440px;">
+                            <i class="fas fa-search fs-1 mb-3 d-block empty-search-icon" aria-hidden="true"></i>
+                            <h2 class="h5 fw-bold mb-2 empty-search-title">No products found</h2>
+                            <p class="small mb-3 empty-search-desc">We couldn't find any products matching your search. Try checking for typos or resetting your search filters.</p>
+                            <button type="button" class="btn btn-sm btn-reset-search" onclick="clearFilters()">
+                                <i class="fas fa-undo-alt me-1" aria-hidden="true"></i> Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                `;
                 return;
             }
-            if (grid) {
-                if (filtered.length === 0) {
-                    grid.innerHTML = `
-                        <div class="col-12 text-center py-5 empty-search-state">
-                            <div class="empty-search-box p-4 mx-auto" style="max-width: 440px;">
-                                <i class="fas fa-search fs-1 mb-3 d-block empty-search-icon" aria-hidden="true"></i>
-                                <h2 class="h5 fw-bold mb-2 empty-search-title">No products found</h2>
-                                <p class="small mb-3 empty-search-desc">We couldn't find any products matching your search. Try checking for typos or resetting your search filters.</p>
-                                <button type="button" class="btn btn-sm btn-reset-search" onclick="clearFilters()">
-                                    <i class="fas fa-undo-alt me-1" aria-hidden="true"></i> Reset Filters
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    grid.innerHTML = renderProductGroups(filtered, data.categories);
-                    initProductImageLoaders(grid);
+
+            const visibleIds = new Set(filtered.map(product => product.id));
+            const sections = [];
+            for (const { section, row, cards } of groups) {
+                const visible = cards.filter(card => visibleIds.has(card.id));
+                if (!visible.length) continue;
+                if (visible.length !== row.children.length || visible.some((card, i) => card !== row.children[i])) {
+                    row.replaceChildren(...visible);
                 }
+                sections.push(section);
+            }
+            if (sections.length !== grid.children.length || sections.some((section, i) => section !== grid.children[i])) {
+                grid.replaceChildren(...sections);
             }
         }
 
@@ -697,7 +516,8 @@ async function initCategoriesPage() {
 // ==========================================
 function getSharedContactBlockHtml(options = {}) {
     const isFooter = options.variant === 'footer';
-    const waUrl = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${SITE_CONFIG.SHORT_NAME}, I would like to make an enquiry about your event decoration materials.`)}`;
+    const cta = options.cta;
+    const waUrl = cta ? escapeHtml(cta.href) : `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${SITE_CONFIG.SHORT_NAME}, I would like to make an enquiry about your event decoration materials.`)}`;
 
     if (isFooter) {
         return `
@@ -716,20 +536,20 @@ function getSharedContactBlockHtml(options = {}) {
             <div class="mb-3">
                 <i class="fab fa-whatsapp text-success display-4"></i>
             </div>
-            <h2 class="h4 fw-bold mb-2">WhatsApp Enquiry</h2>
+            <h2 class="h4 fw-bold mb-2">${escapeHtml(cta?.heading ?? 'WhatsApp Enquiry')}</h2>
             <p class="mb-4">
-                Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
+                ${escapeHtml(cta?.message ?? 'Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.')}
             </p>
             <div class="d-flex justify-content-center mb-3">
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
-                    <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
+                    <i class="fab fa-whatsapp fs-5"></i> ${escapeHtml(cta?.buttonLabel ?? 'Enquiry on WhatsApp')}
                 </a>
             </div>
             <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
-                <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
+                <span><i class="fab fa-whatsapp me-1 text-success"></i> ${escapeHtml(cta?.directLabel ?? 'Direct WhatsApp:')}</span>
                 <span class="d-inline-flex align-items-center gap-2">
-                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
-                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">${escapeHtml(cta?.display ?? SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+${escapeHtml(String(cta?.number ?? SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
                         <i class="far fa-copy" aria-hidden="true"></i>
                         <span class="copy-btn-text">Copy</span>
                     </button>
@@ -748,7 +568,25 @@ function getSharedContactBlockHtml(options = {}) {
 function renderSharedContactBlocks() {
     document.querySelectorAll('[data-shared-contact]').forEach(el => {
         const variant = el.getAttribute('data-shared-contact');
-        el.innerHTML = getSharedContactBlockHtml({ variant });
+        // The plain static card already contains the configured CTA. Preserve its text
+        // and number when the existing copy controls are added.
+        const card = variant === 'main' ? el.querySelector('.shared-contact-card') : null;
+        const button = card?.querySelector('.btn-hero-primary');
+        const href = button?.getAttribute('href');
+        const number = /^https:\/\/wa\.me\/(\d+)\?/.exec(href ?? '')?.[1];
+        let cta;
+        if (number) {
+            const label = node => node?.textContent.trim();
+            cta = {
+                href, number,
+                heading: label(card.querySelector('h2')),
+                message: label(card.querySelector('p'))?.replace(/\s*\n\s*/g, ' '),
+                buttonLabel: label(button),
+                directLabel: label(card.querySelector('.contact-phone-wrapper > span')),
+                display: label(card.querySelector('.contact-card-phone-link'))
+            };
+        }
+        el.innerHTML = getSharedContactBlockHtml({ variant, cta });
     });
 }
 
