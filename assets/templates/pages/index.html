@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Preconnect to external font and CDN origins -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Preload Hero LCP Image early in <head> with responsive imagesrcset and imagesizes matching <picture> -->
+    <link rel="preload" as="image" type="image/webp" href="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp"
+        imagesrcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w"
+        imagesizes="(max-width: 480px) 480px, (max-width: 768px) 768px, 1200px" fetchpriority="high">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for icons (loaded non-render-blocking with fallback) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"
+        media="print" onload="this.media='all'" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+    <noscript>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+    </noscript>
+
+    <!-- MSR Tent Mart Custom Stylesheets -->
+    <link href="assets/css/variables-theme.css" rel="stylesheet">
+    <link href="assets/css/globals.css" rel="stylesheet">
+    <link href="assets/css/index.css" rel="stylesheet">
+    <link href="assets/css/catalogue.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="assets/css/catalogue.css" rel="stylesheet">
+    </noscript>
+
+    <!-- SEO Meta Tags -->
+    <!-- Open Graph -->
+    <!-- JSON-LD Organization -->
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/x-icon" href="assets/images/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="assets/site.webmanifest">
+    <meta name="theme-color" content="#800000">
+<!-- SEO:START -->
+<!-- SEO:END -->
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- HEADER:START -->
+<!-- HEADER:END -->
+
+
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- Hero Image Carousel -->
+        <section class="hero-carousel" aria-label="Featured showcase carousel">
+            <div class="hero-carousel-track">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" media="(max-width: 768px)"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w"
+                        sizes="(max-width: 480px) 480px, 768px">
+                    <source type="image/webp"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-768w.webp 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.webp 1200w"
+                        sizes="(max-width: 768px) 100vw, 1200px">
+                    <source media="(max-width: 768px)"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w"
+                        sizes="(max-width: 480px) 480px, 768px">
+                    <img src="assets/images/gallery/msr-tent-mart-hero-img-opt.jpg"
+                        srcset="assets/images/gallery/msr-tent-mart-hero-img-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-hero-img-opt-768w.jpg 768w, assets/images/gallery/msr-tent-mart-hero-img-opt.jpg 1200w"
+                        sizes="(max-width: 768px) 100vw, 1200px" alt="Floral canopy above an event table beneath draped fabric"
+                        fetchpriority="high" width="1200" height="1200">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp"
+                        srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.webp 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.webp 810w"
+                        sizes="(max-width: 768px) 100vw, 810px">
+                    <img src="assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg"
+                        srcset="assets/images/gallery/msr-tent-mart-white-red-rose-opt-480w.jpg 480w, assets/images/gallery/msr-tent-mart-white-red-rose-opt.jpg 810w"
+                        sizes="(max-width: 768px) 100vw, 810px"
+                        alt="Round arrangements of red and white flowers" loading="lazy"
+                        decoding="async" width="810" height="1080">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp"
+                        srcset="assets/images/products/sofa/sofa-01-480w.webp 480w, assets/images/products/sofa/sofa-01-768w.webp 768w, assets/images/products/sofa/sofa-01.webp 800w"
+                        sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/sofa/sofa-01.jpeg"
+                        alt="White sofas arranged in rows inside an event hall" loading="lazy" decoding="async" width="1080" height="598">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp"
+                        srcset="assets/images/products/flower/mf-pr-001-480w.webp 480w, assets/images/products/flower/mf-pr-001-768w.webp 768w, assets/images/products/flower/mf-pr-001.webp 800w"
+                        sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/flower/mf-pr-001.jpg"
+                        alt="Flower Pink Rose, wedding flower" loading="lazy" decoding="async" width="1000" height="449">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp"
+                        srcset="assets/images/products/bouquet/mf-bw-017-480w.webp 480w, assets/images/products/bouquet/mf-bw-017-768w.webp 768w, assets/images/products/bouquet/mf-bw-017.webp 800w"
+                        sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="assets/images/products/bouquet/mf-bw-017.jpg"
+                        alt="Bouquet White, wedding bouquet" loading="lazy" decoding="async" width="1000" height="667">
+                </picture>
+            </div>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab"
+                        aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab"
+                        aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab"
+                        aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab"
+                        aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab"
+                        aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay"
+                    aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Hero Intro Section (Below Carousel) -->
+        <section class="hero-intro-section">
+            <div class="container-max mx-auto px-responsive hero-intro-content">
+                <span class="hero-badge">Premium Event Solutions</span>
+                <h1 class="hero-title">
+                    Wedding &amp; Event <span class="accent">Decoration Materials</span>
+                </h1>
+                <p class="hero-tagline">
+                    Wedding and Event Decoration
+                </p>
+                <p class="hero-description" data-site-text="INTRO">We supply premium wedding and event decoration materials, including sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. We help customers create elegant and memorable event spaces.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-hero btn-hero-primary">View Collections</a>
+                    <a href="#gallery" class="btn btn-hero btn-hero-secondary">Our Gallery</a>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- BUSINESS:START -->
+<section class="services-section py-4" aria-labelledby="business-heading"><div class="container-max mx-auto px-responsive">
+            <h2 class="section-title" id="business-heading">About MSR Tent Mart &amp; Decorations</h2>
+            <p>We supply premium wedding and event decoration materials, including sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. We help customers create elegant and memorable event spaces.</p><p>Wedding and event decoration materials for rent, for sale and decoration. We serve Trichy and all over Tamil Nadu.</p>
+            <p>Message us on WhatsApp for prices and availability. We reply within 1 day.</p>
+            <ul><li>Customized Event Decoration</li><li>Customized Design Approach</li><li>Reliable Setup &amp; Execution</li></ul>
+            <p>We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions.</p>
+        </div></section>
+<!-- BUSINESS:END -->
+
+        <!-- Featured Services -->
+
+        <section class="services-section" id="services">
+
+            <div class="container-max mx-auto px-responsive">
+
+                <div class="text-center mb-5">
+
+                    <div class="section-label">What We Offer</div>
+
+                    <h2 class="section-title">Our Featured Services</h2>
+
+                    <div class="section-divider"></div>
+
+                </div>
+
+
+
+                <div class="row gap-responsive mt-5" data-prerendered="true">
+<!-- CATEGORIES:START -->
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/sofa/ms-w1-001.jpg"><i class="fas fa-couch position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Sofa Collection</h3><p>Sofa sets for weddings and events. Ask on WhatsApp for prices and availability.</p>
+            <span class="badge mb-3">23 items</span>
+            <a href="categories/sofa.html" class="btn btn-sm btn-outline-primary mt-auto">View Sofa Collection</a>
+        </div></div>
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/mate/mm-gy-001.jpg"><i class="fas fa-chair position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Mate Collection</h3><p>Traditional seating for weddings and events. Ask on WhatsApp for prices and availability.</p>
+            <span class="badge mb-3">16 items</span>
+            <a href="categories/mate.html" class="btn btn-sm btn-outline-primary mt-auto">View Mate Collection</a>
+        </div></div>
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/screen/ms-w-001.jpg"><i class="fas fa-columns position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Screen Collection</h3><p>Decorative screens and backdrops for weddings and events.</p>
+            <span class="badge mb-3">6 items</span>
+            <a href="categories/screen.html" class="btn btn-sm btn-outline-primary mt-auto">View Screen Collection</a>
+        </div></div>
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/flower/mf-pr-001.jpg"><i class="fas fa-flower position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Flower Collection</h3><p>Artificial flowers, floral runners and hanging flower sets for weddings and events.</p>
+            <span class="badge mb-3">16 items</span>
+            <a href="categories/flower.html" class="btn btn-sm btn-outline-primary mt-auto">View Flower Collection</a>
+        </div></div>
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/bouquet/mf-bw-017.jpg"><i class="fas fa-seedling position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Bouquet Collection</h3><p>Bouquets for weddings and events. Ask on WhatsApp for prices and availability.</p>
+            <span class="badge mb-3">4 items</span>
+            <a href="categories/bouquet.html" class="btn btn-sm btn-outline-primary mt-auto">View Bouquet Collection</a>
+        </div></div>
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/mums/mums-group.jpg"><i class="fas fa-spa position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Mums Collection</h3><p>Mums collection for wedding and event decoration. Ask on WhatsApp for prices and availability.</p>
+            <span class="badge mb-3">7 items</span>
+            <a href="categories/mums.html" class="btn btn-sm btn-outline-primary mt-auto">View Mums Collection</a>
+        </div></div>
+<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card">
+            <div class="service-image" data-bg="assets/images/products/carnation/carnation-group.jpg"><i class="fas fa-leaf position-absolute top-50 start-50 translate-middle"></i></div>
+            <h3 class="h4">Carnation Collection</h3><p>Carnation collection for wedding and event decoration. Ask on WhatsApp for prices and availability.</p>
+            <span class="badge mb-3">5 items</span>
+            <a href="categories/carnation.html" class="btn btn-sm btn-outline-primary mt-auto">View Carnation Collection</a>
+        </div></div>
+<!-- CATEGORIES:END -->
+</div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Why Choose Us -->
+
+        <section class="why-choose-section">
+
+            <div class="container-max mx-auto px-responsive">
+
+                <div class="row gap-responsive align-items-center">
+
+                    <div class="col-12 col-lg-6">
+
+                        <div class="experience-image">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/images/products/sofa/ms-w1-001-480w.webp 480w, assets/images/products/sofa/ms-w1-001-768w.webp 768w, assets/images/products/sofa/ms-w1-001.webp 1000w"
+                                    sizes="(max-width: 991px) 100vw, 50vw">
+                                <img src="assets/images/products/sofa/ms-w1-001.jpg"
+                                    srcset="assets/images/products/sofa/ms-w1-001-480w.jpg 480w, assets/images/products/sofa/ms-w1-001-768w.jpg 768w, assets/images/products/sofa/ms-w1-001.jpg 1000w"
+                                    sizes="(max-width: 991px) 100vw, 50vw"
+                                    alt="Sofa White - W1_001, wedding sofa"
+                                    class="experience-img" loading="lazy" decoding="async" width="1000" height="554">
+                            </picture>
+                            <div class="experience-badge">
+
+                                <div class="experience-badge-content">
+
+                                    <div class="experience-badge-icon">
+
+                                        <i class="fas fa-circle-check"></i>
+
+                                    </div>
+
+                                    <div class="experience-badge-text">
+
+                                        <h3 class="h5">Premium Event Decor</h3>
+
+                                        <p>Wedding and event decoration materials</p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-12 col-lg-6">
+
+                        <div class="section-label">Our Services</div>
+
+                        <h2 class="section-title why-choose-title">Wedding &amp; Event Decoration</h2>
+
+                        <p class="why-choose-description" data-site-text="SUMMARY">Wedding and event decoration materials for rent, for sale and decoration.</p>
+
+
+
+                        <div class="why-choose-list">
+
+                            <div class="why-choose-item">
+
+                                <i class="fas fa-circle-check"></i>
+
+                                <div>
+
+                                    <h3 class="h5">Customized Event Decoration</h3>
+
+                                    <p>Sofa sets, traditional seating, decorative screens, artificial flowers and bouquets.</p>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="why-choose-item">
+
+                                <i class="fas fa-circle-check"></i>
+
+                                <div>
+
+                                    <h3 class="h5">Customized Design Approach</h3>
+
+                                    <p>Decoration materials for weddings and events.</p>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="why-choose-item">
+
+                                <i class="fas fa-circle-check"></i>
+
+                                <div>
+
+                                    <h3 class="h5">Reliable Setup & Execution</h3>
+
+                                    <p>All-in-One Event Setup: sofas, backdrops, flowers, carpets and more.</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Work Gallery -->
+
+        <section class="gallery-section" id="gallery">
+
+            <div class="container-max mx-auto px-responsive">
+
+                <div class="gallery-header">
+
+                    <div>
+
+                        <div class="section-label">Our Gallery</div>
+
+                        <h2 class="section-title">Popular Products</h2>
+
+                    </div>
+
+                    <a data-instagram-photos href="https://www.instagram.com/msr.tentmart.decorations" target="_blank" rel="noopener noreferrer" class="gallery-view-all">See more event photos on Instagram <i class="fas fa-arrow-right"></i></a>
+
+                </div>
+
+
+
+                <div class="gallery-grid">
+
+                    <!-- Lazy background loading with noscript fallback for no-JS environments -->
+                    <noscript>
+                        <style>
+                            .gallery-item-1 {
+                                background-image: url('assets/images/products/sofa-white-ms-w1-001.jpg') !important;
+                            }
+
+                            .gallery-item-2 {
+                                background-image: url('assets/images/products/mate-5223-grey-mm-gy-001.jpg') !important;
+                            }
+
+                            .gallery-item-3 {
+                                background-image: url('assets/images/products/flower-pink-rose-mf-pr-001.jpg') !important;
+                            }
+
+                            .gallery-item-4 {
+                                background-image: url('assets/images/products/carnation-pink-mc-pk-001.jpg') !important;
+                            }
+                        </style>
+                    </noscript>
+
+                    <a href="categories/sofa.html" class="gallery-item gallery-item-1"
+                        data-bg="assets/images/products/sofa-white-ms-w1-001.jpg"
+                        aria-label="Sofa White - W1_001 - View Sofa Collection">
+
+                        <div class="gallery-item-content">
+
+                            <h3 class="h5 fs-4">Sofa White - W1_001</h3>
+
+                            <p>Premium Sofa Collection</p>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="categories/mate.html" class="gallery-item gallery-item-2"
+                        data-bg="assets/images/products/mate-5223-grey-mm-gy-001.jpg"
+                        aria-label="Mate 5223 Grey - View Mate Collection">
+
+                        <div class="gallery-item-content">
+
+                            <h3 class="h5">Mate 5223 Grey</h3>
+
+                            <p>Traditional Mate Collection</p>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="categories/flower.html" class="gallery-item gallery-item-3"
+                        data-bg="assets/images/products/flower-pink-rose-mf-pr-001.jpg"
+                        aria-label="Flower Pink Rose - View Flower Collection">
+
+                        <div class="gallery-item-content">
+
+                            <h3 class="h5">Flower Pink Rose</h3>
+
+                            <p>Elegant Flower Collection</p>
+
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="categories/carnation.html" class="gallery-item gallery-item-4"
+                        data-bg="assets/images/products/carnation-pink-mc-pk-001.jpg"
+                        aria-label="Carnation Pink - View Carnation Collection">
+
+                        <div class="gallery-item-content">
+
+                            <h3 class="h5 fs-4">Carnation Pink</h3>
+
+                            <p>Classic Carnation Collection</p>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+        <!-- Contact Section -->
+
+        <section class="contact-section" id="contact">
+            <div class="container-max mx-auto px-responsive">
+                <div class="row align-items-center justify-content-between gap-responsive">
+                    <div class="col-12 col-lg-5 mb-4 mb-lg-0">
+                        <div class="section-label">Direct Contact</div>
+                        <h2 class="section-title">Get in Touch With Us</h2>
+                        <div class="section-divider ms-0"></div>
+                        <p class="why-choose-description mb-4" data-site-text="ENQUIRY_TEXT">Message us on WhatsApp for prices and availability. We reply within 1 day.</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="contact-info-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 mb-0 fw-bold">WhatsApp Enquiries</h3>
+                                <p class="small mb-0 legal-body-text">Prefilled product inquiries or general questions
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div data-shared-contact="main">
+<!-- MAIN-CONTACT:START -->
+<div class="shared-contact-card p-4 p-md-5 rounded-4 shadow-sm border text-center">
+            <div class="mb-3">
+                <i class="fab fa-whatsapp text-success display-4"></i>
+            </div>
+            <h2 class="h4 fw-bold mb-2">WhatsApp Enquiry</h2>
+            <p class="mb-4">
+                Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
+            </p>
+            <div class="d-flex justify-content-center mb-3">
+                <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
+                    <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
+                </a>
+            </div>
+            <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
+                <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
+                <span class="d-inline-flex align-items-center gap-2">
+                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">+91&nbsp;63845&nbsp;00051</a>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+916384500051" onclick="copyContactPhone(this)">
+                        <i class="far fa-copy" aria-hidden="true"></i>
+                        <span class="copy-btn-text">Copy</span>
+                    </button>
+                </span>
+            </div>
+            <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
+
+        </div>
+<!-- MAIN-CONTACT:END -->
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <!-- FOOTER:START -->
+<!-- FOOTER:END -->
+
+
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    <script src="assets/js/site-config.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', async function () {
+
+            await loadComponents();
+
+            await initHomePage();
+
+
+
+            // Animate page sections
+
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+
+                threshold: 0.1
+
+            };
+
+
+
+            const observer = new IntersectionObserver(function (entries) {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add('animate-fade-in');
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, observerOptions);
+
+
+
+            sections.forEach(section => {
+
+                observer.observe(section);
+
+            });
+
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>

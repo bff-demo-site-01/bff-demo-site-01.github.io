@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+
+    <!-- MSR Tent Mart Custom Stylesheets -->
+    <link href="../assets/css/variables-theme.css" rel="stylesheet">
+    <link href="../assets/css/globals.css" rel="stylesheet">
+    <link href="../assets/css/index.css" rel="stylesheet">
+    <link href="../assets/css/catalogue.css" rel="stylesheet">
+
+    <!-- SEO Meta Tags -->
+    <!-- Open Graph -->
+    <!-- JSON-LD Organization -->
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/site.webmanifest">
+    <meta name="theme-color" content="#800000">
+
+    <!-- Preload LCP Slide Image -->
+    <link rel="preload" as="image" href="../assets/images/products/sofa/ms-w1-001.jpg" fetchpriority="high">
+<!-- SEO:START -->
+<!-- SEO:END -->
+<!-- NOJS-IMAGES -->
+<noscript><style>.product-img-wrap img { opacity: 1; }.product-img-wrap::before { display: none; }</style></noscript>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Header will be loaded dynamically -->
+    <div id="header-placeholder" data-prerendered="true">
+<!-- HEADER:START -->
+<!-- HEADER:END -->
+</div>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Hero Image Carousel -->
+        <section class="hero-carousel" aria-label="Sofa collection carousel">
+            <div class="hero-carousel-track">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-w1-001-480w.webp 480w, ../assets/images/products/sofa/ms-w1-001-768w.webp 768w, ../assets/images/products/sofa/ms-w1-001.webp 1000w" sizes="(max-width: 768px) 100vw, 1000px">
+                    <img src="../assets/images/products/sofa/ms-w1-001.jpg" alt="Sofa White - W1_001, wedding sofa" fetchpriority="high" width="1000" height="554">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/sofa-01-480w.webp 480w, ../assets/images/products/sofa/sofa-01-768w.webp 768w, ../assets/images/products/sofa/sofa-01.webp 800w" sizes="(max-width: 768px) 100vw, 800px">
+                    <img src="../assets/images/products/sofa/sofa-01.jpeg" alt="White sofas arranged in rows inside an event hall" loading="lazy" decoding="async" width="1080" height="598">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-yw-002.webp">
+                    <img src="../assets/images/products/sofa/ms-yw-002.jpg" alt="Sofa Yellow, wedding sofa" loading="lazy" decoding="async" width="778" height="1000">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-gy-003.webp">
+                    <img src="../assets/images/products/sofa/ms-gy-003.jpg" alt="Sofa Grey, wedding sofa" loading="lazy" decoding="async" width="778" height="1000">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-mn-004.webp">
+                    <img src="../assets/images/products/sofa/ms-mn-004.jpg" alt="Sofa Maroon, wedding sofa" loading="lazy" decoding="async" width="778" height="1000">
+                </picture>
+            </div>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Hero Intro Section (Below Carousel) -->
+        <section class="hero-intro-section">
+            <div class="container-max mx-auto px-responsive hero-intro-content">
+                <span class="hero-badge">Premium Collection</span>
+                <h1 class="hero-title">
+                    Sofa <span class="accent">Collection</span>
+                </h1>
+                <p class="hero-description">
+Sofa sets for weddings and events. Ask on WhatsApp for prices and availability.
+</p>
+                <div class="hero-buttons">
+                    <a href="../products/index.html" class="btn btn-hero btn-hero-primary">All Products</a>
+                    <a href="../index.html" class="btn btn-hero btn-hero-secondary">Back to Home</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="services-section">
+            <div class="container-max mx-auto px-responsive">
+                <div class="text-center mb-5">
+                    <div class="section-label"><i class="fas fa-couch me-2"></i>Sofa Collection</div>
+                    <h2 class="section-title">
+Sofa Collection (23 Items)
+</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="row gap-responsive" id="products-grid" data-prerendered="true">
+<!-- PRODUCTS:START -->
+<div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w1-001">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W1_001</span>
+                    <picture>
+                    <source type="image/webp" srcset="../assets/images/products/sofa/ms-w1-001-480w.webp 480w, ../assets/images/products/sofa/ms-w1-001-768w.webp 768w, ../assets/images/products/sofa/ms-w1-001.webp 1000w" sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw">
+                    <img src="../assets/images/products/sofa/ms-w1-001.jpg" srcset="../assets/images/products/sofa/ms-w1-001-480w.jpg 480w, ../assets/images/products/sofa/ms-w1-001-768w.jpg 768w, ../assets/images/products/sofa/ms-w1-001.jpg 1000w" sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw" alt="Sofa White - W1_001, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W1_001')" width="1000" height="554">
+                </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W1_001</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W1_001) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W1_001%0A%E2%80%A2%20Product%20Code%3A%20MS_W1_001%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w1-001%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W1_001 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-yw-002">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_YW_002</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-yw-002.webp">
+                <img src="../assets/images/products/sofa/ms-yw-002.jpg" alt="Sofa Yellow, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_YW_002')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Yellow</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Yellow sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Yellow%0A%E2%80%A2%20Product%20Code%3A%20MS_YW_002%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-yw-002%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Yellow on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-gy-003">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_GY_003</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-gy-003.webp">
+                <img src="../assets/images/products/sofa/ms-gy-003.jpg" alt="Sofa Grey, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_GY_003')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Grey</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Grey sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Grey%0A%E2%80%A2%20Product%20Code%3A%20MS_GY_003%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-gy-003%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Grey on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-mn-004">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_MN_004</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-mn-004.webp">
+                <img src="../assets/images/products/sofa/ms-mn-004.jpg" alt="Sofa Maroon, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_MN_004')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Maroon</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Maroon sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Maroon%0A%E2%80%A2%20Product%20Code%3A%20MS_MN_004%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-mn-004%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Maroon on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w2-005">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W2_005</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w2-005.webp">
+                <img src="../assets/images/products/sofa/ms-w2-005.jpg" alt="Sofa White - W2_005, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W2_005')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W2_005</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W2_005) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W2_005%0A%E2%80%A2%20Product%20Code%3A%20MS_W2_005%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w2-005%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W2_005 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-ro-006">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_RO_006</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-ro-006.webp">
+                <img src="../assets/images/products/sofa/ms-ro-006.jpg" alt="Sofa Rose, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_RO_006')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Rose</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Rose sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Rose%0A%E2%80%A2%20Product%20Code%3A%20MS_RO_006%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-ro-006%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Rose on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-ph-007">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_PH_007</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-ph-007.webp">
+                <img src="../assets/images/products/sofa/ms-ph-007.jpg" alt="Sofa Peach, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_PH_007')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Peach</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Peach sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Peach%0A%E2%80%A2%20Product%20Code%3A%20MS_PH_007%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-ph-007%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Peach on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w3-008">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W3_008</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w3-008.webp">
+                <img src="../assets/images/products/sofa/ms-w3-008.jpg" alt="Sofa White - W3_008, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W3_008')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W3_008</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W3_008) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W3_008%0A%E2%80%A2%20Product%20Code%3A%20MS_W3_008%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w3-008%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W3_008 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w4-009">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W4_009</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w4-009.webp">
+                <img src="../assets/images/products/sofa/ms-w4-009.jpg" alt="Sofa White - W4_009, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W4_009')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W4_009</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W4_009) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W4_009%0A%E2%80%A2%20Product%20Code%3A%20MS_W4_009%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w4-009%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W4_009 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-rd-0010">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_RD_0010</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-rd-0010.webp">
+                <img src="../assets/images/products/sofa/ms-rd-0010.jpg" alt="Sofa Red - RD_0010, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_RD_0010')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Red - RD_0010</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Red sofa (RD_0010) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Red%20-%20RD_0010%0A%E2%80%A2%20Product%20Code%3A%20MS_RD_0010%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-rd-0010%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Red - RD_0010 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-ab-011">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_AB_011</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-ab-011.webp">
+                <img src="../assets/images/products/sofa/ms-ab-011.jpg" alt="Sofa Astriek Blue, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_AB_011')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Astriek Blue</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Astriek Blue sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Astriek%20Blue%0A%E2%80%A2%20Product%20Code%3A%20MS_AB_011%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-ab-011%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Astriek Blue on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w5-012">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W5_012</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w5-012.webp">
+                <img src="../assets/images/products/sofa/ms-w5-012.jpg" alt="Sofa White - W5_012, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W5_012')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W5_012</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W5_012) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W5_012%0A%E2%80%A2%20Product%20Code%3A%20MS_W5_012%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w5-012%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W5_012 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-rd-013">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_RD_013</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-rd-013.webp">
+                <img src="../assets/images/products/sofa/ms-rd-013.jpg" alt="Sofa Red - RD_013, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_RD_013')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Red - RD_013</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Red sofa (RD_013) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Red%20-%20RD_013%0A%E2%80%A2%20Product%20Code%3A%20MS_RD_013%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-rd-013%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Red - RD_013 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-l1-014">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_L1_014</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-l1-014.webp">
+                <img src="../assets/images/products/sofa/ms-l1-014.jpg" alt="Sofa Lavender - L1_014, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_L1_014')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Lavender - L1_014</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Lavender sofa (L1_014) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Lavender%20-%20L1_014%0A%E2%80%A2%20Product%20Code%3A%20MS_L1_014%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-l1-014%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Lavender - L1_014 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w6-015">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W6_015</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w6-015.webp">
+                <img src="../assets/images/products/sofa/ms-w6-015.jpg" alt="Sofa White - W6_015, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W6_015')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W6_015</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W6_015) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W6_015%0A%E2%80%A2%20Product%20Code%3A%20MS_W6_015%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w6-015%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W6_015 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-pk-016">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_PK_016</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-pk-016.webp">
+                <img src="../assets/images/products/sofa/ms-pk-016.jpg" alt="Sofa Pink, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_PK_016')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Pink</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Pink sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Pink%0A%E2%80%A2%20Product%20Code%3A%20MS_PK_016%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-pk-016%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Pink on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-dg-017">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_DG_017</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-dg-017.webp">
+                <img src="../assets/images/products/sofa/ms-dg-017.jpg" alt="Sofa Dark Green, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_DG_017')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Dark Green</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Dark Green sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Dark%20Green%0A%E2%80%A2%20Product%20Code%3A%20MS_DG_017%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-dg-017%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Dark Green on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-l2-018">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_L2_018</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-l2-018.webp">
+                <img src="../assets/images/products/sofa/ms-l2-018.jpg" alt="Sofa Lavender - L2_018, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_L2_018')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Lavender - L2_018</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Lavender sofa (L2_018) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Lavender%20-%20L2_018%0A%E2%80%A2%20Product%20Code%3A%20MS_L2_018%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-l2-018%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Lavender - L2_018 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-be-019">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_BE_019</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-be-019.webp">
+                <img src="../assets/images/products/sofa/ms-be-019.jpg" alt="Sofa Blue, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_BE_019')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Blue</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Blue sofa for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Blue%0A%E2%80%A2%20Product%20Code%3A%20MS_BE_019%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-be-019%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Blue on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w7-020">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W7_020</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w7-020.webp">
+                <img src="../assets/images/products/sofa/ms-w7-020.jpg" alt="Sofa White - W7_020, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W7_020')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W7_020</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W7_020) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W7_020%0A%E2%80%A2%20Product%20Code%3A%20MS_W7_020%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w7-020%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W7_020 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-l3-021">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_L3_021</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-l3-021.webp">
+                <img src="../assets/images/products/sofa/ms-l3-021.jpg" alt="Sofa Lavender - L3_021, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_L3_021')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa Lavender - L3_021</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Lavender sofa (L3_021) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20Lavender%20-%20L3_021%0A%E2%80%A2%20Product%20Code%3A%20MS_L3_021%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-l3-021%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa Lavender - L3_021 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w8-022">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W8_022</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w8-022.webp">
+                <img src="../assets/images/products/sofa/ms-w8-022.jpg" alt="Sofa White - W8_022, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W8_022')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W8_022</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W8_022) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W8_022%0A%E2%80%A2%20Product%20Code%3A%20MS_W8_022%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w8-022%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W8_022 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="sofa-ms-w9-023">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MS_W9_023</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/sofa/ms-w9-023.webp">
+                <img src="../assets/images/products/sofa/ms-w9-023.jpg" alt="Sofa White - W9_023, wedding sofa" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MS_W9_023')" width="778" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Sofa</div>
+                    <h3 class="product-card-title">Sofa White - W9_023</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>White sofa (W9_023) for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Sofa%20White%20-%20W9_023%0A%E2%80%A2%20Product%20Code%3A%20MS_W9_023%0A%E2%80%A2%20Category%3A%20Sofa%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fsofa.html%23sofa-ms-w9-023%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Sofa White - W9_023 on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- PRODUCTS:END -->
+</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded dynamically -->
+    <div id="footer-placeholder" data-prerendered="true">
+<!-- FOOTER:START -->
+<!-- FOOTER:END -->
+</div>
+
+    <script src="../assets/js/site-config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadComponents();
+            await initCategoryPage('sofa');
+        });
+    </script>
+</body>
+</html>

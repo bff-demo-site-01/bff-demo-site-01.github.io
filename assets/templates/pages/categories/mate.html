@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('msr-theme');
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (sysDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+
+    <!-- MSR Tent Mart Custom Stylesheets -->
+    <link href="../assets/css/variables-theme.css" rel="stylesheet">
+    <link href="../assets/css/globals.css" rel="stylesheet">
+    <link href="../assets/css/index.css" rel="stylesheet">
+    <link href="../assets/css/catalogue.css" rel="stylesheet">
+
+    <!-- SEO Meta Tags -->
+    <!-- Open Graph -->
+    <!-- JSON-LD Organization -->
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icons/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/site.webmanifest">
+    <meta name="theme-color" content="#800000">
+
+    <!-- Preload LCP Slide Image -->
+    <link rel="preload" as="image" href="../assets/images/products/mate/mm-gy-001.jpg" fetchpriority="high">
+<!-- SEO:START -->
+<!-- SEO:END -->
+<!-- NOJS-IMAGES -->
+<noscript><style>.product-img-wrap img { opacity: 1; }.product-img-wrap::before { display: none; }</style></noscript>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Header will be loaded dynamically -->
+    <div id="header-placeholder" data-prerendered="true">
+<!-- HEADER:START -->
+<!-- HEADER:END -->
+</div>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Hero Image Carousel -->
+        <section class="hero-carousel" aria-label="Mate collection carousel">
+            <div class="hero-carousel-track">
+                <picture class="carousel-slide active">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-gy-001.webp">
+                    <img src="../assets/images/products/mate/mm-gy-001.jpg" alt="Mate 5223 Grey, wedding mate" fetchpriority="high" width="652" height="1000">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mate-02.webp">
+                    <img src="../assets/images/products/mate/mate-02.jpeg" alt="Cyan and white repeating pattern on a mate roll" loading="lazy" decoding="async" width="963" height="1280">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-gd-005.webp">
+                    <img src="../assets/images/products/mate/mm-gd-005.jpg" alt="Mate 1284 Gold, wedding mate" loading="lazy" decoding="async" width="1000" height="515">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mm-rd4-013.webp">
+                    <img src="../assets/images/products/mate/mm-rd4-013.jpg" alt="Shubham Mate 3500 Red, wedding mate" loading="lazy" decoding="async" width="1000" height="750">
+                </picture>
+                <picture class="carousel-slide">
+                    <source type="image/webp" srcset="../assets/images/products/mate/mate-07.webp">
+                    <img src="../assets/images/products/mate/mate-07.jpeg" alt="Coffee-coloured mate roll with a repeating outlined pattern" loading="lazy" decoding="async" width="1080" height="1080">
+                </picture>
+            </div>
+            <div class="carousel-controls-bar">
+                <button type="button" class="carousel-control-btn carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="carousel-indicators" role="tablist" aria-label="Carousel slide controls">
+                    <button type="button" class="carousel-dot active" aria-label="Slide 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 3" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 4" role="tab" aria-selected="false"></button>
+                    <button type="button" class="carousel-dot" aria-label="Slide 5" role="tab" aria-selected="false"></button>
+                </div>
+                <button type="button" class="carousel-control-btn carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="carousel-control-btn carousel-pause" aria-label="Pause carousel autoplay" aria-pressed="false">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Hero Intro Section (Below Carousel) -->
+        <section class="hero-intro-section">
+            <div class="container-max mx-auto px-responsive hero-intro-content">
+                <span class="hero-badge">Premium Collection</span>
+                <h1 class="hero-title">
+                    Mate <span class="accent">Collection</span>
+                </h1>
+                <p class="hero-description">
+Traditional seating for weddings and events. Ask on WhatsApp for prices and availability.
+</p>
+                <div class="hero-buttons">
+                    <a href="../products/index.html" class="btn btn-hero btn-hero-primary">All Products</a>
+                    <a href="../index.html" class="btn btn-hero btn-hero-secondary">Back to Home</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="services-section">
+            <div class="container-max mx-auto px-responsive">
+                <div class="text-center mb-5">
+                    <div class="section-label"><i class="fas fa-chair me-2"></i>Mate Collection</div>
+                    <h2 class="section-title">
+Mate Collection (16 Items)
+</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="row gap-responsive" id="products-grid" data-prerendered="true">
+<!-- PRODUCTS:START -->
+<div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-gy-001">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_GY_001</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-gy-001.webp">
+                <img src="../assets/images/products/mate/mm-gy-001.jpg" alt="Mate 5223 Grey, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_GY_001')" width="652" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 5223 Grey</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>5223 Grey mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%205223%20Grey%0A%E2%80%A2%20Product%20Code%3A%20MM_GY_001%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-gy-001%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 5223 Grey on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-cn-002">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_CN_002</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-cn-002.webp">
+                <img src="../assets/images/products/mate/mm-cn-002.jpg" alt="Mate 6574 Cyan, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_CN_002')" width="752" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 6574 Cyan</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>6574 Cyan mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%206574%20Cyan%0A%E2%80%A2%20Product%20Code%3A%20MM_CN_002%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-cn-002%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 6574 Cyan on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-rw-003">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_RW_003</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-rw-003.webp">
+                <img src="../assets/images/products/mate/mm-rw-003.jpg" alt="Mate 5645 Rainbow, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_RW_003')" width="491" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 5645 Rainbow</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>5645 Rainbow mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%205645%20Rainbow%0A%E2%80%A2%20Product%20Code%3A%20MM_RW_003%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-rw-003%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 5645 Rainbow on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-rd1-004">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_RD1_004</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-rd1-004.webp">
+                <img src="../assets/images/products/mate/mm-rd1-004.jpg" alt="Mate 1261 Red, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_RD1_004')" width="885" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 1261 Red</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>1261 Red mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%201261%20Red%0A%E2%80%A2%20Product%20Code%3A%20MM_RD1_004%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-rd1-004%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 1261 Red on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-gd-005">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_GD_005</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-gd-005.webp">
+                <img src="../assets/images/products/mate/mm-gd-005.jpg" alt="Mate 1284 Gold, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_GD_005')" width="1000" height="515">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 1284 Gold</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>1284 Gold mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%201284%20Gold%0A%E2%80%A2%20Product%20Code%3A%20MM_GD_005%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-gd-005%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 1284 Gold on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-bn1-006">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_BN1_006</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-bn1-006.webp">
+                <img src="../assets/images/products/mate/mm-bn1-006.jpg" alt="Mate 6541 Brown, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_BN1_006')" width="544" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 6541 Brown</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>6541 Brown mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%206541%20Brown%0A%E2%80%A2%20Product%20Code%3A%20MM_BN1_006%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-bn1-006%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 6541 Brown on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-ce-007">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_CE_007</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-ce-007.webp">
+                <img src="../assets/images/products/mate/mm-ce-007.jpg" alt="Mate 1111 Coffee, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_CE_007')" width="1000" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 1111 Coffee</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>1111 Coffee mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%201111%20Coffee%0A%E2%80%A2%20Product%20Code%3A%20MM_CE_007%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-ce-007%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 1111 Coffee on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-lt-bn-008">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_LT BN_008</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-lt-bn-008.webp">
+                <img src="../assets/images/products/mate/mm-lt-bn-008.jpg" alt="Mate 3881 LT Brown, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_LT BN_008')" width="968" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 3881 LT Brown</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>3881 LT Brown mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%203881%20LT%20Brown%0A%E2%80%A2%20Product%20Code%3A%20MM_LT%20BN_008%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-lt-bn-008%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 3881 LT Brown on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-be-009">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_BE_009</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-be-009.webp">
+                <img src="../assets/images/products/mate/mm-be-009.jpg" alt="Mate 5429 Beige, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_BE_009')" width="731" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 5429 Beige</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>5429 Beige mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%205429%20Beige%0A%E2%80%A2%20Product%20Code%3A%20MM_BE_009%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-be-009%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 5429 Beige on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-rd2-010">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_RD2_010</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-rd2-010.webp">
+                <img src="../assets/images/products/mate/mm-rd2-010.jpg" alt="Mate 1633 Red, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_RD2_010')" width="707" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 1633 Red</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>1633 Red mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%201633%20Red%0A%E2%80%A2%20Product%20Code%3A%20MM_RD2_010%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-rd2-010%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 1633 Red on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-pe-011">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_PE_011</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-pe-011.webp">
+                <img src="../assets/images/products/mate/mm-pe-011.jpg" alt="Shubham Mate 2999 Purple, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_PE_011')" width="750" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Shubham Mate 2999 Purple</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Shubham 2999 Purple mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Shubham%20Mate%202999%20Purple%0A%E2%80%A2%20Product%20Code%3A%20MM_PE_011%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-pe-011%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Shubham Mate 2999 Purple on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-rd3-012">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_RD3_012</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-rd3-012.webp">
+                <img src="../assets/images/products/mate/mm-rd3-012.jpg" alt="Mate 3399 Red, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_RD3_012')" width="1000" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Mate 3399 Red</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>3399 Red mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Mate%203399%20Red%0A%E2%80%A2%20Product%20Code%3A%20MM_RD3_012%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-rd3-012%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Mate 3399 Red on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-rd4-013">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_RD4_013</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-rd4-013.webp">
+                <img src="../assets/images/products/mate/mm-rd4-013.jpg" alt="Shubham Mate 3500 Red, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_RD4_013')" width="1000" height="750">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Shubham Mate 3500 Red</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Shubham 3500 Red mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Shubham%20Mate%203500%20Red%0A%E2%80%A2%20Product%20Code%3A%20MM_RD4_013%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-rd4-013%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Shubham Mate 3500 Red on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-mn-014">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_MN_014</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-mn-014.webp">
+                <img src="../assets/images/products/mate/mm-mn-014.jpg" alt="Shubham Mate 1470 Maroon, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_MN_014')" width="750" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Shubham Mate 1470 Maroon</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Shubham 1470 Maroon mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Shubham%20Mate%201470%20Maroon%0A%E2%80%A2%20Product%20Code%3A%20MM_MN_014%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-mn-014%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Shubham Mate 1470 Maroon on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-bn2-015">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_BN2_015</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-bn2-015.webp">
+                <img src="../assets/images/products/mate/mm-bn2-015.jpg" alt="Shubham Mate 353 Brown, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_BN2_015')" width="750" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Shubham Mate 353 Brown</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Shubham 353 Brown mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Shubham%20Mate%20353%20Brown%0A%E2%80%A2%20Product%20Code%3A%20MM_BN2_015%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-bn2-015%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Shubham Mate 353 Brown on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="mate-mm-rd5-016">
+            <div class="product-card">
+                <div class="product-img-wrap">
+                    <span class="product-code-badge">MM_RD5_016</span>
+                    <picture>
+                <source type="image/webp" srcset="../assets/images/products/mate/mm-rd5-016.webp">
+                <img src="../assets/images/products/mate/mm-rd5-016.jpg" alt="Shubham Mate 1501 Red, wedding mate" loading="lazy" decoding="async" onerror="handleProductImageError(this, 'MM_RD5_016')" width="752" height="1000">
+            </picture>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-category-tag">Mate</div>
+                    <h3 class="product-card-title">Shubham Mate 1501 Red</h3>
+                    <p class="product-card-desc mb-2">
+                        <small>Shubham 1501 Red mate for weddings and events.</small>
+                    </p>
+                    <div class="product-meta-row">
+                        <span class="price-tag enquiry-only">Price on Request</span>
+
+            <a class="btn-enquire" href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%0A%0AI%20would%20like%20to%20inquire%20about%20this%20product%20from%20your%20catalogue%3A%0A%0A%E2%80%A2%20Product%20Name%3A%20Shubham%20Mate%201501%20Red%0A%E2%80%A2%20Product%20Code%3A%20MM_RD5_016%0A%E2%80%A2%20Category%3A%20Mate%0A%E2%80%A2%20Catalogue%20Link%3A%20https%3A%2F%2Fwww.msrtentmart.com%2Fcategories%2Fmate.html%23mate-mm-rd5-016%0A%0APlease%20share%20price%2C%20availability%2C%20and%20rental%20details.%20Thank%20you!" target="_blank" rel="noopener noreferrer" aria-label="Inquire about Shubham Mate 1501 Red on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Inquire
+            </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- PRODUCTS:END -->
+</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded dynamically -->
+    <div id="footer-placeholder" data-prerendered="true">
+<!-- FOOTER:START -->
+<!-- FOOTER:END -->
+</div>
+
+    <script src="../assets/js/site-config.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadComponents();
+            await initCategoryPage('mate');
+        });
+    </script>
+</body>
+</html>

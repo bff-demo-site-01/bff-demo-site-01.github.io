@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replaceAll('\r\n', '\n');
 const write = (p, s) => fs.writeFileSync(path.join(root, p), s);
+const pageConfig = JSON.parse(read('assets/json/pages.json'));
+const DOMAIN = pageConfig.domain;
 const data = JSON.parse(read('assets/json/product_list.json'));
 const faq = JSON.parse(read('assets/json/faq.json'));
 const eventSentence = 'We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions.';
@@ -34,7 +36,7 @@ context.manifest = manifest;
 vm.runInContext('_imageManifestCache = manifest;', context);
 const config = context.MSR_SITE_CONFIG;
 const esc = context.escapeHtml;
-const absolute = p => new URL(p, config.SITE_URL + '/').href;
+const absolute = p => new URL(p, DOMAIN + '/').href;
 const marker = (name, html) => `<!-- ${name}:START -->\n${html.trim().replace(/[\t ]+$/gm, '')}\n<!-- ${name}:END -->`;
 
 // Find an element's matching closing tag, including nested elements of its type.
@@ -80,18 +82,7 @@ write('layout/header.html', header);
 write('layout/footer.html', footer);
 write('assets/templates/page-template.html', secureCdnTags(skipLink(read('assets/templates/page-template.html'))));
 
-const basic = [
-    ['index.html', '/', `Wedding & Event Materials in Trichy | ${config.SHORT_NAME}`, 'Wedding and event decoration materials for rent, for sale and decoration in Trichy and all over Tamil Nadu. Enquire on WhatsApp.'],
-    ['products/index.html', '/products/', `Event Products in Trichy | ${config.SHORT_NAME}`, 'Wedding and event decoration materials in Trichy and across Tamil Nadu. Browse our collections and enquire on WhatsApp.'],
-    ['categories/index.html', '/categories/', `All Collections | ${config.SHORT_NAME}`, 'Explore sofa, mate, screen, flower, bouquet, mums and carnation collections. Message us on WhatsApp for prices and availability.'],
-    ['about/index.html', '/about/', `About | ${config.BUSINESS_NAME}`, 'Learn about MSR Tent Mart in Trichy: wedding and event decoration materials for rent, for sale and decoration across Tamil Nadu.'],
-    ['contact/index.html', '/contact/', `Contact | ${config.BUSINESS_NAME}`, 'Message us on WhatsApp for wedding and event decoration prices and availability in Trichy and Tamil Nadu. We reply within 1 day.'],
-    ['faq/index.html', '/faq/', `Frequently Asked Questions | ${config.SHORT_NAME}`, 'Answers about delivery, rental, payment and event decoration in Trichy and Tamil Nadu. Message us on WhatsApp for enquiries.'],
-    ['privacy/index.html', '/privacy/', `Privacy Policy | ${config.SHORT_NAME}`, 'Read the privacy policy for this wedding and event decoration catalogue and WhatsApp enquiries.'],
-    ['terms/index.html', '/terms/', `Terms of Use | ${config.SHORT_NAME}`, 'Read the terms of use for this wedding and event decoration catalogue. Contact us on WhatsApp with questions.'],
-    ['404.html', '/404.html', `Page Not Found | ${config.SHORT_NAME}`, 'This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.']
-];
-const pages = basic.concat(data.categories.map(c => [c.pageUrl, '/' + c.pageUrl, `Wedding ${c.name} Collection | ${config.SHORT_NAME}, Trichy`, `${c.name} collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.`]));
+const pages = pageConfig.pages.map(page => [page.file, page.canonicalPath, page.title, page.description]);
 const productImage = p => p.image || p.groupImage;
 function cards(products) {
     return products.map(p => {
@@ -136,17 +127,20 @@ function schemas(url, title, description, category, file) {
     }
     return graph.length ? `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replaceAll('<', '\\u003c')}\n</script>` : '';
 }
-function metadata(url, title, description, category, file) {
+function metadata(page, category) {
+    const { file, title, description } = page;
+    const url = absolute(page.canonicalPath);
     if (title.length >= 60 || description.length >= 160) throw new Error(`Metadata too long: ${file}`);
     if ((category || file === 'index.html' || file === 'products/index.html') && (description.length < 110 || description.length > 155)) throw new Error(`Local description must be 110-155 characters: ${file}`);
-    const image = absolute(config.SHARE_IMAGE);
+    const socialTags = (kind, attribute) => Object.entries(page[kind]).map(([key, value]) => {
+        const content = key === 'url' || key === 'image' ? absolute(value) : value;
+        return `<meta ${attribute}="${kind}:${key}" content="${esc(content)}">`;
+    }).join('\n    ');
     return `<title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
     <link rel="canonical" href="${esc(url)}">
-    <meta property="og:type" content="website">
-    ${Object.entries({ title, description, url, image, site_name: config.BUSINESS_NAME }).map(([k,v]) => `<meta property="og:${k}" content="${esc(v)}">`).join('\n    ')}
-    <meta name="twitter:card" content="summary_large_image">
-    ${Object.entries({ title, description, url, image, site_name: config.BUSINESS_NAME }).map(([k,v]) => `<meta name="twitter:${k}" content="${esc(v)}">`).join('\n    ')}
+    ${socialTags('og', 'property')}
+    ${socialTags('twitter', 'name')}
     ${schemas(url, title, description, category, file)}`;
 }
 
@@ -154,15 +148,16 @@ for (const [file, route, title, description] of pages) {
     context.window.location = { pathname: route, href: absolute(route) };
     const category = data.categories.find(c => c.pageUrl === file);
     const base = file.includes('/') ? '../' : '';
-    // FAQ uses the existing page shell and a dedicated content template on every build.
-    let html = file === 'faq/index.html' ? fill(read('contact/index.html'), /<main\b[^>]*>/, read('assets/templates/faq-content.html')) : read(file);
+    const page = pageConfig.pages.find(page => page.file === file);
+    let html = read(page.source);
+    if (file === 'faq/index.html') html = fill(html, /<main\b[^>]*>/, read('assets/templates/faq-content.html'));
     if (file === 'faq/index.html') {
         fs.mkdirSync(path.join(root, 'faq'), { recursive: true });
         const groups = [...new Set(faq.map(item => item.group))];
         html = block(html, 'FAQ', groups.map((group, i) => `<section class="mb-5" aria-labelledby="faq-group-${i}"><h2 class="h3 mb-4" id="faq-group-${i}">${esc(group)}</h2>\n${faq.filter(item => item.group === group).map(({ question, answer }) => `<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>${esc(question)}</h3><p data-faq-answer>${esc(answer)}</p></div>`).join('\n')}</section>`).join('\n'));
         html = html.replace('data-faq-whatsapp', `data-faq-whatsapp href="https://wa.me/${config.WHATSAPP_NUMBER}"`);
     }
-    originalPages.set(file, file === 'faq/index.html' && fs.existsSync(path.join(root, file)) ? read(file) : html);
+    originalPages.set(file, fs.existsSync(path.join(root, file)) ? read(file) : html);
     if (file === 'about/index.html' || file === 'contact/index.html') {
         html = html.replace(/\s*<meta name="robots" content="noindex"\s*\/?>/g, '').replace(/\s*<!-- Remove noindex when the owner approves this page\. -->/g, '');
     }
@@ -174,7 +169,7 @@ for (const [file, route, title, description] of pages) {
         .replace(/<meta\b[^>]*(?:name="(?:description|twitter:[^"]*)"|property="og:[^"]*")[^>]*>\s*/g, '')
         .replace(/<link\b[^>]*rel="canonical"[^>]*>\s*/g, '')
         .replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/g, '');
-    html = html.replace('</head>', marker('SEO', metadata(absolute(route), title, description, category, file)) + '\n</head>');
+    html = html.replace('</head>', marker('SEO', metadata(page, category)) + '\n</head>');
     html = html.replace(/<html\b[^>]*>/, '<html lang="en">');
     if (!html.includes('src="' + base + 'assets/js/site-config.js"')) html = html.replace(/(<script src="[^\"]*assets\/js\/app.js"><\/script>)/, `<script src="${base}assets/js/site-config.js"></script>\n    $1`);
 
