@@ -549,7 +549,7 @@ function getSharedContactBlockHtml(options = {}) {
                 <span><i class="fab fa-whatsapp me-1 text-success"></i> ${escapeHtml(cta?.directLabel ?? 'Direct WhatsApp:')}</span>
                 <span class="d-inline-flex align-items-center gap-2">
                     <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">${escapeHtml(cta?.display ?? SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
-                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy WhatsApp number" data-phone="+${escapeHtml(String(cta?.number ?? SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy phone number" data-phone="+${escapeHtml(String(cta?.number ?? SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
                         <i class="far fa-copy" aria-hidden="true"></i>
                         <span class="copy-btn-text">Copy</span>
                     </button>
@@ -594,7 +594,8 @@ function copyContactPhone(btn) {
     if (!btn) return;
     const phoneToCopy = btn.getAttribute('data-phone') || '+916384500051';
     const originalHtml = btn.innerHTML;
-    const originalLabel = btn.getAttribute('aria-label') || 'Copy WhatsApp number';
+    const originalLabel = btn.getAttribute('aria-label') || 'Copy phone number';
+    const srLive = btn.closest('.shared-contact-card')?.querySelector('.copy-status-sr');
 
     function showFeedback(success, message) {
         if (success) {
@@ -609,7 +610,6 @@ function copyContactPhone(btn) {
             btn.setAttribute('aria-label', 'Copy failed - long-press to copy');
         }
 
-        const srLive = document.querySelector('.copy-status-sr');
         if (srLive) {
             srLive.textContent = message;
         }
