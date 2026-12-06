@@ -13,7 +13,7 @@
       "displayOrder": 1,
       "description": "Sofa sets for weddings and events. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-couch",
-      "pageUrl": "categories/sofa.html",
+      "pageUrl": "categories/sofa/",
       "heroImage": "assets/images/products/sofa/ms-w1-001.jpg",
       "productCount": 23,
       "productIds": [
@@ -48,7 +48,7 @@
       "displayOrder": 2,
       "description": "Traditional seating for weddings and events. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-chair",
-      "pageUrl": "categories/mate.html",
+      "pageUrl": "categories/mate/",
       "heroImage": "assets/images/products/mate/mm-gy-001.jpg",
       "productCount": 16,
       "productIds": [
@@ -76,7 +76,7 @@
       "displayOrder": 3,
       "description": "Decorative screens and backdrops for weddings and events.",
       "icon": "fas fa-columns",
-      "pageUrl": "categories/screen.html",
+      "pageUrl": "categories/screen/",
       "heroImage": "assets/images/products/screen/ms-w-001.jpg",
       "productCount": 6,
       "productIds": [
@@ -94,7 +94,7 @@
       "displayOrder": 4,
       "description": "Artificial flowers, floral runners and hanging flower sets for weddings and events.",
       "icon": "fas fa-flower",
-      "pageUrl": "categories/flower.html",
+      "pageUrl": "categories/flower/",
       "heroImage": "assets/images/products/flower/mf-pr-001.jpg",
       "productCount": 16,
       "productIds": [
@@ -122,7 +122,7 @@
       "displayOrder": 5,
       "description": "Bouquets for weddings and events. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-seedling",
-      "pageUrl": "categories/bouquet.html",
+      "pageUrl": "categories/bouquet/",
       "heroImage": "assets/images/products/bouquet/mf-bw-017.jpg",
       "productCount": 4,
       "productIds": [
@@ -138,7 +138,7 @@
       "displayOrder": 6,
       "description": "Mums collection for wedding and event decoration. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-spa",
-      "pageUrl": "categories/mums.html",
+      "pageUrl": "categories/mums/",
       "heroImage": "assets/images/products/mums/mums-group.jpg",
       "groupImage": "assets/images/products/mums/mums-group.jpg",
       "hasGroupReferenceOnly": true,
@@ -159,7 +159,7 @@
       "displayOrder": 7,
       "description": "Carnation collection for wedding and event decoration. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-leaf",
-      "pageUrl": "categories/carnation.html",
+      "pageUrl": "categories/carnation/",
       "heroImage": "assets/images/products/carnation/carnation-group.jpg",
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "hasGroupReferenceOnly": true,

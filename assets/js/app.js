@@ -21,12 +21,15 @@ let _catalogueCache = null;
 // ==========================================
 function getBasePath() {
     const path = window.location.pathname;
+    if (/\/categories\/[^/]+\/(?:index\.html)?$/.test(path)) return '../../';
     const isSubfolder = path.includes('/categories/') || 
                         path.includes('/products/') || 
                         path.includes('/about/') || 
                         path.includes('/contact/') || 
                         path.includes('/privacy/') || 
-                        path.includes('/terms/');
+                        path.includes('/terms/') ||
+                        path.includes('/faq/') ||
+                        path.includes('/404/');
     return isSubfolder ? '../' : './';
 }
 
@@ -338,6 +341,29 @@ async function initAllProductsPage() {
         initProductImageLoaders(grid);
         let activeCategoryId = 'all';
         let searchQuery = '';
+        let activeColour = 'all';
+        const colourWrap = document.getElementById('colour-filter-wrap');
+        const cardColours = new Map(groups.flatMap(({ cards }) => cards.map(card => [
+            card.id, new Set((card.dataset.colour || '').split(' '))
+        ])));
+
+        function selectColour(colour) {
+            activeColour = colour;
+            colourWrap?.querySelectorAll('[data-colour-filter]').forEach(button => {
+                const selected = button.dataset.colourFilter === colour;
+                button.classList.toggle('active', selected);
+                button.setAttribute('aria-pressed', String(selected));
+            });
+        }
+        if (colourWrap) {
+            colourWrap.addEventListener('click', event => {
+                const button = event.target.closest('[data-colour-filter]');
+                if (!button) return;
+                selectColour(button.dataset.colourFilter);
+                filterAndRender();
+            });
+            colourWrap.hidden = false;
+        }
 
         function filterAndRender() {
             const countBar = document.getElementById('results-count');
@@ -346,6 +372,7 @@ async function initAllProductsPage() {
             let filtered = data.products.filter(p => {
                 const matchesCat = (activeCategoryId === 'all') || (p.categoryId.toLowerCase() === activeCategoryId.toLowerCase());
                 if (!matchesCat) return false;
+                if (activeColour !== 'all' && !cardColours.get(p.id)?.has(activeColour)) return false;
                 if (!q) return true;
                 return p.name.toLowerCase().includes(q) || 
                        p.code.toLowerCase().includes(q) || 
@@ -416,6 +443,7 @@ async function initAllProductsPage() {
         window.clearFilters = function() {
             activeCategoryId = 'all';
             searchQuery = '';
+            selectColour('all');
             if (searchInput) searchInput.value = '';
             if (pillsWrap) {
                 pillsWrap.querySelectorAll('.filter-pill').forEach(p => {
@@ -751,13 +779,11 @@ async function loadComponents() {
 }
 
 function adaptComponentLinks(container, basePath) {
-    if (basePath === './') {
-        container.querySelectorAll('[href^="../"], [src^="../"]').forEach(el => {
-            if (el.hasAttribute('href')) {
-                el.setAttribute('href', el.getAttribute('href').replace(/^\.\.\//, './'));
-            }
-            if (el.hasAttribute('src')) {
-                el.setAttribute('src', el.getAttribute('src').replace(/^\.\.\//, './'));
+    if (basePath === './' || basePath === '/') {
+        container.querySelectorAll('[href^="../"], [src^="../"], [srcset^="../"]').forEach(el => {
+            for (const attribute of ['href', 'src', 'srcset']) {
+                const value = el.getAttribute(attribute);
+                if (value?.startsWith('../')) el.setAttribute(attribute, value.replace(/^\.\.\//, basePath));
             }
         });
     }
@@ -770,7 +796,7 @@ function setActiveNavigation() {
     const isProducts = path.includes('/products/');
     const isAbout = path.includes('/about/');
     const isContact = path.includes('/contact/');
-    const isHome = (path.endsWith('/') || path.endsWith('index.html')) && !path.includes('/categories/') && !isProducts && !isAbout && !isContact && !path.includes('/privacy/') && !path.includes('/terms/');
+    const isHome = (path.endsWith('/') || path.endsWith('index.html')) && !path.includes('/categories/') && !isProducts && !isAbout && !isContact && !path.includes('/privacy/') && !path.includes('/terms/') && !path.includes('/404/');
 
     document.querySelectorAll('.nav-link-desktop').forEach(link => {
         link.classList.remove('active');

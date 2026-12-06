@@ -122,6 +122,7 @@ const header = shared(read('layout/header.html'));
 const footer = secureCdnTags(shared(read('layout/footer.html')));
 
 const pages = pageConfig.pages.map(page => [page.file, page.canonicalPath, page.title, page.description]);
+const errorPage = '404/index.html';
 const productAsset = product => product.image.replace(/^\.\.\//, '');
 const productLists = new Map();
 const productsById = new Map();
@@ -147,6 +148,31 @@ if (productsById.size !== data.meta.productCount) throw new Error('products.json
 const orderedIds = [...allProducts.values()].flat().map(p => p.id);
 if (orderedIds.some((id, i) => id !== data.products[i].id)) throw new Error('products.json: Products page records must follow category order');
 productLists.set('products/index.html', allProducts);
+const eagerProducts = new Set(data.products.slice(0, 4).map(product => product.id));
+const colourOptions = ['beige', 'blue', 'brown', 'coffee', 'cyan', 'gold', 'green', 'grey', 'lavender', 'maroon', 'peach', 'pink', 'purple', 'rainbow', 'red', 'rose', 'white', 'yellow'];
+const colourFromName = product => {
+    // In “Flower Pink Rose”, Rose is the type. “Sofa Rose” names the colour.
+    const tokens = product.name.toLowerCase().match(/[a-z]+/g) || [];
+    return colourOptions.filter(colour => tokens.includes(colour) && (colour !== 'rose' || product.categoryId === 'sofa'));
+};
+const swatchColours = new Map();
+for (const product of data.products.filter(product => product.badge === 'Group Swatch')) {
+    if (!swatchColours.has(product.image)) swatchColours.set(product.image, new Set());
+    for (const colour of colourFromName(product)) swatchColours.get(product.image).add(colour);
+}
+const productColours = new Map(data.products.map(product => [product.id,
+    product.badge === 'Group Swatch' ? [...swatchColours.get(product.image)] : colourFromName(product)]));
+const usedColours = new Set([...productColours.values()].flat());
+
+function renderColourFilter() {
+    const options = ['all', ...colourOptions.filter(colour => usedColours.has(colour))];
+    const buttons = options.map(colour => {
+        const selected = colour === 'all';
+        const label = selected ? 'All colours' : colour[0].toUpperCase() + colour.slice(1);
+        return `<button type="button" class="filter-pill${selected ? ' active' : ''}" data-colour-filter="${colour}" aria-pressed="${selected}">${label}</button>`;
+    }).join('\n                        ');
+    return `<div class="category-filter-pills colour-filter-pills" id="colour-filter-wrap" role="group" aria-label="Filter by colour" hidden>\n                        ${buttons}\n                    </div>`;
+}
 for (const category of data.categories) {
     const items = category.productIds.map(id => {
         const product = productsById.get(id);
@@ -157,27 +183,28 @@ for (const category of data.categories) {
     if (new Set(category.productIds).size !== category.productCount || items.length !== category.productCount || items.length !== allProducts.get(category.id).length) {
         throw new Error(`products.json: ${category.pageUrl} card count or product order list does not match its category`);
     }
-    productLists.set(category.pageUrl, new Map([[category.id, items]]));
+    productLists.set(`${category.pageUrl}index.html`, new Map([[category.id, items]]));
 }
 
-function renderProductMedia(product, base) {
+function renderProductMedia(product, base, eager) {
     const entry = manifest.images[productAsset(product)];
     const webpSrc = base + entry.webp;
+    const originalSrc = base + productAsset(product);
     const groupStyle = product.badge ? ' style="opacity: 0.9;"' : '';
-    const img = `alt="${esc(product.altText)}" loading="lazy" decoding="async"${groupStyle} onerror="handleProductImageError(this, '${esc(product.code)}')" width="${entry.width}" height="${entry.height}">`;
+    const img = `alt="${esc(product.altText)}"${eager ? '' : ' loading="lazy"'} decoding="async"${groupStyle} onerror="handleProductImageError(this, '${esc(product.code)}')" width="${entry.width}" height="${entry.height}">`;
     let picture;
     if (entry.responsive?.length) {
         const sizes = '(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw';
         const webp = entry.responsive.map(r => `${base}${r.webp} ${r.width}w`).concat(`${webpSrc} ${entry.width}w`).join(', ');
-        const original = entry.responsive.filter(r => r.jpg).map(r => `${base}${r.jpg} ${r.width}w`).concat(`${product.image} ${entry.width}w`).join(', ');
+        const original = entry.responsive.filter(r => r.jpg).map(r => `${base}${r.jpg} ${r.width}w`).concat(`${originalSrc} ${entry.width}w`).join(', ');
         picture = `<picture>
                     <source type="image/webp" srcset="${esc(webp)}" sizes="${sizes}">
-                    <img src="${esc(product.image)}" srcset="${esc(original)}" sizes="${sizes}" ${img}
+                    <img src="${esc(originalSrc)}" srcset="${esc(original)}" sizes="${sizes}" ${img}
                 </picture>`;
     } else {
         picture = `<picture>
                 <source type="image/webp" srcset="${esc(webpSrc)}">
-                <img src="${esc(product.image)}" ${img}
+                <img src="${esc(originalSrc)}" ${img}
             </picture>`;
     }
     if (!product.badge) return picture;
@@ -189,9 +216,12 @@ function renderProductMedia(product, base) {
 
 function renderProductCard(product, category, route, base) {
     const message = context.buildEnquiryMessage(product, category, absolute(route));
+    const isIndex = route === '/products/';
+    const colours = isIndex ? productColours.get(product.id) : [];
     const values = {
         id: esc(product.id), code: esc(product.code), name: esc(product.name), category: esc(category.name),
-        description: esc(product.description), price: esc(product.price), media: renderProductMedia(product, base),
+        description: esc(product.description), price: esc(product.price), media: renderProductMedia(product, base, isIndex && eagerProducts.has(product.id)),
+        colourAttribute: colours.length ? ` data-colour="${esc(colours.join(' '))}"` : '',
         enquiryHref: `https://wa.me/${product.whatsappNumber}?text=${encodeURIComponent(message)}`
     };
     const card = productCardTemplate.replace(/\$\{([^}]*)\}/g, (_, key) => {
@@ -275,11 +305,12 @@ function metadata(page, category) {
 const renderedPages = new Map();
 for (const [file, route, title, description] of pages) {
     context.window.location = { pathname: route, href: absolute(route) };
-    const category = data.categories.find(c => c.pageUrl === file);
-    const base = file.includes('/') ? '../' : '';
+    const category = data.categories.find(c => `/${c.pageUrl}` === route);
+    const base = file === errorPage ? '/' : '../'.repeat(file.split('/').length - 1);
     const page = pageConfig.pages.find(page => page.file === file);
     let html = read(page.source);
     html = injectProductLists(html, file, route, base);
+    if (file === 'products/index.html') html = html.replace('<!-- COLOUR-FILTER -->', renderColourFilter());
     if (html.includes(ctaMarker)) html = html.replace(ctaMarker, () => renderWhatsAppCta(file));
     if (html.includes('<!-- WHATSAPP-CTA:')) throw new Error(`${file}: unfilled WhatsApp CTA include marker`);
     if (file === 'faq/index.html') html = fill(html, /<main\b[^>]*>/, read('assets/templates/faq-content.html'));
@@ -293,7 +324,7 @@ for (const [file, route, title, description] of pages) {
     if (file === 'about/index.html' || file === 'contact/index.html') {
         html = html.replace(/\s*<meta name="robots" content="noindex"\s*\/?>/g, '').replace(/\s*<!-- Remove noindex when the owner approves this page\. -->/g, '');
     }
-    if (file === '404.html' && !/<meta name="robots" content="noindex"/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+    if (file === errorPage && !/<meta name="robots" content="noindex"/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
     html = html.replace(/<!-- NOJS-IMAGES -->\s*<noscript>[\s\S]*?<\/noscript>\s*/g, '');
     // These tags are all owned by the build. Preserve robots, theme and resource tags.
     html = html.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->\s*/g, '');
@@ -365,7 +396,7 @@ for (const [file, route, title, description] of pages) {
         'assets/images/products/carnation-pink-mc-pk-001.jpg': 'Carnation collection reference poster showing multiple flower colours'
     };
     html = html.replace(/<img\b[^>]*>/g, tag => {
-        const src = /\bsrc="([^"]+)"/.exec(tag)?.[1]?.replace(/^(\.\.\/|\.\/|\/)/, '');
+        const src = /\bsrc="([^"]+)"/.exec(tag)?.[1]?.replace(/^(?:\.\.?\/|\/)+/, '');
         const dimensions = manifest.images[src];
         if (dimensions?.width && dimensions?.height) {
             tag = tag.replace(/\s+(?:width|height)="[^"]*"/g, '').replace(/\s*\/?>$/, ` width="${dimensions.width}" height="${dimensions.height}">`);
@@ -391,9 +422,19 @@ for (const [file, route, title, description] of pages) {
 write('layout/header.html', header);
 write('layout/footer.html', footer);
 write('assets/templates/page-template.html', secureCdnTags(skipLink(read('assets/templates/page-template.html'))));
-for (const [file, html] of renderedPages) write(file, html);
+for (const [file, html] of renderedPages) {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    write(file, html);
+}
+// GitHub Pages uses this physical file when returning a 404 for an unknown URL.
+write('404.html', renderedPages.get(errorPage));
+for (const category of data.categories) {
+    const target = '/' + category.pageUrl;
+    const relative = category.id + '/';
+    write(`categories/${category.id}.html`, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>${esc(category.name)} Collection</title>\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${relative}">\n<link rel="canonical" href="${absolute(target)}">\n</head>\n<body><a href="${relative}">${esc(category.name)} Collection</a></body>\n</html>\n`);
+}
 
-const indexable = pages.filter(([file]) => !['privacy/index.html', 'terms/index.html', '404.html'].includes(file));
+const indexable = pages.filter(([file]) => file !== errorPage);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);
 // Keep prior dates for unchanged output. A supplied date makes release builds reproducible.
 const previousSitemap = read('sitemap.xml');
@@ -409,7 +450,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 function discoveryTitle(file, title) {
     if (file === 'index.html') return config.BUSINESS_NAME;
     if (file === 'products/index.html') return `All Products | ${config.SHORT_NAME}`;
-    const category = data.categories.find(c => c.pageUrl === file);
+    const category = data.categories.find(c => `${c.pageUrl}index.html` === file);
     return category ? `${category.name} Collection | ${config.SHORT_NAME}` : title;
 }
 write('llms.txt', `# ${config.BUSINESS_NAME}\n\n> ${config.SUMMARY}\n\n${config.INTRO}\n\nWe supply: ${config.PRODUCT_TYPES.join(', ')}.\nService area: ${config.SERVICE_AREA}.\nEnquire on WhatsApp: ${config.WHATSAPP_DISPLAY} (https://wa.me/${config.WHATSAPP_NUMBER}).\n${config.ENQUIRY_TEXT}\n\nDelivery: all over Tamil Nadu, inform at least 2 days in advance.\nRental period: up to 3 days.\nPayment: outside Trichy full payment before delivery; within Trichy half in advance and the rest on delivery.\nEvents: birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together, reunions. Customized decoration available.\nDiscounts: discussed per product and event.\n\n## Pages\n${indexable.map(([file, route, title]) => `- [${discoveryTitle(file, title)}](${absolute(route)})`).join('\n')}\n\n## Social links\n${Object.entries(config.SOCIAL).map(([name, url]) => `- [${name}](${url})`).join('\n')}\n`);

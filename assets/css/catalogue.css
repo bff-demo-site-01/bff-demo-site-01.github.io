@@ -53,6 +53,10 @@
     justify-content: center;
 }
 
+.colour-filter-pills[hidden] {
+    display: none;
+}
+
 /* Accessible native button filter pill (C1) */
 .filter-pill {
     display: inline-flex;

@@ -186,16 +186,16 @@
       }
     },
     {
-      "file": "404.html",
+      "file": "404/index.html",
       "source": "assets/templates/pages/404.html",
       "title": "Page Not Found | MSR Tent Mart",
       "description": "This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.",
-      "canonicalPath": "/404.html",
+      "canonicalPath": "/404/",
       "og": {
         "type": "website",
         "title": "Page Not Found | MSR Tent Mart",
         "description": "This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.",
-        "url": "/404.html",
+        "url": "/404/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -203,22 +203,22 @@
         "card": "summary_large_image",
         "title": "Page Not Found | MSR Tent Mart",
         "description": "This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.",
-        "url": "/404.html",
+        "url": "/404/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/sofa.html",
+      "file": "categories/sofa/index.html",
       "source": "assets/templates/pages/categories/sofa.html",
       "title": "Wedding Sofa Collection | MSR Tent Mart, Trichy",
       "description": "Sofa collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/sofa.html",
+      "canonicalPath": "/categories/sofa/",
       "og": {
         "type": "website",
         "title": "Wedding Sofa Collection | MSR Tent Mart, Trichy",
         "description": "Sofa collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/sofa.html",
+        "url": "/categories/sofa/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -226,22 +226,22 @@
         "card": "summary_large_image",
         "title": "Wedding Sofa Collection | MSR Tent Mart, Trichy",
         "description": "Sofa collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/sofa.html",
+        "url": "/categories/sofa/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/mate.html",
+      "file": "categories/mate/index.html",
       "source": "assets/templates/pages/categories/mate.html",
       "title": "Wedding Mate Collection | MSR Tent Mart, Trichy",
       "description": "Mate collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/mate.html",
+      "canonicalPath": "/categories/mate/",
       "og": {
         "type": "website",
         "title": "Wedding Mate Collection | MSR Tent Mart, Trichy",
         "description": "Mate collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/mate.html",
+        "url": "/categories/mate/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -249,22 +249,22 @@
         "card": "summary_large_image",
         "title": "Wedding Mate Collection | MSR Tent Mart, Trichy",
         "description": "Mate collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/mate.html",
+        "url": "/categories/mate/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/screen.html",
+      "file": "categories/screen/index.html",
       "source": "assets/templates/pages/categories/screen.html",
       "title": "Wedding Screen Collection | MSR Tent Mart, Trichy",
       "description": "Screen collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/screen.html",
+      "canonicalPath": "/categories/screen/",
       "og": {
         "type": "website",
         "title": "Wedding Screen Collection | MSR Tent Mart, Trichy",
         "description": "Screen collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/screen.html",
+        "url": "/categories/screen/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -272,22 +272,22 @@
         "card": "summary_large_image",
         "title": "Wedding Screen Collection | MSR Tent Mart, Trichy",
         "description": "Screen collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/screen.html",
+        "url": "/categories/screen/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/flower.html",
+      "file": "categories/flower/index.html",
       "source": "assets/templates/pages/categories/flower.html",
       "title": "Wedding Flower Collection | MSR Tent Mart, Trichy",
       "description": "Flower collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/flower.html",
+      "canonicalPath": "/categories/flower/",
       "og": {
         "type": "website",
         "title": "Wedding Flower Collection | MSR Tent Mart, Trichy",
         "description": "Flower collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/flower.html",
+        "url": "/categories/flower/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -295,22 +295,22 @@
         "card": "summary_large_image",
         "title": "Wedding Flower Collection | MSR Tent Mart, Trichy",
         "description": "Flower collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/flower.html",
+        "url": "/categories/flower/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/bouquet.html",
+      "file": "categories/bouquet/index.html",
       "source": "assets/templates/pages/categories/bouquet.html",
       "title": "Wedding Bouquet Collection | MSR Tent Mart, Trichy",
       "description": "Bouquet collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/bouquet.html",
+      "canonicalPath": "/categories/bouquet/",
       "og": {
         "type": "website",
         "title": "Wedding Bouquet Collection | MSR Tent Mart, Trichy",
         "description": "Bouquet collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/bouquet.html",
+        "url": "/categories/bouquet/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -318,22 +318,22 @@
         "card": "summary_large_image",
         "title": "Wedding Bouquet Collection | MSR Tent Mart, Trichy",
         "description": "Bouquet collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/bouquet.html",
+        "url": "/categories/bouquet/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/mums.html",
+      "file": "categories/mums/index.html",
       "source": "assets/templates/pages/categories/mums.html",
       "title": "Wedding Mums Collection | MSR Tent Mart, Trichy",
       "description": "Mums collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/mums.html",
+      "canonicalPath": "/categories/mums/",
       "og": {
         "type": "website",
         "title": "Wedding Mums Collection | MSR Tent Mart, Trichy",
         "description": "Mums collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/mums.html",
+        "url": "/categories/mums/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -341,22 +341,22 @@
         "card": "summary_large_image",
         "title": "Wedding Mums Collection | MSR Tent Mart, Trichy",
         "description": "Mums collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/mums.html",
+        "url": "/categories/mums/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }
     },
     {
-      "file": "categories/carnation.html",
+      "file": "categories/carnation/index.html",
       "source": "assets/templates/pages/categories/carnation.html",
       "title": "Wedding Carnation Collection | MSR Tent Mart, Trichy",
       "description": "Carnation collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-      "canonicalPath": "/categories/carnation.html",
+      "canonicalPath": "/categories/carnation/",
       "og": {
         "type": "website",
         "title": "Wedding Carnation Collection | MSR Tent Mart, Trichy",
         "description": "Carnation collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/carnation.html",
+        "url": "/categories/carnation/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       },
@@ -364,7 +364,7 @@
         "card": "summary_large_image",
         "title": "Wedding Carnation Collection | MSR Tent Mart, Trichy",
         "description": "Carnation collection for weddings and events in Trichy and across Tamil Nadu. Enquire on WhatsApp about our decoration materials.",
-        "url": "/categories/carnation.html",
+        "url": "/categories/carnation/",
         "image": "/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg",
         "site_name": "MSR Tent Mart & Decorations"
       }

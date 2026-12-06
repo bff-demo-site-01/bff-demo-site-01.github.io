@@ -43,17 +43,17 @@
 <!-- SEO:START -->
 <title>Page Not Found | MSR Tent Mart</title>
     <meta name="description" content="This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.">
-    <link rel="canonical" href="https://www.msrtentmart.com/404.html">
+    <link rel="canonical" href="https://www.msrtentmart.com/404/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Page Not Found | MSR Tent Mart">
     <meta property="og:description" content="This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.">
-    <meta property="og:url" content="https://www.msrtentmart.com/404.html">
+    <meta property="og:url" content="https://www.msrtentmart.com/404/">
     <meta property="og:image" content="https://www.msrtentmart.com/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg">
     <meta property="og:site_name" content="MSR Tent Mart &amp; Decorations">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Page Not Found | MSR Tent Mart">
     <meta name="twitter:description" content="This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.">
-    <meta name="twitter:url" content="https://www.msrtentmart.com/404.html">
+    <meta name="twitter:url" content="https://www.msrtentmart.com/404/">
     <meta name="twitter:image" content="https://www.msrtentmart.com/assets/images/gallery/msr-tent-mart-hero-img-opt.jpg">
     <meta name="twitter:site_name" content="MSR Tent Mart &amp; Decorations">
 <!-- SEO:END -->
@@ -67,7 +67,7 @@
         <!-- Sticky Navigation Bar -->
         <nav class="navbar navbar-desktop sticky-top" id="main-nav">
             <a href="/" class="nav-logo">
-                <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" width="1044" height="509" />
+                <picture><source type="image/webp" srcset="/assets/images/msr-tent-mart-logo-1.webp"><img src="/assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" width="1044" height="509" /></picture>
             </a>
 
             <!-- Mobile only -->
@@ -111,10 +111,10 @@
                         The page you are looking for does not exist or may have been moved.
                     </p>
                     <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
-                        <a href="/index.html" class="btn btn-hero btn-hero-primary px-4 py-2">
+                        <a href="/" class="btn btn-hero btn-hero-primary px-4 py-2">
                             <i class="fas fa-home me-2"></i>Back to Home
                         </a>
-                        <a href="/products/index.html" class="btn btn-hero btn-hero-secondary px-4 py-2" style="background-color: var(--primary-color); color: white; border-color: var(--primary-color);">
+                        <a href="/products/" class="btn btn-hero btn-hero-secondary px-4 py-2" style="background-color: var(--primary-color); color: white; border-color: var(--primary-color);">
                             <i class="fas fa-boxes-stacked me-2"></i>View Our Products
                         </a>
                     </div>
@@ -133,7 +133,7 @@
                 <div class="col-span-1 md:col-span-1">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
-                            <img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" class="footer-brand-logo" width="1044" height="509" />
+                            <picture><source type="image/webp" srcset="/assets/images/msr-tent-mart-logo-1.webp"><img src="/assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" class="footer-brand-logo" width="1044" height="509" loading="lazy" decoding="async" /></picture>
                         </div>
                         <div class="footer-brand-title">MSR TENT MART</div>
                     </div>
@@ -164,13 +164,13 @@
                 <div class="footer-column">
                     <h2 class="h5">Categories</h2>
                     <ul>
-                        <li><a href="/categories/sofa.html">Sofa Collection</a></li>
-                        <li><a href="/categories/mate.html">Mate Collection</a></li>
-                        <li><a href="/categories/screen.html">Screen Collection</a></li>
-                        <li><a href="/categories/flower.html">Flower Collection</a></li>
-                        <li><a href="/categories/bouquet.html">Bouquet Collection</a></li>
-                        <li><a href="/categories/mums.html">Mums Collection</a></li>
-                        <li><a href="/categories/carnation.html">Carnation Collection</a></li>
+                        <li><a href="/categories/sofa/">Sofa Collection</a></li>
+                        <li><a href="/categories/mate/">Mate Collection</a></li>
+                        <li><a href="/categories/screen/">Screen Collection</a></li>
+                        <li><a href="/categories/flower/">Flower Collection</a></li>
+                        <li><a href="/categories/bouquet/">Bouquet Collection</a></li>
+                        <li><a href="/categories/mums/">Mums Collection</a></li>
+                        <li><a href="/categories/carnation/">Carnation Collection</a></li>
                     </ul>
                 </div>
 
@@ -202,7 +202,7 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
-    <script src="assets/js/site-config.js"></script>
+    <script src="/assets/js/site-config.js"></script>
     <script src="/assets/js/app.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async function() {
@@ -214,7 +214,7 @@
                     const hp = document.getElementById('header-placeholder');
                     if (hp) {
                         hp.innerHTML = hHtml;
-                        adaptComponentLinks(hp, './');
+                        adaptComponentLinks(hp, '/');
                         if (typeof initNavigation === 'function') initNavigation();
                         if (typeof setActiveNavigation === 'function') setActiveNavigation();
                         if (typeof updateThemeToggleButtons === 'function') updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
@@ -226,7 +226,7 @@
                     const fp = document.getElementById('footer-placeholder');
                     if (fp) {
                         fp.innerHTML = fHtml;
-                        adaptComponentLinks(fp, './');
+                        adaptComponentLinks(fp, '/');
                     }
                 }
             } catch (e) {
