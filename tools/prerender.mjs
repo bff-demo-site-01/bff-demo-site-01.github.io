@@ -263,7 +263,8 @@ function schemas(url, title, description, category, file) {
         return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }, null, 2).replaceAll('<', '\\u003c')}\n</script>`;
     }
     if (file === 'index.html') {
-        graph.push({ '@type': ['Organization', 'LocalBusiness'], '@id': absolute('/#business'), name: config.BUSINESS_NAME, url: absolute('/'), logo: absolute(config.LOGO), description: config.INTRO, telephone: config.WHATSAPP_DISPLAY, areaServed: [{ '@type': 'City', name: 'Trichy' }, { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }], sameAs: Object.values(config.SOCIAL), knowsAbout: config.PRODUCT_TYPES });
+        graph.push({ '@type': ['Organization', 'LocalBusiness'], '@id': absolute('/#business'), name: config.BUSINESS_NAME, url: absolute('/'), logo: absolute(config.LOGO), description: config.INTRO, telephone: config.WHATSAPP_DISPLAY, areaServed: [{ '@type': 'City', name: 'Trichy' }, { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }], sameAs: Object.values(config.SOCIAL), knowsAbout: config.PRODUCT_TYPES,
+            openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', ...config.OPENING_HOURS }] });
         graph.push({ '@type': 'WebSite', '@id': absolute('/#website'), name: config.BUSINESS_NAME, url: absolute('/') });
     } else if (category || file === 'products/index.html' || file === 'categories/index.html') {
         const products = category ? data.products.filter(p => p.categoryId === category.id) : data.products;
@@ -342,7 +343,7 @@ for (const [file, route, title, description] of pages) {
     html = html.replace(/<a\b[^>]*data-instagram-photos[^>]*>/g, `<a data-instagram-photos href="${esc(config.SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" class="gallery-view-all">`);
     if (file === 'contact/index.html') html = fill(html, /<div class="footer-social[^\"]*"[^>]*>/, marker('SOCIAL', socials()));
     if (file === 'index.html' || file === 'contact/index.html') {
-        html = fill(html, /<div[^>]*data-shared-contact="main"[^>]*>/, marker('MAIN-CONTACT', context.getSharedContactBlockHtml()));
+        html = fill(html, /<div[^>]*data-shared-contact="main"[^>]*>/, marker('MAIN-CONTACT', context.getSharedContactBlockHtml({ showHours: true })));
     }
 
     if (file === 'index.html') {

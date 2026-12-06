@@ -546,6 +546,13 @@ function getSharedContactBlockHtml(options = {}) {
     const isFooter = options.variant === 'footer';
     const cta = options.cta;
     const waUrl = cta ? escapeHtml(cta.href) : `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${SITE_CONFIG.SHORT_NAME}, I would like to make an enquiry about your event decoration materials.`)}`;
+    const { dayOfWeek, opens, closes } = SITE_CONFIG.OPENING_HOURS;
+    const formatTime = time => {
+        const [hour, minutes] = time.split(':');
+        return `${Number(hour) % 12 || 12}${minutes === '00' ? '' : ':' + minutes} ${Number(hour) < 12 ? 'AM' : 'PM'}`;
+    };
+    const days = dayOfWeek.length === 7 ? 'All days' : dayOfWeek.join(', ');
+    const hours = escapeHtml(`Open: ${formatTime(opens)} - ${formatTime(closes)} (${days})`);
 
     if (isFooter) {
         return `
@@ -555,6 +562,7 @@ function getSharedContactBlockHtml(options = {}) {
                 <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
             </a>
             <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a></p>
+            <p class="small mt-1 mb-0 footer-text-muted">${hours}</p>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `<p class="small mt-1 mb-0"><a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="footer-text-muted"><i class="fas fa-envelope me-2"></i>${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a></p>` : ''}
         `;
     }
@@ -582,7 +590,7 @@ function getSharedContactBlockHtml(options = {}) {
                         <span class="copy-btn-text">Copy</span>
                     </button>
                 </span>
-            </div>
+            </div>${options.showHours ? `\n            <p class="small mt-2 mb-0" data-opening-hours>${hours}</p>` : ''}
             <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `
             <p class="mt-3 mb-0">
@@ -614,7 +622,8 @@ function renderSharedContactBlocks() {
                 display: label(card.querySelector('.contact-card-phone-link'))
             };
         }
-        el.innerHTML = getSharedContactBlockHtml({ variant, cta });
+        const showHours = Boolean(card?.querySelector('[data-opening-hours]'));
+        el.innerHTML = getSharedContactBlockHtml({ variant, cta, showHours });
     });
 }
 

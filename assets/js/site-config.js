@@ -9,6 +9,11 @@ globalThis.MSR_SITE_CONFIG = Object.freeze({
         return `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}`;
     },
     BUSINESS_EMAIL: '',
+    OPENING_HOURS: Object.freeze({
+        dayOfWeek: Object.freeze(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']),
+        opens: '09:00',
+        closes: '20:00'
+    }),
     SOCIAL: Object.freeze({
         instagram: 'https://www.instagram.com/msr.tentmart.decorations',
         facebook: 'https://www.facebook.com/profile.php?id=61552281945753',
