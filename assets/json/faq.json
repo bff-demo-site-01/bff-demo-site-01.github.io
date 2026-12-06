@@ -1,0 +1,37 @@
+[
+  {
+    "group": "Delivery",
+    "question": "Do you deliver, and how early should I inform you?",
+    "answer": "Yes. We deliver all over Tamil Nadu. Please inform us at least 2 days in advance."
+  },
+  {
+    "group": "Rental and payment",
+    "question": "What is the rental period?",
+    "answer": "The rental period is up to 3 days."
+  },
+  {
+    "group": "Rental and payment",
+    "question": "Do I need to pay in advance?",
+    "answer": "Yes. For customers outside Trichy, full payment is made first and then we deliver. Within Trichy, half the payment is paid in advance and the rest at the time of delivery."
+  },
+  {
+    "group": "Rental and payment",
+    "question": "What happens if an item is damaged?",
+    "answer": "Damage is decided on the spot."
+  },
+  {
+    "group": "Events and decoration",
+    "question": "Do you do customized event decoration arrangements?",
+    "answer": "Yes. We do customized events and decoration arrangements."
+  },
+  {
+    "group": "Events and decoration",
+    "question": "Can you handle all the arrangements for an event like a birthday party?",
+    "answer": "Yes. We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions."
+  },
+  {
+    "group": "Events and decoration",
+    "question": "Will there be any discount?",
+    "answer": "Discounts depend on the products and the event. The amount is discussed with you and the discount is applied as required. Message us on WhatsApp to discuss."
+  }
+]

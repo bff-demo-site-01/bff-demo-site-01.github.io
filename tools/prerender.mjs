@@ -8,6 +8,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8').replaceAll('\r\n', '\n');
 const write = (p, s) => fs.writeFileSync(path.join(root, p), s);
 const data = JSON.parse(read('assets/json/product_list.json'));
+const faq = JSON.parse(read('assets/json/faq.json'));
+const eventSentence = 'We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions.';
 const originalPages = new Map();
 const manifest = JSON.parse(read('assets/json/image-manifest.json'));
 // SHA-384 computed from the exact, unchanged CDN versions in this site.
@@ -84,6 +86,7 @@ const basic = [
     ['categories/index.html', '/categories/', `All Collections | ${config.SHORT_NAME}`, 'Explore sofa, mate, screen, flower, bouquet, mums and carnation collections. Message us on WhatsApp for prices and availability.'],
     ['about/index.html', '/about/', `About | ${config.BUSINESS_NAME}`, 'Learn about MSR Tent Mart in Trichy: wedding and event decoration materials for rent, for sale and decoration across Tamil Nadu.'],
     ['contact/index.html', '/contact/', `Contact | ${config.BUSINESS_NAME}`, 'Message us on WhatsApp for wedding and event decoration prices and availability in Trichy and Tamil Nadu. We reply within 1 day.'],
+    ['faq/index.html', '/faq/', `Frequently Asked Questions | ${config.SHORT_NAME}`, 'Answers about delivery, rental, payment and event decoration in Trichy and Tamil Nadu. Message us on WhatsApp for enquiries.'],
     ['privacy/index.html', '/privacy/', `Privacy Policy | ${config.SHORT_NAME}`, 'Read the privacy policy for this wedding and event decoration catalogue and WhatsApp enquiries.'],
     ['terms/index.html', '/terms/', `Terms of Use | ${config.SHORT_NAME}`, 'Read the terms of use for this wedding and event decoration catalogue. Contact us on WhatsApp with questions.'],
     ['404.html', '/404.html', `Page Not Found | ${config.SHORT_NAME}`, 'This page could not be found. Browse our wedding and event decoration collections or contact us on WhatsApp.']
@@ -107,6 +110,9 @@ function categoryCards(base) {
 }
 function schemas(url, title, description, category, file) {
     const graph = [];
+    if (file === 'faq/index.html') {
+        return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }, null, 2).replaceAll('<', '\\u003c')}\n</script>`;
+    }
     if (file === 'index.html') {
         graph.push({ '@type': ['Organization', 'LocalBusiness'], '@id': absolute('/#business'), name: config.BUSINESS_NAME, url: absolute('/'), logo: absolute(config.LOGO), description: config.INTRO, telephone: config.WHATSAPP_DISPLAY, areaServed: [{ '@type': 'City', name: 'Trichy' }, { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }], sameAs: Object.values(config.SOCIAL), knowsAbout: config.PRODUCT_TYPES });
         graph.push({ '@type': 'WebSite', '@id': absolute('/#website'), name: config.BUSINESS_NAME, url: absolute('/') });
@@ -148,8 +154,15 @@ for (const [file, route, title, description] of pages) {
     context.window.location = { pathname: route, href: absolute(route) };
     const category = data.categories.find(c => c.pageUrl === file);
     const base = file.includes('/') ? '../' : '';
-    let html = read(file);
-    originalPages.set(file, html);
+    // FAQ uses the existing page shell and a dedicated content template on every build.
+    let html = file === 'faq/index.html' ? fill(read('contact/index.html'), /<main\b[^>]*>/, read('assets/templates/faq-content.html')) : read(file);
+    if (file === 'faq/index.html') {
+        fs.mkdirSync(path.join(root, 'faq'), { recursive: true });
+        const groups = [...new Set(faq.map(item => item.group))];
+        html = block(html, 'FAQ', groups.map((group, i) => `<section class="mb-5" aria-labelledby="faq-group-${i}"><h2 class="h3 mb-4" id="faq-group-${i}">${esc(group)}</h2>\n${faq.filter(item => item.group === group).map(({ question, answer }) => `<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>${esc(question)}</h3><p data-faq-answer>${esc(answer)}</p></div>`).join('\n')}</section>`).join('\n'));
+        html = html.replace('data-faq-whatsapp', `data-faq-whatsapp href="https://wa.me/${config.WHATSAPP_NUMBER}"`);
+    }
+    originalPages.set(file, file === 'faq/index.html' && fs.existsSync(path.join(root, file)) ? read(file) : html);
     if (file === 'about/index.html' || file === 'contact/index.html') {
         html = html.replace(/\s*<meta name="robots" content="noindex"\s*\/?>/g, '').replace(/\s*<!-- Remove noindex when the owner approves this page\. -->/g, '');
     }
@@ -185,6 +198,7 @@ for (const [file, route, title, description] of pages) {
             <p>${esc(config.INTRO)}</p><p>${esc(config.SUMMARY)} We serve ${esc(config.SERVICE_AREA)}.</p>
             <p>${esc(config.ENQUIRY_TEXT)}</p>
             <ul>${config.APPROVED_SERVICES.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+            <p>${esc(eventSentence)}</p>
         </div></section>`;
         if (html.includes('<!-- BUSINESS:START -->')) html = block(html, 'BUSINESS', about);
         else html = html.replace('<!-- Featured Services -->', marker('BUSINESS', about) + '\n\n        <!-- Featured Services -->');
@@ -206,6 +220,20 @@ for (const [file, route, title, description] of pages) {
         toolbar = fill(toolbar, /<div class="results-count-bar text-center" id="results-count"[^>]*>/, `Showing <strong>${data.products.length}</strong> of ${data.products.length} products`);
         html = fill(html, /<div id="products-container"[^>]*>/, marker('PRODUCTS', toolbar));
     } else if (file === 'categories/index.html') html = fill(html, /<div class="row gap-responsive" id="categories-grid"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
+
+    if (file === 'about/index.html') {
+        const content = `<p class="text-secondary">We serve Trichy and all Tamil Nadu with delivery across Tamil Nadu and customized decoration.</p><p class="text-secondary">${esc(eventSentence)}</p>`;
+        html = html.includes('<!-- CLIENT-FACTS:START -->') ? block(html, 'CLIENT-FACTS', content) : html.replace(/(<p[^>]*data-site-text="SUMMARY"[^>]*>[\s\S]*?<\/p>)/, '$1\n' + marker('CLIENT-FACTS', content));
+    }
+    if (file === 'contact/index.html') {
+        const content = `<section class="row justify-content-center mb-5" aria-labelledby="delivery-rental"><div class="col-12 col-lg-8"><h2 class="h3 mb-4" id="delivery-rental">Delivery and rental</h2>
+            <p>We deliver all over Tamil Nadu. Please inform us at least 2 days in advance.</p>
+            <p>The rental period is up to 3 days.</p>
+            <p>For customers outside Trichy, full payment is made first and then we deliver.</p>
+            <p>Within Trichy, half the payment is paid in advance and the rest at the time of delivery.</p>
+            <a href="/faq/">Read our frequently asked questions</a></div></section>`;
+        html = html.includes('<!-- CLIENT-FACTS:START -->') ? block(html, 'CLIENT-FACTS', content) : html.replace('<div class="footer-social d-flex', marker('CLIENT-FACTS', content) + '\n<div class="footer-social d-flex');
+    }
 
     // Specific descriptions for legacy carousel photos without a catalogue image key.
     const carouselAlts = {
@@ -253,11 +281,11 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
     const date = read(file) === originalPages.get(file) && dates.has(url) ? dates.get(url) : today;
     return `  <url><loc>${esc(url)}</loc><lastmod>${date}</lastmod></url>`;
 }).join('\n')}\n</urlset>\n`);
-// Keep existing discovery labels stable; this update adds About and Contact only.
+// Keep existing discovery labels stable when adding pages.
 function discoveryTitle(file, title) {
     if (file === 'index.html') return config.BUSINESS_NAME;
     if (file === 'products/index.html') return `All Products | ${config.SHORT_NAME}`;
     const category = data.categories.find(c => c.pageUrl === file);
     return category ? `${category.name} Collection | ${config.SHORT_NAME}` : title;
 }
-write('llms.txt', `# ${config.BUSINESS_NAME}\n\n> ${config.SUMMARY}\n\n${config.INTRO}\n\nWe supply: ${config.PRODUCT_TYPES.join(', ')}.\nService area: ${config.SERVICE_AREA}.\nEnquire on WhatsApp: ${config.WHATSAPP_DISPLAY} (https://wa.me/${config.WHATSAPP_NUMBER}).\n${config.ENQUIRY_TEXT}\n\n## Pages\n${indexable.map(([file, route, title]) => `- [${discoveryTitle(file, title)}](${absolute(route)})`).join('\n')}\n\n## Social links\n${Object.entries(config.SOCIAL).map(([name, url]) => `- [${name}](${url})`).join('\n')}\n`);
+write('llms.txt', `# ${config.BUSINESS_NAME}\n\n> ${config.SUMMARY}\n\n${config.INTRO}\n\nWe supply: ${config.PRODUCT_TYPES.join(', ')}.\nService area: ${config.SERVICE_AREA}.\nEnquire on WhatsApp: ${config.WHATSAPP_DISPLAY} (https://wa.me/${config.WHATSAPP_NUMBER}).\n${config.ENQUIRY_TEXT}\n\nDelivery: all over Tamil Nadu, inform at least 2 days in advance.\nRental period: up to 3 days.\nPayment: outside Trichy full payment before delivery; within Trichy half in advance and the rest on delivery.\nEvents: birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together, reunions. Customized decoration available.\nDiscounts: discussed per product and event.\n\n## Pages\n${indexable.map(([file, route, title]) => `- [${discoveryTitle(file, title)}](${absolute(route)})`).join('\n')}\n\n## Social links\n${Object.entries(config.SOCIAL).map(([name, url]) => `- [${name}](${url})`).join('\n')}\n`);
