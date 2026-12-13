@@ -709,6 +709,61 @@
     <!-- FOOTER:START -->
 <!-- Footer -->
     <footer>
+        <style data-footer-layout>
+            footer .footer-top-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            @media (min-width: 992px) {
+                footer .footer-top-row {
+                    grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            footer .footer-brand-column {
+                container-type: inline-size;
+                min-width: 0;
+            }
+
+            footer .footer-brand-column .footer-brand {
+                margin-bottom: 0.875rem;
+            }
+
+            footer .footer-brand-column .footer-description {
+                margin: 0 0 1rem;
+                font-size: min(0.875rem, 2.9cqi);
+            }
+
+            footer .footer-brand-contact {
+                display: grid;
+                gap: 0.35rem;
+            }
+
+            footer .footer-brand-contact p {
+                display: flex;
+                align-items: baseline;
+                gap: 0.5rem;
+                margin: 0;
+            }
+
+            footer .footer-brand-contact i {
+                flex: 0 0 1rem;
+                text-align: center;
+            }
+
+            footer .footer-brand-column .footer-text-muted {
+                color: var(--color-footer-text);
+                opacity: 0.85;
+            }
+
+            footer .footer-brand-column .footer-social {
+                margin: 1rem 0 1.25rem;
+            }
+
+            footer .footer-brand-column .footer-enquiry {
+                margin: 0 0 0.75rem;
+            }
+        </style>
         <style data-footer-brand-colors>
             footer .footer-top-row .footer-social a {
                 color: #FFFFFF;
@@ -746,7 +801,7 @@
         </style>
         <div class="container-max mx-auto px-responsive">
             <div class="footer-top-row">
-                <div class="col-span-1 md:col-span-1">
+                <div class="footer-brand-column">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
                             <picture><source type="image/webp" srcset="assets/images/msr-tent-mart-logo-1.webp"><img src="assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" class="footer-brand-logo" width="1044" height="509" loading="lazy" decoding="async" /></picture>
@@ -754,13 +809,22 @@
                         <div class="footer-brand-title">MSR TENT MART</div>
                     </div>
                     <p class="footer-description">Wedding and event decoration materials for rent, for sale and decoration.</p>
+                    <div class="footer-brand-contact" data-shared-contact="footer">
+                        <p class="small footer-text-muted"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>7/342 Ganesapuram, Trichy - 620014</span></p>
+                        <p class="small footer-text-muted"><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+916384500051" class="footer-phone-link">6384500051</a></p>
+                        <p class="small footer-text-muted"><i class="fas fa-clock" aria-hidden="true"></i><span>Open: 9 AM - 8 PM (All days)</span></p>
+                    </div>
                     <div class="footer-social">
 <!-- SOCIAL:START -->
 <a href="https://www.instagram.com/msr.tentmart.decorations" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
 <a href="https://www.facebook.com/profile.php?id=61552281945753" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
 <a href="https://youtube.com/@msrtentmartdecorationmaterials" target="_blank" rel="noopener noreferrer" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
 <!-- SOCIAL:END -->
-</div>
+                    </div>
+                    <p class="small footer-text-muted footer-enquiry">Enquire directly via WhatsApp for availability and bookings.</p>
+                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Enquiry
+                    </a>
                 </div>
 
                 <div class="footer-column">
@@ -790,18 +854,6 @@
                     </ul>
                 </div>
 
-                <div class="footer-column" data-shared-contact="footer">
-<!-- CONTACT:START -->
-<h2 class="h5">Contact</h2>
-            <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
-            <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
-            </a>
-            <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+916384500051" class="footer-phone-link">6384500051</a></p>
-            <p class="small mt-1 mb-0 footer-text-muted">Open: 9 AM - 8 PM (All days)</p>
-            <p class="small mt-1 mb-0 footer-text-muted">7/342 Ganesapuram, Trichy - 620014</p>
-<!-- CONTACT:END -->
-</div>
             </div>
 
             <div class="footer-bottom-row">

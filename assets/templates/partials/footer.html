@@ -1,5 +1,60 @@
     <!-- Footer -->
     <footer>
+        <style data-footer-layout>
+            footer .footer-top-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            @media (min-width: 992px) {
+                footer .footer-top-row {
+                    grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            footer .footer-brand-column {
+                container-type: inline-size;
+                min-width: 0;
+            }
+
+            footer .footer-brand-column .footer-brand {
+                margin-bottom: 0.875rem;
+            }
+
+            footer .footer-brand-column .footer-description {
+                margin: 0 0 1rem;
+                font-size: min(0.875rem, 2.9cqi);
+            }
+
+            footer .footer-brand-contact {
+                display: grid;
+                gap: 0.35rem;
+            }
+
+            footer .footer-brand-contact p {
+                display: flex;
+                align-items: baseline;
+                gap: 0.5rem;
+                margin: 0;
+            }
+
+            footer .footer-brand-contact i {
+                flex: 0 0 1rem;
+                text-align: center;
+            }
+
+            footer .footer-brand-column .footer-text-muted {
+                color: var(--color-footer-text);
+                opacity: 0.85;
+            }
+
+            footer .footer-brand-column .footer-social {
+                margin: 1rem 0 1.25rem;
+            }
+
+            footer .footer-brand-column .footer-enquiry {
+                margin: 0 0 0.75rem;
+            }
+        </style>
         <style data-footer-brand-colors>
             footer .footer-top-row .footer-social a {
                 color: #FFFFFF;
@@ -37,7 +92,7 @@
         </style>
         <div class="container-max mx-auto px-responsive">
             <div class="footer-top-row">
-                <div class="col-span-1 md:col-span-1">
+                <div class="footer-brand-column">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
                             <picture><source type="image/webp" srcset="../assets/images/msr-tent-mart-logo-1.webp"><img src="../assets/images/msr-tent-mart-logo-1.png" alt="${businessName} logo" class="footer-brand-logo" width="1044" height="509" loading="lazy" decoding="async" /></picture>
@@ -45,11 +100,23 @@
                         <div class="footer-brand-title">MSR TENT MART</div>
                     </div>
                     <p class="footer-description">${summary}</p>
+                    <div class="footer-brand-contact" data-shared-contact="footer">
+                        <p class="small footer-text-muted"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>${address}</span></p>
+                        <p class="small footer-text-muted"><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="${phoneUrl}" class="footer-phone-link">${phone}</a></p>
+                        <p class="small footer-text-muted"><i class="fas fa-clock" aria-hidden="true"></i><span>${hours}</span></p>
+<!-- FOOTER-EMAIL:START -->
+                        <p class="small footer-text-muted"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:${email}" class="footer-text-muted">${email}</a></p>
+<!-- FOOTER-EMAIL:END -->
+                    </div>
                     <div class="footer-social">
 <!-- SOCIAL:START -->
 <a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}"><i class="${icon}"></i></a>
 <!-- SOCIAL:END -->
-</div>
+                    </div>
+                    <p class="small footer-text-muted footer-enquiry">Enquire directly via WhatsApp for availability and bookings.</p>
+                    <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Enquiry
+                    </a>
                 </div>
 
                 <div class="footer-column">
@@ -79,21 +146,6 @@
                     </ul>
                 </div>
 
-                <div class="footer-column" data-shared-contact="footer">
-<!-- CONTACT:START -->
-<h2 class="h5">Contact</h2>
-            <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
-            <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
-            </a>
-            <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="${phoneUrl}" class="footer-phone-link">${phone}</a></p>
-            <p class="small mt-1 mb-0 footer-text-muted">${hours}</p>
-            <p class="small mt-1 mb-0 footer-text-muted">${address}</p>
-<!-- FOOTER-EMAIL:START -->
-            <p class="small mt-1 mb-0"><a href="mailto:${email}" class="footer-text-muted"><i class="fas fa-envelope me-2"></i>${email}</a></p>
-<!-- FOOTER-EMAIL:END -->
-<!-- CONTACT:END -->
-</div>
             </div>
 
             <div class="footer-bottom-row">

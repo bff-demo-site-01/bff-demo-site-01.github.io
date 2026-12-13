@@ -184,6 +184,105 @@
 
     <main id="main-content" tabindex="-1">
 <section class="services-section py-5">
+    <style data-faq-accordion>
+        .faq-group {
+            margin-bottom: 2rem;
+        }
+
+        .faq-category {
+            margin: 0 0 0.875rem;
+            color: #800000;
+            font-size: 0.8125rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        [data-theme="dark"] .faq-category {
+            color: #F0B7B7;
+        }
+
+        .faq-category::after {
+            display: block;
+            width: 2rem;
+            height: 2px;
+            margin-top: 0.5rem;
+            background: #C5A059;
+            content: "";
+        }
+
+        .faq-card {
+            overflow: hidden;
+            border: 1px solid #E3DACB;
+            border-radius: var(--radius-md);
+            background: #FFFFFF;
+            color: #1A1A1A;
+        }
+
+        .faq-item {
+            border-inline-start: 2px solid transparent;
+        }
+
+        .faq-item + .faq-item {
+            border-top: 1px solid #E3DACB;
+        }
+
+        .faq-item[open] {
+            border-inline-start-color: #C5A059;
+            background: #FAF7F2;
+        }
+
+        .faq-summary {
+            display: grid;
+            grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .faq-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-summary:focus-visible {
+            outline: 2px solid #800000;
+            outline-offset: -3px;
+        }
+
+        .faq-item[open] > .faq-summary {
+            color: #800000;
+        }
+
+        .faq-number {
+            color: #7A6212;
+            font-size: 0.875rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .faq-chevron {
+            width: 0.5rem;
+            height: 0.5rem;
+            margin-inline-end: 0.25rem;
+            border: solid currentColor;
+            border-width: 0 2px 2px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+
+        .faq-item[open] .faq-chevron {
+            transform: translateY(2px) rotate(225deg);
+        }
+
+        .faq-answer {
+            margin: 0;
+            padding: 0 1rem 1rem 3.25rem;
+            color: #5A5A5A;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+    </style>
     <div class="container-max mx-auto px-responsive">
         <div class="text-center mb-5">
             <h1 class="section-title">Frequently Asked Questions</h1>
@@ -192,19 +291,101 @@
         <div class="row justify-content-center">
             <div class="col-12 col-lg-8">
                 <!-- FAQ:START -->
-<section class="mb-5" aria-labelledby="faq-group-0"><h2 class="h3 mb-4" id="faq-group-0">Delivery</h2>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Do you deliver, and how early should I inform you?</h3><p data-faq-answer>Yes. We deliver all over Tamil Nadu. Please inform us at least 2 days in advance.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Is the delivery charge included in the price?</h3><p data-faq-answer>Yes, delivery is included in the price.</p></div></section>
-<section class="mb-5" aria-labelledby="faq-group-1"><h2 class="h3 mb-4" id="faq-group-1">Rental and payment</h2>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>What is the rental period?</h3><p data-faq-answer>The rental period is up to 3 days.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>What happens if I return the items late?</h3><p data-faq-answer>A late return charge of 10% of the total charge applies.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Do I need to pay in advance?</h3><p data-faq-answer>Yes. For customers outside Trichy, full payment is made first and then we deliver. Within Trichy, half the payment is paid in advance and the rest at the time of delivery.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Can I cancel my booking? Will I get my advance back?</h3><p data-faq-answer>Yes, the advance amount is refunded on cancellation.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>What happens if an item is damaged?</h3><p data-faq-answer>Damage is decided on the spot.</p></div></section>
-<section class="mb-5" aria-labelledby="faq-group-2"><h2 class="h3 mb-4" id="faq-group-2">Events and decoration</h2>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Do you do customized event decoration arrangements?</h3><p data-faq-answer>Yes. We do customized events and decoration arrangements.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Can you handle all the arrangements for an event like a birthday party?</h3><p data-faq-answer>Yes. We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions.</p></div>
-<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>Will there be any discount?</h3><p data-faq-answer>Discounts depend on the products and the event. The amount is discussed with you and the discount is applied as required. Message us on WhatsApp to discuss.</p></div></section>
+<section class="faq-group" aria-labelledby="faq-group-0">
+    <h2 class="faq-category" id="faq-group-0">Delivery</h2>
+    <div class="faq-card">
+        <details class="faq-item" name="faq" data-faq-item open>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">01</span>
+                <span data-faq-question>Do you deliver, and how early should I inform you?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Yes. We deliver all over Tamil Nadu. Please inform us at least 2 days in advance.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">02</span>
+                <span data-faq-question>Is the delivery charge included in the price?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Yes, delivery is included in the price.</p>
+        </details>
+    </div>
+</section>
+<section class="faq-group" aria-labelledby="faq-group-1">
+    <h2 class="faq-category" id="faq-group-1">Rental and payment</h2>
+    <div class="faq-card">
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">03</span>
+                <span data-faq-question>What is the rental period?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>The rental period is up to 3 days.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">04</span>
+                <span data-faq-question>What happens if I return the items late?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>A late return charge of 10% of the total charge applies.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">05</span>
+                <span data-faq-question>Do I need to pay in advance?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Yes. For customers outside Trichy, full payment is made first and then we deliver. Within Trichy, half the payment is paid in advance and the rest at the time of delivery.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">06</span>
+                <span data-faq-question>Can I cancel my booking? Will I get my advance back?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Yes, the advance amount is refunded on cancellation.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">07</span>
+                <span data-faq-question>What happens if an item is damaged?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Damage is decided on the spot.</p>
+        </details>
+    </div>
+</section>
+<section class="faq-group" aria-labelledby="faq-group-2">
+    <h2 class="faq-category" id="faq-group-2">Events and decoration</h2>
+    <div class="faq-card">
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">08</span>
+                <span data-faq-question>Do you do customized event decoration arrangements?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Yes. We do customized events and decoration arrangements.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">09</span>
+                <span data-faq-question>Can you handle all the arrangements for an event like a birthday party?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Yes. We handle events such as birthday, naming ceremony, marriage, reception, retirement, puberty function, baby shower, get-together and reunions.</p>
+        </details>
+        <details class="faq-item" name="faq" data-faq-item>
+            <summary class="faq-summary">
+                <span class="faq-number" aria-hidden="true">10</span>
+                <span data-faq-question>Will there be any discount?</span>
+                <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer" data-faq-answer>Discounts depend on the products and the event. The amount is discussed with you and the discount is applied as required. Message us on WhatsApp to discuss.</p>
+        </details>
+    </div>
+</section>
 <!-- FAQ:END -->
                 <p>Message us on WhatsApp for prices and availability.</p>
                 <a data-faq-whatsapp href="https://wa.me/916384500051" class="btn btn-hero btn-hero-primary" target="_blank" rel="noopener noreferrer">Enquiry on WhatsApp</a>
@@ -219,6 +400,61 @@
 <!-- FOOTER:START -->
 <!-- Footer -->
     <footer>
+        <style data-footer-layout>
+            footer .footer-top-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            @media (min-width: 992px) {
+                footer .footer-top-row {
+                    grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            footer .footer-brand-column {
+                container-type: inline-size;
+                min-width: 0;
+            }
+
+            footer .footer-brand-column .footer-brand {
+                margin-bottom: 0.875rem;
+            }
+
+            footer .footer-brand-column .footer-description {
+                margin: 0 0 1rem;
+                font-size: min(0.875rem, 2.9cqi);
+            }
+
+            footer .footer-brand-contact {
+                display: grid;
+                gap: 0.35rem;
+            }
+
+            footer .footer-brand-contact p {
+                display: flex;
+                align-items: baseline;
+                gap: 0.5rem;
+                margin: 0;
+            }
+
+            footer .footer-brand-contact i {
+                flex: 0 0 1rem;
+                text-align: center;
+            }
+
+            footer .footer-brand-column .footer-text-muted {
+                color: var(--color-footer-text);
+                opacity: 0.85;
+            }
+
+            footer .footer-brand-column .footer-social {
+                margin: 1rem 0 1.25rem;
+            }
+
+            footer .footer-brand-column .footer-enquiry {
+                margin: 0 0 0.75rem;
+            }
+        </style>
         <style data-footer-brand-colors>
             footer .footer-top-row .footer-social a {
                 color: #FFFFFF;
@@ -256,7 +492,7 @@
         </style>
         <div class="container-max mx-auto px-responsive">
             <div class="footer-top-row">
-                <div class="col-span-1 md:col-span-1">
+                <div class="footer-brand-column">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
                             <picture><source type="image/webp" srcset="../assets/images/msr-tent-mart-logo-1.webp"><img src="../assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" class="footer-brand-logo" width="1044" height="509" loading="lazy" decoding="async" /></picture>
@@ -264,13 +500,22 @@
                         <div class="footer-brand-title">MSR TENT MART</div>
                     </div>
                     <p class="footer-description">Wedding and event decoration materials for rent, for sale and decoration.</p>
+                    <div class="footer-brand-contact" data-shared-contact="footer">
+                        <p class="small footer-text-muted"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>7/342 Ganesapuram, Trichy - 620014</span></p>
+                        <p class="small footer-text-muted"><i class="fas fa-phone-alt" aria-hidden="true"></i><a href="tel:+916384500051" class="footer-phone-link">6384500051</a></p>
+                        <p class="small footer-text-muted"><i class="fas fa-clock" aria-hidden="true"></i><span>Open: 9 AM - 8 PM (All days)</span></p>
+                    </div>
                     <div class="footer-social">
 <!-- SOCIAL:START -->
 <a href="https://www.instagram.com/msr.tentmart.decorations" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
 <a href="https://www.facebook.com/profile.php?id=61552281945753" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
 <a href="https://youtube.com/@msrtentmartdecorationmaterials" target="_blank" rel="noopener noreferrer" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
 <!-- SOCIAL:END -->
-</div>
+                    </div>
+                    <p class="small footer-text-muted footer-enquiry">Enquire directly via WhatsApp for availability and bookings.</p>
+                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Enquiry
+                    </a>
                 </div>
 
                 <div class="footer-column">
@@ -300,18 +545,6 @@
                     </ul>
                 </div>
 
-                <div class="footer-column" data-shared-contact="footer">
-<!-- CONTACT:START -->
-<h2 class="h5">Contact</h2>
-            <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
-            <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
-            </a>
-            <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+916384500051" class="footer-phone-link">6384500051</a></p>
-            <p class="small mt-1 mb-0 footer-text-muted">Open: 9 AM - 8 PM (All days)</p>
-            <p class="small mt-1 mb-0 footer-text-muted">7/342 Ganesapuram, Trichy - 620014</p>
-<!-- CONTACT:END -->
-</div>
             </div>
 
             <div class="footer-bottom-row">

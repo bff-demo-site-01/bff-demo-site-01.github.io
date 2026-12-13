@@ -334,6 +334,29 @@ function metadata(page, category) {
     ${schemas(url, title, description, category, file)}`;
 }
 
+function renderFaq(template) {
+    const groupTemplate = /<template data-faq-group>\n([\s\S]*?)\n<\/template>/.exec(template)?.[1];
+    const itemTemplate = /<template data-faq-item-template>\n([\s\S]*?)\n<\/template>/.exec(template)?.[1];
+    if (!groupTemplate || !itemTemplate) throw new Error('The FAQ group or item template is missing');
+    const expand = (markup, values) => markup.replace(/\$\{(\w+)\}/g, (_, key) => {
+        if (!Object.hasOwn(values, key)) throw new Error(`Unknown FAQ field ${key}`);
+        return values[key];
+    });
+
+    let number = 0;
+    const groups = [...new Set(faq.map(item => item.group))];
+    const accordion = groups.map((group, index) => {
+        const items = faq.filter(item => item.group === group).map(({ question, answer }) => expand(itemTemplate, {
+            number: String(++number).padStart(2, '0'),
+            open: number === 1 ? ' open' : '',
+            question: esc(question),
+            answer: esc(answer)
+        })).join('\n');
+        return expand(groupTemplate, { id: `faq-group-${index}`, group: esc(group), items });
+    }).join('\n');
+    return block(template, 'FAQ', accordion);
+}
+
 const renderedPages = new Map();
 for (const [file, route, title, description] of pages) {
     context.window.location = { pathname: route, href: absolute(route) };
@@ -345,11 +368,8 @@ for (const [file, route, title, description] of pages) {
     if (file === 'products/index.html') html = html.replace('<!-- COLOUR-FILTER -->', renderColourFilter());
     if (html.includes(ctaMarker)) html = html.replace(ctaMarker, () => renderWhatsAppCta(file));
     if (html.includes('<!-- WHATSAPP-CTA:')) throw new Error(`${file}: unfilled WhatsApp CTA include marker`);
-    if (file === 'faq/index.html') html = fill(html, /<main\b[^>]*>/, read('assets/templates/faq-content.html'));
     if (file === 'faq/index.html') {
-        fs.mkdirSync(path.join(root, 'faq'), { recursive: true });
-        const groups = [...new Set(faq.map(item => item.group))];
-        html = block(html, 'FAQ', groups.map((group, i) => `<section class="mb-5" aria-labelledby="faq-group-${i}"><h2 class="h3 mb-4" id="faq-group-${i}">${esc(group)}</h2>\n${faq.filter(item => item.group === group).map(({ question, answer }) => `<div class="mb-4" data-faq-item><h3 class="h5" data-faq-question>${esc(question)}</h3><p data-faq-answer>${esc(answer)}</p></div>`).join('\n')}</section>`).join('\n'));
+        html = fill(html, /<main\b[^>]*>/, renderFaq(read('assets/templates/faq-content.html')));
         html = html.replace('data-faq-whatsapp', `data-faq-whatsapp href="https://wa.me/${config.WHATSAPP_NUMBER}"`);
     }
     originalPages.set(file, fs.existsSync(path.join(root, file)) ? read(file) : html);
