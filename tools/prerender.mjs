@@ -65,7 +65,7 @@ for (const [file, variant] of Object.entries(cta.variants)) {
 function renderWhatsAppCta(file) {
     const values = Object.fromEntries(ctaFields.map(field => [field, esc(cta.variants[file]?.[field] ?? cta.default[field])]));
     values.whatsapp_number = ctaNumber[0];
-    values.display_number = `+${ctaNumber.slice(1).join('&nbsp;')}`;
+    values.display_number = ctaNumber.slice(2).join('');
     let rendered = ctaTemplate.replace(/\$\{([^}]*)\}/g, (_, key) => {
         if (!Object.hasOwn(values, key)) throw new Error(`${file}: unknown WhatsApp CTA placeholder ${key}`);
         return values[key];
@@ -137,8 +137,9 @@ for (const product of data.products) {
     if (productsById.has(product.id)) throw new Error(`products.json: duplicate product id ${product.id}`);
     if (!categoriesById.has(product.categoryId)) throw new Error(`products.json: unknown category ${product.categoryId} for ${product.id}`);
     if (!/^\d+$/.test(product.whatsappNumber)) throw new Error(`products.json: invalid WhatsApp number for ${product.id}`);
-    if (!manifest.images[productAsset(product)]?.webp || !fs.existsSync(path.join(root, productAsset(product)))) {
-        throw new Error(`products.json: missing catalogue image or WebP manifest entry for ${product.id}`);
+    const imageEntry = manifest.images[productAsset(product)];
+    if (!imageEntry?.width || !imageEntry.height || !fs.existsSync(path.join(root, productAsset(product)))) {
+        throw new Error(`products.json: missing catalogue image or dimensions for ${product.id}`);
     }
     productsById.set(product.id, product);
 }
@@ -188,12 +189,15 @@ for (const category of data.categories) {
 
 function renderProductMedia(product, base, eager) {
     const entry = manifest.images[productAsset(product)];
-    const webpSrc = base + entry.webp;
     const originalSrc = base + productAsset(product);
     const groupStyle = product.badge ? ' style="opacity: 0.9;"' : '';
     const img = `alt="${esc(product.altText)}"${eager ? '' : ' loading="lazy"'} decoding="async"${groupStyle} onerror="handleProductImageError(this, '${esc(product.code)}')" width="${entry.width}" height="${entry.height}">`;
+    const webpSrc = entry.webp ? base + entry.webp : '';
     let picture;
-    if (entry.responsive?.length) {
+    if (!entry.webp) {
+        const posterClass = product.badge ? '' : ' class="product-poster-image"';
+        picture = `<img${posterClass} src="${esc(originalSrc)}" ${img}`;
+    } else if (entry.responsive?.length) {
         const sizes = '(max-width: 575px) 100vw, (max-width: 991px) 50vw, (max-width: 1199px) 33vw, 25vw';
         const webp = entry.responsive.map(r => `${base}${r.webp} ${r.width}w`).concat(`${webpSrc} ${entry.width}w`).join(', ');
         const original = entry.responsive.filter(r => r.jpg).map(r => `${base}${r.jpg} ${r.width}w`).concat(`${originalSrc} ${entry.width}w`).join(', ');
@@ -264,6 +268,7 @@ function schemas(url, title, description, category, file) {
     }
     if (file === 'index.html') {
         graph.push({ '@type': ['Organization', 'LocalBusiness'], '@id': absolute('/#business'), name: config.BUSINESS_NAME, url: absolute('/'), logo: absolute(config.LOGO), description: config.INTRO, telephone: config.WHATSAPP_DISPLAY, areaServed: [{ '@type': 'City', name: 'Trichy' }, { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }], sameAs: Object.values(config.SOCIAL), knowsAbout: config.PRODUCT_TYPES,
+            address: { '@type': 'PostalAddress', ...config.ADDRESS },
             openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', ...config.OPENING_HOURS }] });
         graph.push({ '@type': 'WebSite', '@id': absolute('/#website'), name: config.BUSINESS_NAME, url: absolute('/') });
     } else if (category || file === 'products/index.html' || file === 'categories/index.html') {
@@ -343,7 +348,7 @@ for (const [file, route, title, description] of pages) {
     html = html.replace(/<a\b[^>]*data-instagram-photos[^>]*>/g, `<a data-instagram-photos href="${esc(config.SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" class="gallery-view-all">`);
     if (file === 'contact/index.html') html = fill(html, /<div class="footer-social[^\"]*"[^>]*>/, marker('SOCIAL', socials()));
     if (file === 'index.html' || file === 'contact/index.html') {
-        html = fill(html, /<div[^>]*data-shared-contact="main"[^>]*>/, marker('MAIN-CONTACT', context.getSharedContactBlockHtml({ showHours: true })));
+        html = fill(html, /<div[^>]*data-shared-contact="main"[^>]*>/, marker('MAIN-CONTACT', context.getSharedContactBlockHtml({ showHours: true, showAddress: true })));
     }
 
     if (file === 'index.html') {

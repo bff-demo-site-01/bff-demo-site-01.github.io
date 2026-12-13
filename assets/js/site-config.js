@@ -5,8 +5,21 @@ globalThis.MSR_SITE_CONFIG = Object.freeze({
     SHORT_NAME: 'MSR Tent Mart',
     WHATSAPP_NUMBER: '916384500051',
     get WHATSAPP_DISPLAY() {
-        const n = this.WHATSAPP_NUMBER;
-        return `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}`;
+        return this.WHATSAPP_NUMBER.slice(2);
+    },
+    ADDRESS: Object.freeze({
+        streetAddress: '7/342 Ganesapuram',
+        addressLocality: 'Trichy',
+        postalCode: '620014',
+        addressRegion: 'Tamil Nadu',
+        addressCountry: 'IN'
+    }),
+    get ADDRESS_DISPLAY() {
+        const { streetAddress, addressLocality, postalCode } = this.ADDRESS;
+        return `${streetAddress}, ${addressLocality} - ${postalCode}`;
+    },
+    get DIRECTIONS_URL() {
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(this.ADDRESS_DISPLAY + ', ' + this.ADDRESS.addressRegion + ', India')}`;
     },
     BUSINESS_EMAIL: '',
     OPENING_HOURS: Object.freeze({

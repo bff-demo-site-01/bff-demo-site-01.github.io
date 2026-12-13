@@ -553,6 +553,8 @@ function getSharedContactBlockHtml(options = {}) {
     };
     const days = dayOfWeek.length === 7 ? 'All days' : dayOfWeek.join(', ');
     const hours = escapeHtml(`Open: ${formatTime(opens)} - ${formatTime(closes)} (${days})`);
+    const address = escapeHtml(SITE_CONFIG.ADDRESS_DISPLAY);
+    const directions = `<a href="${escapeHtml(SITE_CONFIG.DIRECTIONS_URL)}" target="_blank" rel="noopener noreferrer">Get directions</a>`;
 
     if (isFooter) {
         return `
@@ -563,6 +565,7 @@ function getSharedContactBlockHtml(options = {}) {
             </a>
             <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a></p>
             <p class="small mt-1 mb-0 footer-text-muted">${hours}</p>
+            <p class="small mt-1 mb-0 footer-text-muted">${address}</p>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `<p class="small mt-1 mb-0"><a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="footer-text-muted"><i class="fas fa-envelope me-2"></i>${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a></p>` : ''}
         `;
     }
@@ -585,12 +588,13 @@ function getSharedContactBlockHtml(options = {}) {
                 <span><i class="fab fa-whatsapp me-1 text-success"></i> ${escapeHtml(cta?.directLabel ?? 'Direct WhatsApp:')}</span>
                 <span class="d-inline-flex align-items-center gap-2">
                     <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">${escapeHtml(cta?.display ?? SITE_CONFIG.WHATSAPP_DISPLAY).replace(/\s/g, '&nbsp;')}</a>
-                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy phone number" data-phone="+${escapeHtml(String(cta?.number ?? SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" onclick="copyContactPhone(this)">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy phone number" data-phone="${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}" onclick="copyContactPhone(this)">
                         <i class="far fa-copy" aria-hidden="true"></i>
                         <span class="copy-btn-text">Copy</span>
                     </button>
                 </span>
             </div>${options.showHours ? `\n            <p class="small mt-2 mb-0" data-opening-hours>${hours}</p>` : ''}
+            ${options.showAddress ? `<p class="mt-3 mb-0" data-shop-address>${address}<br>${directions}</p>` : ''}
             <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
             ${SITE_CONFIG.BUSINESS_EMAIL ? `
             <p class="mt-3 mb-0">
@@ -623,13 +627,14 @@ function renderSharedContactBlocks() {
             };
         }
         const showHours = Boolean(card?.querySelector('[data-opening-hours]'));
-        el.innerHTML = getSharedContactBlockHtml({ variant, cta, showHours });
+        const showAddress = Boolean(card?.querySelector('[data-shop-address]'));
+        el.innerHTML = getSharedContactBlockHtml({ variant, cta, showHours, showAddress });
     });
 }
 
 function copyContactPhone(btn) {
     if (!btn) return;
-    const phoneToCopy = btn.getAttribute('data-phone') || '+916384500051';
+    const phoneToCopy = btn.getAttribute('data-phone') || SITE_CONFIG.WHATSAPP_DISPLAY;
     const originalHtml = btn.innerHTML;
     const originalLabel = btn.getAttribute('aria-label') || 'Copy phone number';
     const srLive = btn.closest('.shared-contact-card')?.querySelector('.copy-status-sr');

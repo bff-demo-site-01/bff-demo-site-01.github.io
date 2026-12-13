@@ -1401,6 +1401,18 @@
       "originalBytes": 23160,
       "webp": "assets/images/products/sofa/sofa-23.webp",
       "webpBytes": 10596
+    },
+    "public/images/gallery/msr-big-mums.jpg": {
+      "width": 1024,
+      "height": 1280
+    },
+    "public/images/gallery/msr-carnation.jpg": {
+      "width": 1024,
+      "height": 1280
+    },
+    "assets/images/products/mums/mums-group-reference.jpg": {
+      "width": 880,
+      "height": 880
     }
   },
   "skipped": [

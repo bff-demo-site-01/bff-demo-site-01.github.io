@@ -190,6 +190,14 @@
     transform: scale(1.05);
 }
 
+.product-img-wrap img.product-poster-image {
+    object-fit: scale-down;
+}
+
+.product-card:hover .product-img-wrap img.product-poster-image.img-loaded {
+    transform: none;
+}
+
 .product-code-badge {
     position: absolute;
     top: 0.75rem;

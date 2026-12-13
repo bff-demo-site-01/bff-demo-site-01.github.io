@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "2.0.0",
-    "lastUpdated": "2026-11-04",
-    "productCount": 77,
+    "lastUpdated": "2026-12-13",
+    "productCount": 79,
     "categoryCount": 7,
     "pdfSource": "Product List-Code - v001.pdf"
   },
@@ -139,10 +139,10 @@
       "description": "Mums collection for wedding and event decoration. Ask on WhatsApp for prices and availability.",
       "icon": "fas fa-spa",
       "pageUrl": "categories/mums/",
-      "heroImage": "assets/images/products/mums/mums-group.jpg",
-      "groupImage": "assets/images/products/mums/mums-group.jpg",
+      "heroImage": "assets/images/products/mums/mums-group-reference.jpg",
+      "groupImage": "assets/images/products/mums/mums-group-reference.jpg",
       "hasGroupReferenceOnly": true,
-      "productCount": 7,
+      "productCount": 8,
       "productIds": [
         "mums-mm-ph-001",
         "mums-mm-pk-002",
@@ -150,7 +150,8 @@
         "mums-mm-yw-004",
         "mums-mm-mn-005",
         "mums-mm-lr-006",
-        "mums-mm-rd-007"
+        "mums-mm-rd-007",
+        "mums-big-mums"
       ]
     },
     {
@@ -163,13 +164,14 @@
       "heroImage": "assets/images/products/carnation/carnation-group.jpg",
       "groupImage": "assets/images/products/carnation/carnation-group.jpg",
       "hasGroupReferenceOnly": true,
-      "productCount": 5,
+      "productCount": 6,
       "productIds": [
         "carnation-mc-pk-001",
         "carnation-mc-yw-002",
         "carnation-mc-lr-003",
         "carnation-mc-we-004",
-        "carnation-mc-rd-005"
+        "carnation-mc-rd-005",
+        "carnation-poster"
       ]
     }
   ],
@@ -961,7 +963,7 @@
       "categoryId": "mums",
       "description": "Peach mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Peach\n• Product Code: MM_PH_001\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-ph-001\n\nPlease share price, availability, and rental details. Thank you!",
@@ -974,7 +976,7 @@
       "categoryId": "mums",
       "description": "Pink mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Pink\n• Product Code: MM_PK_002\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-pk-002\n\nPlease share price, availability, and rental details. Thank you!",
@@ -987,7 +989,7 @@
       "categoryId": "mums",
       "description": "White mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums White\n• Product Code: MM_WE_003\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-we-003\n\nPlease share price, availability, and rental details. Thank you!",
@@ -1000,7 +1002,7 @@
       "categoryId": "mums",
       "description": "Yellow mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Yellow\n• Product Code: MM_YW_004\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-yw-004\n\nPlease share price, availability, and rental details. Thank you!",
@@ -1013,7 +1015,7 @@
       "categoryId": "mums",
       "description": "Maroon mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Maroon\n• Product Code: MM_MN_005\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-mn-005\n\nPlease share price, availability, and rental details. Thank you!",
@@ -1026,7 +1028,7 @@
       "categoryId": "mums",
       "description": "Lavender mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Lavender\n• Product Code: MM_LR_006\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-lr-006\n\nPlease share price, availability, and rental details. Thank you!",
@@ -1039,11 +1041,23 @@
       "categoryId": "mums",
       "description": "Red mums for weddings and events.",
       "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group.jpg",
+      "image": "../assets/images/products/mums/mums-group-reference.jpg",
       "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Red\n• Product Code: MM_RD_007\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-rd-007\n\nPlease share price, availability, and rental details. Thank you!",
       "badge": "Group Swatch"
+    },
+    {
+      "id": "mums-big-mums",
+      "code": "MM_BIG_MUMS",
+      "name": "Big Mums",
+      "categoryId": "mums",
+      "description": "Big mums for weddings and events.",
+      "price": "Price on Request",
+      "image": "../public/images/gallery/msr-big-mums.jpg",
+      "altText": "MSR Big Mums flower decoration, Trichy (பிக் மம்ஸ்)",
+      "whatsappNumber": "916384500051",
+      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Big Mums\n• Product Code: MM_BIG_MUMS\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-big-mums\n\nPlease share price, availability, and rental details. Thank you!"
     },
     {
       "id": "carnation-mc-pk-001",
@@ -1109,6 +1123,18 @@
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation Red\n• Product Code: MC_RD_005\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-mc-rd-005\n\nPlease share price, availability, and rental details. Thank you!",
       "badge": "Group Swatch"
+    },
+    {
+      "id": "carnation-poster",
+      "code": "MC_CARNATION",
+      "name": "Carnation",
+      "categoryId": "carnation",
+      "description": "Carnations for weddings and events.",
+      "price": "Price on Request",
+      "image": "../public/images/gallery/msr-carnation.jpg",
+      "altText": "MSR Carnation flower decoration, Trichy (கார்னேஷன்)",
+      "whatsappNumber": "916384500051",
+      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation\n• Product Code: MC_CARNATION\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-poster\n\nPlease share price, availability, and rental details. Thank you!"
     }
   ]
 }
