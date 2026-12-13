@@ -398,7 +398,7 @@ for (const [file, route, title, description] of pages) {
         'assets/images/products/sofa/sofa-01.jpeg': 'White sofas arranged in rows inside an event hall',
         'assets/images/products/mate/mate-02.jpeg': 'Cyan and white repeating pattern on a mate roll',
         'assets/images/products/mate/mate-07.jpeg': 'Coffee-coloured mate roll with a repeating outlined pattern',
-        'assets/images/products/mums-peach-mm-ph-001.jpg': 'Mums collection reference poster showing multiple flower colours',
+        'assets/images/products/mums/mums-group-reference.jpg': 'Mums collection reference poster showing multiple flower colours',
         'assets/images/products/carnation/carnation-group.jpg': 'Carnation collection reference poster showing multiple flower colours'
     };
     html = html.replace(/<img\b[^>]*>/g, tag => {
