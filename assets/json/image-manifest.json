@@ -79,96 +79,6 @@
         }
       ]
     },
-    "assets/images/gallery/msr-tent-mart_big-mums.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_big-mums.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 339894,
-      "webp": "assets/images/gallery/msr-tent-mart_big-mums.webp",
-      "webpBytes": 184658
-    },
-    "assets/images/gallery/msr-tent-mart_carnation.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_carnation.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 225270,
-      "webp": "assets/images/gallery/msr-tent-mart_carnation.webp",
-      "webpBytes": 92752
-    },
-    "assets/images/gallery/msr-tent-mart_floral-foam.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_floral-foam.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 215649,
-      "webp": "assets/images/gallery/msr-tent-mart_floral-foam.webp",
-      "webpBytes": 88544
-    },
-    "assets/images/gallery/msr-tent-mart_mate-2.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_mate-2.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 280720,
-      "webp": "assets/images/gallery/msr-tent-mart_mate-2.webp",
-      "webpBytes": 129018
-    },
-    "assets/images/gallery/msr-tent-mart_mate-pink.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_mate-pink.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 304884,
-      "webp": "assets/images/gallery/msr-tent-mart_mate-pink.webp",
-      "webpBytes": 148330
-    },
-    "assets/images/gallery/msr-tent-mart_mate.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_mate.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 277700,
-      "webp": "assets/images/gallery/msr-tent-mart_mate.webp",
-      "webpBytes": 120908
-    },
-    "assets/images/gallery/msr-tent-mart_runner-mixed-colors-2.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_runner-mixed-colors-2.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 237093,
-      "webp": "assets/images/gallery/msr-tent-mart_runner-mixed-colors-2.webp",
-      "webpBytes": 111008
-    },
-    "assets/images/gallery/msr-tent-mart_runner-mixed-colors.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_runner-mixed-colors.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 238849,
-      "webp": "assets/images/gallery/msr-tent-mart_runner-mixed-colors.webp",
-      "webpBytes": 113176
-    },
-    "assets/images/gallery/msr-tent-mart_runner-pink.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_runner-pink.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 203163,
-      "webp": "assets/images/gallery/msr-tent-mart_runner-pink.webp",
-      "webpBytes": 91944
-    },
-    "assets/images/gallery/msr-tent-mart_runner-white-maroon.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_runner-white-maroon.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 215727,
-      "webp": "assets/images/gallery/msr-tent-mart_runner-white-maroon.webp",
-      "webpBytes": 98896
-    },
     "assets/images/gallery/msr-tent-mart_runner-white-pink-2.jpeg": {
       "original": "assets/images/gallery/msr-tent-mart_runner-white-pink-2.jpeg",
       "format": "JPEG",
@@ -176,51 +86,6 @@
       "height": 1600,
       "originalBytes": 339707,
       "webp": null
-    },
-    "assets/images/gallery/msr-tent-mart_runner-white-yellow.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_runner-white-yellow.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 251700,
-      "webp": "assets/images/gallery/msr-tent-mart_runner-white-yellow.webp",
-      "webpBytes": 117006
-    },
-    "assets/images/gallery/msr-tent-mart_runner-white.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_runner-white.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 229550,
-      "webp": "assets/images/gallery/msr-tent-mart_runner-white.webp",
-      "webpBytes": 108774
-    },
-    "assets/images/gallery/msr-tent-mart_sofa.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_sofa.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 199193,
-      "webp": "assets/images/gallery/msr-tent-mart_sofa.webp",
-      "webpBytes": 84556
-    },
-    "assets/images/gallery/msr-tent-mart_table-color-cloths.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_table-color-cloths.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 223855,
-      "webp": "assets/images/gallery/msr-tent-mart_table-color-cloths.webp",
-      "webpBytes": 90230
-    },
-    "assets/images/gallery/msr-tent-mart_top-color-cloths.jpeg": {
-      "original": "assets/images/gallery/msr-tent-mart_top-color-cloths.jpeg",
-      "format": "JPEG",
-      "width": 1080,
-      "height": 1080,
-      "originalBytes": 359085,
-      "webp": "assets/images/gallery/msr-tent-mart_top-color-cloths.webp",
-      "webpBytes": 178572
     },
     "assets/images/products/bouquet-white-mf-bw-017.jpg": {
       "original": "assets/images/products/bouquet-white-mf-bw-017.jpg",
@@ -284,42 +149,6 @@
       "originalBytes": 125561,
       "webp": "assets/images/products/bouquet/mf-bwr-019.webp",
       "webpBytes": 78258
-    },
-    "assets/images/products/carnation-pink-mc-pk-001.jpg": {
-      "original": "assets/images/products/carnation-pink-mc-pk-001.jpg",
-      "format": "JPEG",
-      "width": 1000,
-      "height": 1000,
-      "originalBytes": 140452,
-      "webp": "assets/images/products/carnation-pink-mc-pk-001.webp",
-      "webpBytes": 80110
-    },
-    "assets/images/products/carnation/carnation-group.jpg": {
-      "original": "assets/images/products/carnation/carnation-group.jpg",
-      "format": "JPEG",
-      "width": 1000,
-      "height": 1000,
-      "originalBytes": 140737,
-      "webp": "assets/images/products/carnation/carnation-group.webp",
-      "webpBytes": 80044,
-      "responsive": [
-        {
-          "width": 480,
-          "height": 480,
-          "webp": "assets/images/products/carnation/carnation-group-480w.webp",
-          "webpBytes": 26646,
-          "jpg": "assets/images/products/carnation/carnation-group-480w.jpg",
-          "jpgBytes": 38640
-        },
-        {
-          "width": 768,
-          "height": 768,
-          "webp": "assets/images/products/carnation/carnation-group-768w.webp",
-          "webpBytes": 49950,
-          "jpg": "assets/images/products/carnation/carnation-group-768w.jpg",
-          "jpgBytes": 79492
-        }
-      ]
     },
     "assets/images/products/flower-pink-rose-mf-pr-001.jpg": {
       "original": "assets/images/products/flower-pink-rose-mf-pr-001.jpg",
@@ -833,42 +662,6 @@
       "originalBytes": 251222,
       "webp": "assets/images/products/mate/mm-rw-003.webp",
       "webpBytes": 212270
-    },
-    "assets/images/products/mums-peach-mm-ph-001.jpg": {
-      "original": "assets/images/products/mums-peach-mm-ph-001.jpg",
-      "format": "JPEG",
-      "width": 1000,
-      "height": 1000,
-      "originalBytes": 217976,
-      "webp": "assets/images/products/mums-peach-mm-ph-001.webp",
-      "webpBytes": 156534
-    },
-    "assets/images/products/mums/mums-group.jpg": {
-      "original": "assets/images/products/mums/mums-group.jpg",
-      "format": "JPEG",
-      "width": 1000,
-      "height": 1000,
-      "originalBytes": 218196,
-      "webp": "assets/images/products/mums/mums-group.webp",
-      "webpBytes": 157186,
-      "responsive": [
-        {
-          "width": 480,
-          "height": 480,
-          "webp": "assets/images/products/mums/mums-group-480w.webp",
-          "webpBytes": 39906,
-          "jpg": "assets/images/products/mums/mums-group-480w.jpg",
-          "jpgBytes": 51008
-        },
-        {
-          "width": 768,
-          "height": 768,
-          "webp": "assets/images/products/mums/mums-group-768w.webp",
-          "webpBytes": 90246,
-          "jpg": "assets/images/products/mums/mums-group-768w.jpg",
-          "jpgBytes": 116978
-        }
-      ]
     },
     "assets/images/products/screen-white-ms-w-001.jpg": {
       "original": "assets/images/products/screen-white-ms-w-001.jpg",
