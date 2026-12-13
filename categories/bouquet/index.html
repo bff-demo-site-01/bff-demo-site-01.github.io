@@ -405,6 +405,40 @@ Bouquet Collection (4 Items)
 <!-- FOOTER:START -->
 <!-- Footer -->
     <footer>
+        <style data-footer-brand-colors>
+            footer .footer-top-row .footer-social a {
+                color: #FFFFFF;
+                transition: transform var(--transition-fast);
+            }
+
+            footer .footer-top-row .footer-social a[aria-label="Facebook"] {
+                background: #1877F2;
+            }
+
+            footer .footer-top-row .footer-social a[aria-label="Instagram"] {
+                background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+            }
+
+            footer .footer-top-row .footer-social a[aria-label="YouTube" i] {
+                background: #FF0000;
+            }
+
+            footer .footer-top-row .footer-social a:hover {
+                transform: translateY(-2px);
+            }
+
+            footer .footer-whatsapp-btn,
+            footer .footer-whatsapp-btn:hover {
+                background-color: #25D366 !important;
+                color: #102118 !important;
+                transition: transform var(--transition-fast);
+            }
+
+            footer .footer-top-row .footer-social a[aria-label="Instagram"] i,
+            footer .footer-whatsapp-btn i {
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+            }
+        </style>
         <div class="container-max mx-auto px-responsive">
             <div class="footer-top-row">
                 <div class="col-span-1 md:col-span-1">

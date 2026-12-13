@@ -108,18 +108,41 @@ function block(html, name, content) {
 function socials() {
     return Object.entries(config.SOCIAL).filter(([, url]) => url).map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${name[0].toUpperCase() + name.slice(1)}"><i class="fab fa-${name === 'facebook' ? 'facebook-f' : name}"></i></a>`).join('\n');
 }
-function shared(html) {
-    html = html.replace(/<p class="footer-description">[\s\S]*?<\/p>/g, `<p class="footer-description">${esc(config.SUMMARY)}</p>`);
-    if (html.includes('class="footer-social"')) html = fill(html, /<div class="footer-social"[^>]*>/, marker('SOCIAL', socials()));
-    if (html.includes('data-shared-contact="footer"')) html = fill(html, /<div[^>]*data-shared-contact="footer"[^>]*>/, marker('CONTACT', context.getSharedContactBlockHtml({ variant: 'footer' })));
-    html = html.replace(/(<div class="footer-bottom-row">\s*<p>)[\s\S]*?(<\/p>)/, `$1&copy; ${new Date().getUTCFullYear()} ${esc(config.BUSINESS_NAME)}$2`);
-    html = html.replace(/(<img\b[^>]*src="[^\"]*logo[^\"]*"[^>]*alt=")[^"]*(")/g, `$1${esc(config.BUSINESS_NAME)} logo$2`);
-    return html;
+function fillFooterFields(template, values) {
+    return template.replace(/\$\{(\w+)\}/g, (_, key) => {
+        if (!Object.hasOwn(values, key)) throw new Error(`Unknown footer field ${key}`);
+        return esc(values[key]);
+    });
 }
 
-// Keep public partials useful for pages created from the page template too.
-const header = shared(read('layout/header.html'));
-const footer = secureCdnTags(shared(read('layout/footer.html')));
+function renderFooter(template) {
+    const socialLink = /<!-- SOCIAL:START -->\n([\s\S]*?)\n<!-- SOCIAL:END -->/.exec(template)?.[1];
+    if (!socialLink) throw new Error('The footer social link template is missing');
+    const socialLinks = Object.entries(config.SOCIAL).filter(([, url]) => url).map(([name, url]) => {
+        const label = name[0].toUpperCase() + name.slice(1);
+        const iconName = name === 'facebook' ? 'facebook-f' : name;
+        return fillFooterFields(socialLink, { url, label, icon: `fab fa-${iconName}` });
+    }).join('\n');
+
+    const html = block(template, 'SOCIAL', socialLinks)
+        .replace(/\n<!-- FOOTER-EMAIL:START -->\n([\s\S]*?)\n<!-- FOOTER-EMAIL:END -->/,
+            (_, emailRow) => config.BUSINESS_EMAIL ? '\n' + emailRow : '');
+    return fillFooterFields(html, {
+        businessName: config.BUSINESS_NAME,
+        year: new Date().getUTCFullYear(),
+        summary: config.SUMMARY,
+        whatsappUrl: context.getDefaultWhatsAppUrl(),
+        phoneUrl: `tel:+${String(config.WHATSAPP_NUMBER).replace(/\D/g, '')}`,
+        phone: config.WHATSAPP_DISPLAY,
+        hours: context.getOpeningHoursText(),
+        address: config.ADDRESS_DISPLAY,
+        email: config.BUSINESS_EMAIL
+    });
+}
+
+const header = read('layout/header.html').replace(/(<img\b[^>]*src="[^"]*logo[^"]*"[^>]*alt=")[^"]*(")/g,
+    `$1${esc(config.BUSINESS_NAME)} logo$2`);
+const footer = secureCdnTags(renderFooter(read('assets/templates/partials/footer.html')));
 
 const pages = pageConfig.pages.map(page => [page.file, page.canonicalPath, page.title, page.description]);
 const errorPage = '404/index.html';
@@ -429,7 +452,7 @@ for (const [file, route, title, description] of pages) {
 }
 // Finish rendering and validation before replacing any published page.
 write('layout/header.html', header);
-write('layout/footer.html', footer);
+write('layout/footer.html', '<!-- Generated from assets/templates/partials/footer.html by tools/prerender.mjs. -->\n' + footer);
 write('assets/templates/page-template.html', secureCdnTags(skipLink(read('assets/templates/page-template.html'))));
 for (const [file, html] of renderedPages) {
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });

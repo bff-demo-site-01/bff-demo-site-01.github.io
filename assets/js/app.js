@@ -542,33 +542,27 @@ async function initCategoriesPage() {
 // ==========================================
 // 8B. SHARED CONTACT BLOCK & SOCIAL RENDERER
 // ==========================================
-function getSharedContactBlockHtml(options = {}) {
-    const isFooter = options.variant === 'footer';
-    const cta = options.cta;
-    const waUrl = cta ? escapeHtml(cta.href) : `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello ${SITE_CONFIG.SHORT_NAME}, I would like to make an enquiry about your event decoration materials.`)}`;
+function getDefaultWhatsAppUrl() {
+    const message = `Hello ${SITE_CONFIG.SHORT_NAME}, I would like to make an enquiry about your event decoration materials.`;
+    return `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function getOpeningHoursText() {
     const { dayOfWeek, opens, closes } = SITE_CONFIG.OPENING_HOURS;
     const formatTime = time => {
         const [hour, minutes] = time.split(':');
         return `${Number(hour) % 12 || 12}${minutes === '00' ? '' : ':' + minutes} ${Number(hour) < 12 ? 'AM' : 'PM'}`;
     };
     const days = dayOfWeek.length === 7 ? 'All days' : dayOfWeek.join(', ');
-    const hours = escapeHtml(`Open: ${formatTime(opens)} - ${formatTime(closes)} (${days})`);
+    return `Open: ${formatTime(opens)} - ${formatTime(closes)} (${days})`;
+}
+
+function getSharedContactBlockHtml(options = {}) {
+    const cta = options.cta;
+    const waUrl = escapeHtml(cta ? cta.href : getDefaultWhatsAppUrl());
+    const hours = escapeHtml(getOpeningHoursText());
     const address = escapeHtml(SITE_CONFIG.ADDRESS_DISPLAY);
     const directions = `<a href="${escapeHtml(SITE_CONFIG.DIRECTIONS_URL)}" target="_blank" rel="noopener noreferrer">Get directions</a>`;
-
-    if (isFooter) {
-        return `
-            <h2 class="h5">Contact</h2>
-            <p class="small footer-text-muted mb-3">Enquire directly via WhatsApp for availability and bookings.</p>
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm footer-whatsapp-btn mb-2 w-100 d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="fab fa-whatsapp"></i> WhatsApp Enquiry
-            </a>
-            <p class="small mb-0 footer-text-muted"><i class="fas fa-phone-alt me-2"></i><a href="tel:+${escapeHtml(String(SITE_CONFIG.WHATSAPP_NUMBER).replace(/\D/g, ''))}" class="footer-phone-link">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a></p>
-            <p class="small mt-1 mb-0 footer-text-muted">${hours}</p>
-            <p class="small mt-1 mb-0 footer-text-muted">${address}</p>
-            ${SITE_CONFIG.BUSINESS_EMAIL ? `<p class="small mt-1 mb-0"><a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="footer-text-muted"><i class="fas fa-envelope me-2"></i>${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a></p>` : ''}
-        `;
-    }
 
     return `
         <div class="shared-contact-card p-4 p-md-5 rounded-4 shadow-sm border text-center">
@@ -606,11 +600,10 @@ function getSharedContactBlockHtml(options = {}) {
 }
 
 function renderSharedContactBlocks() {
-    document.querySelectorAll('[data-shared-contact]').forEach(el => {
-        const variant = el.getAttribute('data-shared-contact');
+    document.querySelectorAll('[data-shared-contact="main"]').forEach(el => {
         // The plain static card already contains the configured CTA. Preserve its text
         // and number when the existing copy controls are added.
-        const card = variant === 'main' ? el.querySelector('.shared-contact-card') : null;
+        const card = el.querySelector('.shared-contact-card');
         const button = card?.querySelector('.btn-hero-primary');
         const href = button?.getAttribute('href');
         const number = /^https:\/\/wa\.me\/(\d+)\?/.exec(href ?? '')?.[1];
@@ -628,7 +621,7 @@ function renderSharedContactBlocks() {
         }
         const showHours = Boolean(card?.querySelector('[data-opening-hours]'));
         const showAddress = Boolean(card?.querySelector('[data-shop-address]'));
-        el.innerHTML = getSharedContactBlockHtml({ variant, cta, showHours, showAddress });
+        el.innerHTML = getSharedContactBlockHtml({ cta, showHours, showAddress });
     });
 }
 
@@ -697,8 +690,8 @@ function copyContactPhone(btn) {
 }
 window.copyContactPhone = copyContactPhone;
 
-function renderFooterSocial() {
-    document.querySelectorAll('.footer-social').forEach(container => {
+function renderContactSocial() {
+    document.querySelectorAll('main .footer-social').forEach(container => {
         let html = '';
         const s = SITE_CONFIG.SOCIAL;
         if (s.instagram) {
@@ -725,12 +718,6 @@ function renderFooterSocial() {
     });
 }
 
-function renderFooterCopyright() {
-    document.querySelectorAll('.footer-bottom-row p').forEach(el => {
-        el.textContent = `© ${new Date().getFullYear()} ${SITE_CONFIG.BUSINESS_NAME}`;
-    });
-}
-
 // ==========================================
 // 9. SHARED COMPONENTS & NAVIGATION
 // ==========================================
@@ -743,8 +730,7 @@ async function loadComponents() {
 
     if (!headerPlaceholder && !footerPlaceholder) {
         renderSharedContactBlocks();
-        renderFooterSocial();
-        renderFooterCopyright();
+        renderContactSocial();
         setActiveNavigation();
         initNavigation();
         initLazyBackgrounds();
@@ -780,8 +766,7 @@ async function loadComponents() {
         }
 
         renderSharedContactBlocks();
-        renderFooterSocial();
-        renderFooterCopyright();
+        renderContactSocial();
         setActiveNavigation();
         initNavigation();
         initLazyBackgrounds();
