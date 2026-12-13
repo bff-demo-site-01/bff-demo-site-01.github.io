@@ -399,7 +399,7 @@ for (const [file, route, title, description] of pages) {
         'assets/images/products/mate/mate-02.jpeg': 'Cyan and white repeating pattern on a mate roll',
         'assets/images/products/mate/mate-07.jpeg': 'Coffee-coloured mate roll with a repeating outlined pattern',
         'assets/images/products/mums/mums-group-reference.jpg': 'Mums collection reference poster showing multiple flower colours',
-        'assets/images/products/carnation/carnation-group-reference.jpg': 'Carnation collection reference poster showing multiple flower colours'
+        'assets/images/products/carnation/carnation-group-reference.png': 'Carnation collection reference poster showing multiple flower colours'
     };
     html = html.replace(/<img\b[^>]*>/g, tag => {
         const src = /\bsrc="([^"]+)"/.exec(tag)?.[1]?.replace(/^(?:\.\.?\/|\/)+/, '');
