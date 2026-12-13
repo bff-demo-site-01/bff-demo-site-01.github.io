@@ -191,6 +191,8 @@
 }
 
 .product-img-wrap img.product-poster-image {
+    top: 3rem;
+    height: calc(100% - 3rem);
     object-fit: scale-down;
 }
 
