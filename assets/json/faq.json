@@ -5,14 +5,29 @@
     "answer": "Yes. We deliver all over Tamil Nadu. Please inform us at least 2 days in advance."
   },
   {
+    "group": "Delivery",
+    "question": "Is the delivery charge included in the price?",
+    "answer": "Yes, delivery is included in the price."
+  },
+  {
     "group": "Rental and payment",
     "question": "What is the rental period?",
     "answer": "The rental period is up to 3 days."
   },
   {
     "group": "Rental and payment",
+    "question": "What happens if I return the items late?",
+    "answer": "A late return charge of 10% of the total charge applies."
+  },
+  {
+    "group": "Rental and payment",
     "question": "Do I need to pay in advance?",
     "answer": "Yes. For customers outside Trichy, full payment is made first and then we deliver. Within Trichy, half the payment is paid in advance and the rest at the time of delivery."
+  },
+  {
+    "group": "Rental and payment",
+    "question": "Can I cancel my booking? Will I get my advance back?",
+    "answer": "Yes, the advance amount is refunded on cancellation."
   },
   {
     "group": "Rental and payment",
