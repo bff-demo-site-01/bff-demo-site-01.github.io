@@ -124,6 +124,7 @@ const footer = secureCdnTags(shared(read('layout/footer.html')));
 const pages = pageConfig.pages.map(page => [page.file, page.canonicalPath, page.title, page.description]);
 const errorPage = '404/index.html';
 const productAsset = product => product.image.replace(/^\.\.\//, '');
+const productCardAsset = product => product.cardImage ?? productAsset(product);
 const productLists = new Map();
 const productsById = new Map();
 const categoriesById = new Map(data.categories.map(category => [category.id, category]));
@@ -137,8 +138,9 @@ for (const product of data.products) {
     if (productsById.has(product.id)) throw new Error(`products.json: duplicate product id ${product.id}`);
     if (!categoriesById.has(product.categoryId)) throw new Error(`products.json: unknown category ${product.categoryId} for ${product.id}`);
     if (!/^\d+$/.test(product.whatsappNumber)) throw new Error(`products.json: invalid WhatsApp number for ${product.id}`);
-    const imageEntry = manifest.images[productAsset(product)];
-    if (!imageEntry?.width || !imageEntry.height || !fs.existsSync(path.join(root, productAsset(product)))) {
+    const cardAsset = productCardAsset(product);
+    const imageEntry = manifest.images[cardAsset];
+    if (!imageEntry?.width || !imageEntry.height || !fs.existsSync(path.join(root, cardAsset)) || !fs.existsSync(path.join(root, productAsset(product)))) {
         throw new Error(`products.json: missing catalogue image or dimensions for ${product.id}`);
     }
     productsById.set(product.id, product);
@@ -188,8 +190,9 @@ for (const category of data.categories) {
 }
 
 function renderProductMedia(product, base, eager) {
-    const entry = manifest.images[productAsset(product)];
-    const originalSrc = base + productAsset(product);
+    const cardAsset = productCardAsset(product);
+    const entry = manifest.images[cardAsset];
+    const originalSrc = base + cardAsset;
     const groupStyle = product.badge ? ' style="opacity: 0.9;"' : '';
     const img = `alt="${esc(product.altText)}"${eager ? '' : ' loading="lazy"'} decoding="async"${groupStyle} onerror="handleProductImageError(this, '${esc(product.code)}')" width="${entry.width}" height="${entry.height}">`;
     const webpSrc = entry.webp ? base + entry.webp : '';
@@ -410,7 +413,7 @@ for (const [file, route, title, description] of pages) {
         let alt;
         if (src?.includes('logo')) alt = `${config.BUSINESS_NAME} logo`;
         else {
-            const product = data.products.find(p => !p.badge && productAsset(p) === src);
+            const product = data.products.find(p => !p.badge && productCardAsset(p) === src);
             const group = data.categories.find(c => c.groupImage === src);
             if (product) alt = product.altText;
             else if (tag.includes('onerror=')) return tag;

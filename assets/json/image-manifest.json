@@ -1404,11 +1404,11 @@
     },
     "public/images/gallery/msr-big-mums.jpg": {
       "width": 1024,
-      "height": 1280
+      "height": 1168
     },
     "public/images/gallery/msr-carnation.jpg": {
       "width": 1024,
-      "height": 1280
+      "height": 1168
     },
     "assets/images/products/mums/mums-group-reference.jpg": {
       "width": 880,
@@ -1417,6 +1417,14 @@
     "assets/images/products/carnation/carnation-group-reference.png": {
       "width": 836,
       "height": 567
+    },
+    "assets/images/gallery/msr-big-mums-web.jpg": {
+      "width": 1024,
+      "height": 1168
+    },
+    "assets/images/gallery/msr-carnation-web.jpg": {
+      "width": 1024,
+      "height": 1168
     }
   },
   "skipped": [

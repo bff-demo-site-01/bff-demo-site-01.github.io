@@ -1057,7 +1057,8 @@
       "image": "../public/images/gallery/msr-big-mums.jpg",
       "altText": "MSR Big Mums flower decoration, Trichy (பிக் மம்ஸ்)",
       "whatsappNumber": "916384500051",
-      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Big Mums\n• Product Code: MM_BIG_MUMS\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-big-mums\n\nPlease share price, availability, and rental details. Thank you!"
+      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Big Mums\n• Product Code: MM_BIG_MUMS\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-big-mums\n\nPlease share price, availability, and rental details. Thank you!",
+      "cardImage": "assets/images/gallery/msr-big-mums-web.jpg"
     },
     {
       "id": "carnation-mc-pk-001",
@@ -1134,7 +1135,8 @@
       "image": "../public/images/gallery/msr-carnation.jpg",
       "altText": "MSR Carnation flower decoration, Trichy (கார்னேஷன்)",
       "whatsappNumber": "916384500051",
-      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation\n• Product Code: MC_CARNATION\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-poster\n\nPlease share price, availability, and rental details. Thank you!"
+      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation\n• Product Code: MC_CARNATION\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-poster\n\nPlease share price, availability, and rental details. Thank you!",
+      "cardImage": "assets/images/gallery/msr-carnation-web.jpg"
     }
   ]
 }
