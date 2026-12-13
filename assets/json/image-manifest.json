@@ -1413,6 +1413,10 @@
     "assets/images/products/mums/mums-group-reference.jpg": {
       "width": 880,
       "height": 880
+    },
+    "assets/images/products/carnation/carnation-group-reference.jpg": {
+      "width": 1000,
+      "height": 1000
     }
   },
   "skipped": [

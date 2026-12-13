@@ -399,7 +399,7 @@ for (const [file, route, title, description] of pages) {
         'assets/images/products/mate/mate-02.jpeg': 'Cyan and white repeating pattern on a mate roll',
         'assets/images/products/mate/mate-07.jpeg': 'Coffee-coloured mate roll with a repeating outlined pattern',
         'assets/images/products/mums/mums-group-reference.jpg': 'Mums collection reference poster showing multiple flower colours',
-        'assets/images/products/carnation/carnation-group.jpg': 'Carnation collection reference poster showing multiple flower colours'
+        'assets/images/products/carnation/carnation-group-reference.jpg': 'Carnation collection reference poster showing multiple flower colours'
     };
     html = html.replace(/<img\b[^>]*>/g, tag => {
         const src = /\bsrc="([^"]+)"/.exec(tag)?.[1]?.replace(/^(?:\.\.?\/|\/)+/, '');
@@ -413,9 +413,9 @@ for (const [file, route, title, description] of pages) {
             const product = data.products.find(p => !p.badge && productAsset(p) === src);
             const group = data.categories.find(c => c.groupImage === src);
             if (product) alt = product.altText;
-            else if (group && !tag.includes('onerror=')) alt = `${group.name} collection reference`;
             else if (tag.includes('onerror=')) return tag;
             else if (carouselAlts[src]) alt = carouselAlts[src];
+            else if (group) alt = `${group.name} collection reference`;
             else alt = /\balt="([^"]*)"/.exec(tag)?.[1] || 'Wedding and event decoration materials';
         }
         return /\balt="[^"]*"/.test(tag) ? tag.replace(/\balt="[^"]*"/, `alt="${esc(alt)}"`) : tag.replace(/\s*\/?>$/, ` alt="${esc(alt)}">`);
