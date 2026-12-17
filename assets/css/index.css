@@ -358,6 +358,11 @@ body.dark-mode .nav-logo img {
     display: block;
 }
 
+.hero-carousel-home .carousel-slide img {
+    object-fit: contain;
+    object-position: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .carousel-slide {
         transition: none !important;
