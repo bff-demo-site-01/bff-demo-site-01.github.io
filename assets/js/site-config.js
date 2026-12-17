@@ -19,7 +19,7 @@ globalThis.MSR_SITE_CONFIG = Object.freeze({
         return `${streetAddress}, ${addressLocality} - ${postalCode}`;
     },
     get DIRECTIONS_URL() {
-        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(this.ADDRESS_DISPLAY + ', ' + this.ADDRESS.addressRegion + ', India')}`;
+        return 'https://maps.app.goo.gl/oxyQLmwmkygmHtnC6?g_st=ac';
     },
     BUSINESS_EMAIL: '',
     OPENING_HOURS: Object.freeze({

@@ -405,10 +405,10 @@ for (const [file, route, title, description] of pages) {
         html = fill(html, /<div class="row gap-responsive mt-5"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
         const about = `<section class="services-section py-4" aria-labelledby="business-heading"><div class="container-max mx-auto px-responsive">
             <h2 class="section-title" id="business-heading">About ${esc(config.BUSINESS_NAME)}</h2>
-            <p>${esc(config.INTRO)}</p><p>${esc(config.SUMMARY)} We serve ${esc(config.SERVICE_AREA)}.</p>
+            <p>${esc(config.SUMMARY)} We serve ${esc(config.SERVICE_AREA)}.</p>
             <p>${esc(config.ENQUIRY_TEXT)}</p>
-            <ul>${config.APPROVED_SERVICES.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
             <p>${esc(eventSentence)}</p>
+            <ul>${config.APPROVED_SERVICES.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         </div></section>`;
         if (html.includes('<!-- BUSINESS:START -->')) html = block(html, 'BUSINESS', about);
         else html = html.replace('<!-- Featured Services -->', marker('BUSINESS', about) + '\n\n        <!-- Featured Services -->');
