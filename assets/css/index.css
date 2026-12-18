@@ -363,6 +363,25 @@ body.dark-mode .nav-logo img {
     object-position: center;
 }
 
+.hero-carousel-home .carousel-backdrop-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-carousel-home .carousel-backdrop-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px);
+    opacity: 0.9;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .carousel-slide {
         transition: none !important;

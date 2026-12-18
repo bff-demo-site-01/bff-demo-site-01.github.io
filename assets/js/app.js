@@ -1118,6 +1118,105 @@ function getSystemTheme() {
     return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 }
 
+function initHomeCarouselBackdrop() {
+    const carousel = document.querySelector('.hero-carousel-home');
+    const track = carousel?.querySelector('.hero-carousel-track');
+    if (!carousel || !track || carousel.dataset.carouselBackdropInitialized === 'true') return;
+
+    const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+    if (!slides.length) return;
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'carousel-backdrop-layer';
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.hidden = true;
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'carousel-backdrop-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    backdrop.appendChild(canvas);
+    track.insertBefore(backdrop, track.firstChild);
+    carousel.dataset.carouselBackdropInitialized = 'true';
+
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    let renderRequest = 0;
+    let renderedSource = '';
+
+    function clearBackdrop() {
+        renderedSource = '';
+        delete canvas.dataset.source;
+        backdrop.hidden = true;
+        if (canvas.width || canvas.height) {
+            canvas.width = 0;
+            canvas.height = 0;
+        }
+    }
+
+    async function renderActiveBackdrop() {
+        const request = ++renderRequest;
+        const activeSlide = slides.find(slide => slide.classList.contains('active'));
+        const image = activeSlide?.querySelector('img');
+        if (!image || !image.complete || !image.naturalWidth || !image.currentSrc) {
+            clearBackdrop();
+            return;
+        }
+
+        const selectedSource = image.currentSrc;
+        try {
+            await image.decode();
+        } catch (error) {
+            if (request === renderRequest) clearBackdrop();
+            return;
+        }
+
+        if (request !== renderRequest || !activeSlide.classList.contains('active') ||
+            image.currentSrc !== selectedSource || !image.naturalWidth) return;
+
+        const scale = Math.min(1, 128 / Math.max(image.naturalWidth, image.naturalHeight));
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+        try {
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        } catch (error) {
+            clearBackdrop();
+            return;
+        }
+
+        renderedSource = selectedSource;
+        canvas.dataset.source = selectedSource;
+        backdrop.hidden = false;
+    }
+
+    slides.forEach(slide => {
+        const image = slide.querySelector('img');
+        if (!image) return;
+
+        image.addEventListener('load', () => {
+            if (slide.classList.contains('active')) renderActiveBackdrop();
+        });
+        image.addEventListener('error', () => {
+            if (slide.classList.contains('active')) clearBackdrop();
+        });
+    });
+
+    const activeSlideObserver = new MutationObserver(() => {
+        renderActiveBackdrop();
+    });
+    slides.forEach(slide => {
+        activeSlideObserver.observe(slide, { attributes: true, attributeFilter: ['class'] });
+    });
+
+    window.addEventListener('resize', () => {
+        const activeImage = slides.find(slide => slide.classList.contains('active'))?.querySelector('img');
+        if (!activeImage || activeImage.currentSrc !== renderedSource) renderActiveBackdrop();
+    }, { passive: true });
+
+    renderActiveBackdrop();
+}
+
 function applyTheme(theme) {
     const activeTheme = theme || getStoredTheme() || getSystemTheme() || 'light';
     const isDark = (activeTheme === 'dark');
@@ -1185,11 +1284,13 @@ if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initHeroCarousel();
+            initHomeCarouselBackdrop();
             initThemeListeners();
             initNavigation();
         });
     } else {
         initHeroCarousel();
+        initHomeCarouselBackdrop();
         initThemeListeners();
         initNavigation();
     }
