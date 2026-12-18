@@ -917,6 +917,7 @@ function initHeroCarousel() {
         const pauseBtn = carousel.querySelector('.carousel-pause');
 
         let currentIndex = 0;
+        let selectionRequest = 0;
         slides.forEach((slide, idx) => {
             if (slide.classList.contains('active')) {
                 currentIndex = idx;
@@ -943,7 +944,24 @@ function initHeroCarousel() {
 
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function updateSlide(newIndex) {
+        async function updateSlide(newIndex) {
+            const request = ++selectionRequest;
+            const targetIndex = (newIndex + slides.length) % slides.length;
+            if (targetIndex === currentIndex) return;
+
+            const targetImage = slides[targetIndex].querySelector('img');
+            if (targetImage) {
+                targetImage.loading = 'eager';
+                try {
+                    await targetImage.decode();
+                } catch (error) {
+                    return;
+                }
+                if (!targetImage.naturalWidth) return;
+            }
+
+            if (request !== selectionRequest) return;
+
             slides[currentIndex].classList.remove('active');
             if (dots[currentIndex]) {
                 dots[currentIndex].classList.remove('active');
@@ -951,7 +969,7 @@ function initHeroCarousel() {
                 dots[currentIndex].removeAttribute('aria-current');
             }
 
-            currentIndex = (newIndex + slides.length) % slides.length;
+            currentIndex = targetIndex;
 
             slides[currentIndex].classList.add('active');
             if (dots[currentIndex]) {

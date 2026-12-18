@@ -900,6 +900,12 @@ body.dark-mode .nav-logo img {
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
+.hero-carousel-home ~ #services .service-image .fa-flower::before {
+    content: "\f5bb";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
 .service-card :is(h4, h3) {
     font-size: 1.2rem;
     font-weight: 700;
