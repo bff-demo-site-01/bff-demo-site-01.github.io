@@ -1218,6 +1218,105 @@
     "assets/images/gallery/msr-carnation-web.jpg": {
       "width": 1024,
       "height": 1168
+    },
+    "assets/images/products/carnation/mc-pk-001.png": {
+      "original": "assets/images/products/carnation/mc-pk-001.png",
+      "format": "PNG",
+      "width": 328,
+      "height": 246,
+      "originalBytes": 117156,
+      "webp": "assets/images/products/carnation/mc-pk-001.webp",
+      "webpBytes": 11130
+    },
+    "assets/images/products/carnation/mc-yw-002.png": {
+      "original": "assets/images/products/carnation/mc-yw-002.png",
+      "format": "PNG",
+      "width": 356,
+      "height": 267,
+      "originalBytes": 136903,
+      "webp": "assets/images/products/carnation/mc-yw-002.webp",
+      "webpBytes": 12608
+    },
+    "assets/images/products/carnation/mc-lr-003.png": {
+      "original": "assets/images/products/carnation/mc-lr-003.png",
+      "format": "PNG",
+      "width": 360,
+      "height": 270,
+      "originalBytes": 137467,
+      "webp": "assets/images/products/carnation/mc-lr-003.webp",
+      "webpBytes": 12950
+    },
+    "assets/images/products/carnation/mc-we-004.png": {
+      "original": "assets/images/products/carnation/mc-we-004.png",
+      "format": "PNG",
+      "width": 420,
+      "height": 315,
+      "originalBytes": 179646,
+      "webp": "assets/images/products/carnation/mc-we-004.webp",
+      "webpBytes": 15092
+    },
+    "assets/images/products/carnation/mc-rd-005.png": {
+      "original": "assets/images/products/carnation/mc-rd-005.png",
+      "format": "PNG",
+      "width": 380,
+      "height": 285,
+      "originalBytes": 166154,
+      "webp": "assets/images/products/carnation/mc-rd-005.webp",
+      "webpBytes": 14886
+    },
+    "assets/images/products/mums/mm-ph-001.png": {
+      "original": "assets/images/products/mums/mm-ph-001.png",
+      "format": "PNG",
+      "width": 232,
+      "height": 174,
+      "originalBytes": 70427,
+      "webp": "assets/images/products/mums/mm-ph-001.webp",
+      "webpBytes": 7372
+    },
+    "assets/images/products/mums/mm-pk-002.png": {
+      "original": "assets/images/products/mums/mm-pk-002.png",
+      "format": "PNG",
+      "width": 284,
+      "height": 213,
+      "originalBytes": 91311,
+      "webp": "assets/images/products/mums/mm-pk-002.webp",
+      "webpBytes": 8072
+    },
+    "assets/images/products/mums/mm-we-003.png": {
+      "original": "assets/images/products/mums/mm-we-003.png",
+      "format": "PNG",
+      "width": 256,
+      "height": 192,
+      "originalBytes": 59948,
+      "webp": "assets/images/products/mums/mm-we-003.webp",
+      "webpBytes": 4792
+    },
+    "assets/images/products/mums/mm-mn-005.png": {
+      "original": "assets/images/products/mums/mm-mn-005.png",
+      "format": "PNG",
+      "width": 256,
+      "height": 192,
+      "originalBytes": 88226,
+      "webp": "assets/images/products/mums/mm-mn-005.webp",
+      "webpBytes": 9132
+    },
+    "assets/images/products/mums/mm-lr-006.png": {
+      "original": "assets/images/products/mums/mm-lr-006.png",
+      "format": "PNG",
+      "width": 256,
+      "height": 192,
+      "originalBytes": 75589,
+      "webp": "assets/images/products/mums/mm-lr-006.webp",
+      "webpBytes": 8144
+    },
+    "assets/images/products/mums/mm-rd-007.png": {
+      "original": "assets/images/products/mums/mm-rd-007.png",
+      "format": "PNG",
+      "width": 252,
+      "height": 189,
+      "originalBytes": 78646,
+      "webp": "assets/images/products/mums/mm-rd-007.webp",
+      "webpBytes": 7828
     }
   },
   "skipped": [
