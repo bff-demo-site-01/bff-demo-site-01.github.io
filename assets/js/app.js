@@ -590,7 +590,7 @@ function getSharedContactBlockHtml(options = {}) {
             </div>${options.showHours ? `\n            <p class="small mt-2 mb-0" data-opening-hours>${hours}</p>` : ''}
             ${options.showAddress ? `<p class="mt-3 mb-0" data-shop-address>${address}<br>${directions}</p>` : ''}
             <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
-            ${SITE_CONFIG.BUSINESS_EMAIL ? `
+            ${options.showEmail && SITE_CONFIG.BUSINESS_EMAIL ? `
             <p class="mt-3 mb-0">
                 <i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="contact-card-phone-link text-decoration-underline">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a>
             </p>
@@ -600,6 +600,8 @@ function getSharedContactBlockHtml(options = {}) {
 }
 
 function renderSharedContactBlocks() {
+    const pagePath = window.location.pathname.replace(/index\.html$/, '');
+    const showEmail = /^\/(?:contact|about)\/?$/.test(pagePath);
     document.querySelectorAll('[data-shared-contact="main"]').forEach(el => {
         // The plain static card already contains the configured CTA. Preserve its text
         // and number when the existing copy controls are added.
@@ -621,7 +623,7 @@ function renderSharedContactBlocks() {
         }
         const showHours = Boolean(card?.querySelector('[data-opening-hours]'));
         const showAddress = Boolean(card?.querySelector('[data-shop-address]'));
-        el.innerHTML = getSharedContactBlockHtml({ cta, showHours, showAddress });
+        el.innerHTML = getSharedContactBlockHtml({ cta, showHours, showAddress, showEmail });
     });
 }
 

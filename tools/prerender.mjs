@@ -71,6 +71,12 @@ function renderWhatsAppCta(file) {
         return values[key];
     });
     if (rendered.includes('${')) throw new Error(`${file}: unfilled WhatsApp CTA placeholder`);
+    const emailRow = file === 'about/index.html' && config.BUSINESS_EMAIL
+        ? `<p class="mt-3 mb-0"><i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${esc(config.BUSINESS_EMAIL)}" class="contact-card-phone-link text-decoration-underline">${esc(config.BUSINESS_EMAIL)}</a></p>`
+        : '';
+    const emailMarker = /^([ \t]*)<!-- CTA-EMAIL:START --><!-- CTA-EMAIL:END -->[ \t]*(?:\r?\n|$)/m;
+    if (!emailMarker.test(rendered)) throw new Error(`${file}: missing email CTA marker`);
+    rendered = rendered.replace(emailMarker, (_marker, indent) => emailRow ? indent + emailRow + '\n' : '');
     if (file === 'terms/index.html') {
         // The Terms card has the same markup, with its paragraph and attributes wrapped.
         rendered = rendered.replace(' or request pricing', ' or\n                                request pricing')
@@ -115,7 +121,7 @@ function fillFooterFields(template, values) {
     });
 }
 
-function renderFooter(template) {
+function renderFooter(template, includeEmail = true) {
     const socialLink = /<!-- SOCIAL:START -->\n([\s\S]*?)\n<!-- SOCIAL:END -->/.exec(template)?.[1];
     if (!socialLink) throw new Error('The footer social link template is missing');
     const socialLinks = Object.entries(config.SOCIAL).filter(([, url]) => url).map(([name, url]) => {
@@ -126,7 +132,7 @@ function renderFooter(template) {
 
     const html = block(template, 'SOCIAL', socialLinks)
         .replace(/\n<!-- FOOTER-EMAIL:START -->\n([\s\S]*?)\n<!-- FOOTER-EMAIL:END -->/,
-            (_, emailRow) => config.BUSINESS_EMAIL ? '\n' + emailRow : '');
+            (_, emailRow) => config.BUSINESS_EMAIL && includeEmail ? '\n' + emailRow : '');
     return fillFooterFields(html, {
         businessName: config.BUSINESS_NAME,
         year: new Date().getUTCFullYear(),
@@ -142,7 +148,9 @@ function renderFooter(template) {
 
 const header = read('layout/header.html').replace(/(<img\b[^>]*src="[^"]*logo[^"]*"[^>]*alt=")[^"]*(")/g,
     `$1${esc(config.BUSINESS_NAME)} logo$2`);
-const footer = secureCdnTags(renderFooter(read('assets/templates/partials/footer.html')));
+const footerTemplate = read('assets/templates/partials/footer.html');
+const footer = secureCdnTags(renderFooter(footerTemplate));
+const footerWithoutEmail = secureCdnTags(renderFooter(footerTemplate, false));
 
 const pages = pageConfig.pages.map(page => [page.file, page.canonicalPath, page.title, page.description]);
 const errorPage = '404/index.html';
@@ -362,6 +370,7 @@ for (const [file, route, title, description] of pages) {
     context.window.location = { pathname: route, href: absolute(route) };
     const category = data.categories.find(c => `/${c.pageUrl}` === route);
     const base = file === errorPage ? '/' : '../'.repeat(file.split('/').length - 1);
+    const pageFooter = ['terms/index.html', 'privacy/index.html'].includes(file) ? footerWithoutEmail : footer;
     const page = pageConfig.pages.find(page => page.file === file);
     let html = read(page.source);
     html = injectProductLists(html, file, route, base);
@@ -394,14 +403,14 @@ for (const [file, route, title, description] of pages) {
     html = html.replace(/<a\b[^>]*data-instagram-photos[^>]*>/g, `<a data-instagram-photos href="${esc(config.SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" class="gallery-view-all">`);
     if (file === 'contact/index.html') html = fill(html, /<div class="footer-social[^\"]*"[^>]*>/, marker('SOCIAL', socials()));
     if (file === 'index.html' || file === 'contact/index.html') {
-        html = fill(html, /<div[^>]*data-shared-contact="main"[^>]*>/, marker('MAIN-CONTACT', context.getSharedContactBlockHtml({ showHours: true, showAddress: true })));
+        html = fill(html, /<div[^>]*data-shared-contact="main"[^>]*>/, marker('MAIN-CONTACT', context.getSharedContactBlockHtml({ showHours: true, showAddress: true, showEmail: file === 'contact/index.html' })));
     }
 
     if (file === 'index.html') {
         if (!html.includes('<!-- HEADER:START -->')) html = html.replace(/<header>[\s\S]*?<\/header>/, marker('HEADER', header.replaceAll('../assets/', 'assets/')));
         else html = block(html, 'HEADER', header.replaceAll('../assets/', 'assets/'));
-        if (!html.includes('<!-- FOOTER:START -->')) html = html.replace(/<footer>[\s\S]*?<\/footer>/, marker('FOOTER', footer.replaceAll('../assets/', 'assets/').replace(/<script[\s\S]*?<\/script>/g, '')));
-        else html = block(html, 'FOOTER', footer.replaceAll('../assets/', 'assets/').replace(/<script[\s\S]*?<\/script>/g, ''));
+        if (!html.includes('<!-- FOOTER:START -->')) html = html.replace(/<footer>[\s\S]*?<\/footer>/, marker('FOOTER', pageFooter.replaceAll('../assets/', 'assets/').replace(/<script[\s\S]*?<\/script>/g, '')));
+        else html = block(html, 'FOOTER', pageFooter.replaceAll('../assets/', 'assets/').replace(/<script[\s\S]*?<\/script>/g, ''));
         html = fill(html, /<div class="row gap-responsive mt-5"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
         const about = `<section class="services-section py-4" aria-labelledby="business-heading"><div class="container-max mx-auto px-responsive">
             <h2 class="section-title" id="business-heading">About ${esc(config.BUSINESS_NAME)}</h2>
@@ -414,7 +423,7 @@ for (const [file, route, title, description] of pages) {
         else html = html.replace('<!-- Featured Services -->', marker('BUSINESS', about) + '\n\n        <!-- Featured Services -->');
     } else {
         const partialHeader = header.replaceAll('../assets/', base + 'assets/');
-        const partialFooter = footer.replaceAll('../assets/', base + 'assets/').replace(/<script[\s\S]*?<\/script>/g, '');
+        const partialFooter = pageFooter.replaceAll('../assets/', base + 'assets/').replace(/<script[\s\S]*?<\/script>/g, '');
         if (html.includes('id="header-placeholder"')) html = fill(html, /<div id="header-placeholder"[^>]*>/, marker('HEADER', partialHeader), true);
         if (html.includes('id="footer-placeholder"')) html = fill(html, /<div id="footer-placeholder"[^>]*>/, marker('FOOTER', partialFooter), true);
     }
