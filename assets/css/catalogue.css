@@ -88,6 +88,16 @@
     border-color: var(--color-primary);
 }
 
+.filter-pill.colour-filter-disabled,
+.filter-pill.colour-filter-disabled:hover,
+.filter-pill.colour-filter-disabled.active {
+    opacity: 0.45;
+    cursor: not-allowed;
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+    background: var(--color-surface);
+}
+
 .filter-pill:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
@@ -448,6 +458,23 @@
 }
 
 @media (max-width: 576px) {
+    .colour-filter-pills {
+        gap: 0.25rem;
+        row-gap: 0.35rem;
+    }
+
+    .colour-filter-pills .filter-pill {
+        gap: 0.2rem;
+        padding: 0.25rem 0.45rem;
+        font-size: 0.68rem;
+        line-height: 1.2;
+    }
+
+    .colour-filter-pills .pill-count {
+        padding: 0.05rem 0.28rem;
+        font-size: 0.62rem;
+    }
+
     .enquiry-modal-backdrop {
         padding: 0.75rem 0.5rem;
     }

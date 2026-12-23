@@ -4,7 +4,28 @@
     "lastUpdated": "2026-12-13",
     "productCount": 79,
     "categoryCount": 7,
-    "pdfSource": "Product List-Code - v001.pdf"
+    "pdfSource": "Product List-Code - v001.pdf",
+    "colours": [
+      "beige",
+      "blue",
+      "brown",
+      "coffee",
+      "cyan",
+      "gold",
+      "green",
+      "grey",
+      "lavender",
+      "maroon",
+      "peach",
+      "pink",
+      "purple",
+      "rainbow",
+      "red",
+      "rose",
+      "white",
+      "yellow",
+      "mixed"
+    ]
   },
   "categories": [
     {
@@ -1052,7 +1073,8 @@
       "altText": "MSR Big Mums flower decoration, Trichy (பிக் மம்ஸ்)",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Big Mums\n• Product Code: MM_BIG_MUMS\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-big-mums\n\nPlease share price, availability, and rental details. Thank you!",
-      "cardImage": "assets/images/gallery/msr-big-mums-web.jpg"
+      "cardImage": "assets/images/gallery/msr-big-mums-web.jpg",
+      "colour": "mixed"
     },
     {
       "id": "carnation-mc-pk-001",
@@ -1125,7 +1147,8 @@
       "altText": "MSR Carnation flower decoration, Trichy (கார்னேஷன்)",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation\n• Product Code: MC_CARNATION\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-poster\n\nPlease share price, availability, and rental details. Thank you!",
-      "cardImage": "assets/images/gallery/msr-carnation-web.jpg"
+      "cardImage": "assets/images/gallery/msr-carnation-web.jpg",
+      "colour": "mixed"
     }
   ]
 }

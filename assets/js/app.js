@@ -336,7 +336,7 @@ async function initCategoryPage(categoryId) {
                 };
                 colourWrap.addEventListener('click', event => {
                     const button = event.target.closest('[data-colour-filter]');
-                    if (button && colourWrap.contains(button)) applyColour(button.dataset.colourFilter);
+                    if (button && !button.disabled && colourWrap.contains(button)) applyColour(button.dataset.colourFilter);
                 });
                 filterStatus?.addEventListener('click', event => {
                     if (!event.target.closest('.filter-clear-button')) return;
@@ -393,7 +393,7 @@ async function initAllProductsPage() {
         if (colourWrap) {
             colourWrap.addEventListener('click', event => {
                 const button = event.target.closest('[data-colour-filter]');
-                if (!button) return;
+                if (!button || button.disabled) return;
                 selectColour(button.dataset.colourFilter);
                 filterAndRender();
             });
