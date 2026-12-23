@@ -366,21 +366,71 @@ async function initCategoryPage(categoryId) {
 // ==========================================
 async function initAllProductsPage() {
     try {
-        const data = await fetchCatalogueData();
         const grid = document.querySelector('#products-container #all-products-grid[data-prerendered]');
         if (!grid) return;
         const groups = Array.from(grid.children, section => {
             const row = section.querySelector('.row.gap-responsive');
-            return { section, row, cards: Array.from(row.children) };
+            const heading = section.querySelector('.section-title');
+            return {
+                section,
+                row,
+                categoryId: heading?.id.replace(/^group-/, '') || '',
+                categoryName: heading?.textContent.replace(/\s+Collection$/, '').trim() || '',
+                cards: Array.from(row.children)
+            };
         });
         initProductImageLoaders(grid);
         let activeCategoryId = 'all';
         let searchQuery = '';
         let activeColour = 'all';
         const colourWrap = document.getElementById('colour-filter-wrap');
-        const cardColours = new Map(groups.flatMap(({ cards }) => cards.map(card => [
-            card.id, new Set((card.dataset.colour || '').split(' '))
-        ])));
+        const cardData = groups.flatMap(group => group.cards.map(element => ({
+            element,
+            categoryId: group.categoryId,
+            categoryName: group.categoryName,
+            name: element.querySelector('.product-card-title')?.textContent.toLowerCase() || '',
+            code: element.querySelector('.product-code-badge')?.textContent.toLowerCase() || '',
+            colours: new Set((element.dataset.colour || '').split(/\s+/).filter(Boolean))
+        })));
+        const cardsByCategory = new Map([['all', cardData]]);
+        for (const group of groups) {
+            cardsByCategory.set(group.categoryId, cardData.filter(card => card.categoryId === group.categoryId));
+        }
+        const colourButtons = Array.from(colourWrap?.querySelectorAll('[data-colour-filter]') || []);
+        const colourNames = colourButtons.map(button => button.dataset.colourFilter).filter(colour => colour !== 'all');
+        const colourCountsByCategory = new Map();
+        for (const [categoryId, cards] of cardsByCategory) {
+            const counts = new Map(colourNames.map(colour => [colour, 0]));
+            for (const card of cards) {
+                for (const colour of card.colours) counts.set(colour, (counts.get(colour) || 0) + 1);
+            }
+            colourCountsByCategory.set(categoryId, counts);
+        }
+
+        function getColourCounts(categoryId) {
+            return colourCountsByCategory.get(categoryId) || new Map(colourNames.map(colour => [colour, 0]));
+        }
+
+        function updateColourCounts(categoryId) {
+            const cards = cardsByCategory.get(categoryId) || [];
+            const counts = getColourCounts(categoryId);
+            for (const button of colourButtons) {
+                const colour = button.dataset.colourFilter;
+                const count = colour === 'all' ? cards.length : counts.get(colour) || 0;
+                const countLabel = button.querySelector('.pill-count');
+                if (countLabel) countLabel.textContent = String(count);
+                const disabled = colour !== 'all' && count === 0;
+                button.disabled = disabled;
+                button.classList.toggle('colour-filter-disabled', disabled);
+                if (disabled) {
+                    button.setAttribute('aria-disabled', 'true');
+                    button.tabIndex = -1;
+                } else {
+                    button.removeAttribute('aria-disabled');
+                    button.removeAttribute('tabindex');
+                }
+            }
+        }
 
         function selectColour(colour) {
             activeColour = colour;
@@ -400,54 +450,43 @@ async function initAllProductsPage() {
             colourWrap.hidden = false;
         }
 
+        const emptyState = document.createElement('div');
+        emptyState.className = 'col-12 text-center py-5 empty-search-state';
+        emptyState.hidden = true;
+        emptyState.innerHTML = `
+            <div class="empty-search-box p-4 mx-auto" style="max-width: 440px;">
+                <i class="fas fa-search fs-1 mb-3 d-block empty-search-icon" aria-hidden="true"></i>
+                <h2 class="h5 fw-bold mb-2 empty-search-title">No products found</h2>
+                <p class="small mb-3 empty-search-desc">We couldn't find any products matching your search. Try checking for typos or resetting your search filters.</p>
+                <button type="button" class="btn btn-sm btn-reset-search">
+                    <i class="fas fa-undo-alt me-1" aria-hidden="true"></i> Reset Filters
+                </button>
+            </div>
+        `;
+        emptyState.querySelector('.btn-reset-search').addEventListener('click', () => window.clearFilters());
+        grid.append(emptyState);
+
         function filterAndRender() {
             const countBar = document.getElementById('results-count');
             const q = searchQuery.trim().toLowerCase();
-
-            let filtered = data.products.filter(p => {
-                const matchesCat = (activeCategoryId === 'all') || (p.categoryId.toLowerCase() === activeCategoryId.toLowerCase());
-                if (!matchesCat) return false;
-                if (activeColour !== 'all' && !cardColours.get(p.id)?.has(activeColour)) return false;
-                if (!q) return true;
-                return p.name.toLowerCase().includes(q) || 
-                       p.code.toLowerCase().includes(q) || 
-                       p.categoryId.toLowerCase().includes(q);
-            });
+            let visibleCount = 0;
+            for (const card of cardData) {
+                const matchesCategory = activeCategoryId === 'all' || card.categoryId === activeCategoryId;
+                const matchesColour = activeColour === 'all' || card.colours.has(activeColour);
+                const matchesSearch = !q || card.name.includes(q) || card.code.includes(q) || card.categoryId.includes(q);
+                const visible = matchesCategory && matchesColour && matchesSearch;
+                card.element.hidden = !visible;
+                if (visible) visibleCount++;
+            }
+            for (const group of groups) {
+                group.section.hidden = !group.cards.some(card => !card.hidden);
+            }
 
             if (countBar) {
-                const catName = activeCategoryId === 'all' ? 'All Products' : (data.categories.find(c => c.id === activeCategoryId)?.name || '');
-                countBar.innerHTML = `Showing <strong>${filtered.length}</strong> of ${data.products.length} products ${activeCategoryId !== 'all' ? `in <em>${escapeHtml(catName)}</em>` : ''}`;
+                const catName = groups.find(group => group.categoryId === activeCategoryId)?.categoryName || '';
+                countBar.innerHTML = `Showing <strong>${visibleCount}</strong> of ${cardData.length} products ${activeCategoryId !== 'all' ? `in <em>${escapeHtml(catName)}</em>` : ''}`;
             }
-
-            if (!filtered.length) {
-                grid.innerHTML = `
-                    <div class="col-12 text-center py-5 empty-search-state">
-                        <div class="empty-search-box p-4 mx-auto" style="max-width: 440px;">
-                            <i class="fas fa-search fs-1 mb-3 d-block empty-search-icon" aria-hidden="true"></i>
-                            <h2 class="h5 fw-bold mb-2 empty-search-title">No products found</h2>
-                            <p class="small mb-3 empty-search-desc">We couldn't find any products matching your search. Try checking for typos or resetting your search filters.</p>
-                            <button type="button" class="btn btn-sm btn-reset-search" onclick="clearFilters()">
-                                <i class="fas fa-undo-alt me-1" aria-hidden="true"></i> Reset Filters
-                            </button>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            const visibleIds = new Set(filtered.map(product => product.id));
-            const sections = [];
-            for (const { section, row, cards } of groups) {
-                const visible = cards.filter(card => visibleIds.has(card.id));
-                if (!visible.length) continue;
-                if (visible.length !== row.children.length || visible.some((card, i) => card !== row.children[i])) {
-                    row.replaceChildren(...visible);
-                }
-                sections.push(section);
-            }
-            if (sections.length !== grid.children.length || sections.some((section, i) => section !== grid.children[i])) {
-                grid.replaceChildren(...sections);
-            }
+            emptyState.hidden = visibleCount !== 0;
         }
 
         // Event listeners
@@ -463,7 +502,7 @@ async function initAllProductsPage() {
         if (pillsWrap) {
             pillsWrap.addEventListener('click', (e) => {
                 const pill = e.target.closest('.filter-pill');
-                if (!pill) return;
+                if (!pill || pill.disabled) return;
                 activeCategoryId = pill.getAttribute('data-cat');
                 pillsWrap.querySelectorAll('.filter-pill').forEach(p => {
                     p.classList.remove('active');
@@ -471,6 +510,8 @@ async function initAllProductsPage() {
                 });
                 pill.classList.add('active');
                 pill.setAttribute('aria-pressed', 'true');
+                selectColour('all');
+                updateColourCounts(activeCategoryId);
                 filterAndRender();
             });
         }
@@ -479,6 +520,7 @@ async function initAllProductsPage() {
             activeCategoryId = 'all';
             searchQuery = '';
             selectColour('all');
+            updateColourCounts('all');
             if (searchInput) searchInput.value = '';
             if (pillsWrap) {
                 pillsWrap.querySelectorAll('.filter-pill').forEach(p => {
@@ -494,6 +536,7 @@ async function initAllProductsPage() {
             filterAndRender();
         };
 
+        updateColourCounts('all');
         filterAndRender();
 
     } catch (err) {

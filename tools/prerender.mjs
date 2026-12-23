@@ -389,6 +389,21 @@ for (const [file, route, title, description] of pages) {
     const page = pageConfig.pages.find(page => page.file === file);
     let html = read(page.source);
     html = injectProductLists(html, file, route, base);
+    if (file === 'products/index.html') {
+        const allProductCount = [...allProducts.values()].reduce((count, products) => count + products.length, 0);
+        let categoryPillCount = 0;
+        html = html.replace(/(<button\b[^>]*\bdata-cat="([^"]+)"[^>]*>[\s\S]*?<span class="pill-count">)\d+(<\/span>)/g,
+            (_match, prefix, categoryId, suffix) => {
+                const count = categoryId === 'all' ? allProductCount : allProducts.get(categoryId)?.length;
+                if (count === undefined) throw new Error(`products/index.html: unknown category filter ${categoryId}`);
+                categoryPillCount++;
+                return `${prefix}${count}${suffix}`;
+            });
+        if (categoryPillCount !== data.categories.length + 1) throw new Error('products/index.html: category pill count markup is incomplete');
+        const resultCount = /(<div class="results-count-bar text-center" id="results-count">[\s\S]*?<strong>)\d+(<\/strong> of )\d+( products)/;
+        if (!resultCount.test(html)) throw new Error('products/index.html: missing initial results count');
+        html = html.replace(resultCount, (_match, prefix, middle, suffix) => `${prefix}${allProductCount}${middle}${allProductCount}${suffix}`);
+    }
     if (file === 'products/index.html') html = html.replace('<!-- COLOUR-FILTER -->', renderColourFilter(data.products));
     if (category) html = html.replace('<!-- COLOUR-FILTER -->', `${renderColourFilter(allProducts.get(category.id))}\n                    <div class="results-count-bar text-center" id="colour-filter-status" aria-live="polite" hidden></div>`);
     if (html.includes(ctaMarker)) html = html.replace(ctaMarker, () => renderWhatsAppCta(file));
