@@ -431,9 +431,10 @@ for (const [file, route, title, description] of pages) {
 
     for (const key of ['INTRO', 'SUMMARY', 'ENQUIRY_TEXT']) {
         html = html.replace(new RegExp(`(<p[^>]*data-site-text="${key}"[^>]*>)[\\s\\S]*?<\\/p>`, 'g'), (_, open) => {
-            const value = key === 'SUMMARY' && file === 'about/index.html'
-                ? `<strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong><br>${esc(config.SUMMARY)}`
-                : esc(config[key]);
+            if (key === 'SUMMARY' && file === 'about/index.html') {
+                return `<p class="text-center mb-3"><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>`;
+            }
+            const value = esc(config[key]);
             return open + value + '</p>';
         });
     }
@@ -451,10 +452,10 @@ for (const [file, route, title, description] of pages) {
         html = fill(html, /<div class="row gap-responsive mt-5"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
         const about = `<section class="services-section py-4" aria-labelledby="business-heading"><div class="container-max mx-auto px-responsive">
             <h2 class="section-title" id="business-heading">About ${esc(config.BUSINESS_NAME)}</h2>
-            <p><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>
-            <p>MSR Tent Mart &amp; Decorations is an exclusive shop for event decorative items — sofas, mats, stall screens, bouquets, flower runners and hanging sets — for rent, for sale, and fully decorated for your function. The shop is owned by High Arc Events.</p>
-            <p>${esc(config.ENQUIRY_TEXT)}</p>
-            <p>${esc(eventSentence)}</p>
+            <p class="mb-2"><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>
+            <p class="mb-3">MSR Tent Mart &amp; Decorations is an exclusive shop for event decorative items — sofas, mats, stall screens, bouquets, flower runners and hanging sets — for rent, for sale, and fully decorated for your function. The shop is owned by <a class="high-arc-instagram-link" href="https://www.instagram.com/high_arc_group/" target="_blank" rel="noopener noreferrer">High Arc Events</a>.</p>
+            <p class="mb-3">${esc(config.ENQUIRY_TEXT)}</p>
+            <p class="mb-3">${esc(eventSentence)}</p>
             <ul>${config.APPROVED_SERVICES.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         </div></section>`;
         if (html.includes('<!-- BUSINESS:START -->')) html = block(html, 'BUSINESS', about);
@@ -471,7 +472,7 @@ for (const [file, route, title, description] of pages) {
     } else if (file === 'categories/index.html') html = fill(html, /<div class="row gap-responsive" id="categories-grid"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
 
     if (file === 'about/index.html') {
-        const content = `<p class="text-secondary">We serve Trichy and all Tamil Nadu with delivery across Tamil Nadu and customized decoration.</p><p class="text-secondary">${esc(eventSentence)}</p>`;
+        const content = `<p class="text-secondary text-center mb-3">Available for rent, for sale, and with full decoration for your function.</p><p class="text-secondary text-center mb-0">${esc(eventSentence)}</p>`;
         html = html.includes('<!-- CLIENT-FACTS:START -->') ? block(html, 'CLIENT-FACTS', content) : html.replace(/(<p[^>]*data-site-text="SUMMARY"[^>]*>[\s\S]*?<\/p>)/, '$1\n' + marker('CLIENT-FACTS', content));
     }
     if (file === 'contact/index.html') {

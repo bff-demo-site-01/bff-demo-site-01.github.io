@@ -23,6 +23,7 @@ globalThis.MSR_SITE_CONFIG = Object.freeze({
         return 'https://maps.app.goo.gl/oxyQLmwmkygmHtnC6?g_st=ac';
     },
     BUSINESS_EMAIL: 'msrtent2026@gmail.com',
+    SUPPORT_EMAIL: 'support@msrtentmart.com',
     OPENING_HOURS: Object.freeze({
         dayOfWeek: Object.freeze(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']),
         opens: '09:00',

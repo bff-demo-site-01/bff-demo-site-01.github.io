@@ -670,7 +670,7 @@ function getSharedContactBlockHtml(options = {}) {
             <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
             ${options.showEmail && SITE_CONFIG.BUSINESS_EMAIL ? `
             <p class="mt-3 mb-0">
-                <i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="contact-card-phone-link text-decoration-underline">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a>
+                <i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}" class="contact-card-phone-link text-decoration-underline">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a>${SITE_CONFIG.SUPPORT_EMAIL && /\/contact(?:\/|\/index\.html)?$/.test(window.location.pathname) ? ` / <a href="mailto:${escapeHtml(SITE_CONFIG.SUPPORT_EMAIL)}" class="contact-card-phone-link text-decoration-underline">${escapeHtml(SITE_CONFIG.SUPPORT_EMAIL)}</a>` : ''}
             </p>
             ` : ''}
         </div>
@@ -679,7 +679,7 @@ function getSharedContactBlockHtml(options = {}) {
 
 function renderSharedContactBlocks() {
     const pagePath = window.location.pathname.replace(/index\.html$/, '');
-    const showEmail = /^\/(?:contact|about)\/?$/.test(pagePath);
+    const showEmail = /\/(?:contact|about)\/?$/.test(pagePath);
     document.querySelectorAll('[data-shared-contact="main"]').forEach(el => {
         // The plain static card already contains the configured CTA. Preserve its text
         // and number when the existing copy controls are added.

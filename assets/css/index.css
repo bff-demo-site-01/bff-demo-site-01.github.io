@@ -1138,6 +1138,22 @@ body.dark-mode .nav-logo img {
     outline-offset: 2px;
 }
 
+.high-arc-instagram-link {
+    color: var(--color-primary);
+    font-weight: inherit;
+    text-decoration: none;
+}
+
+.high-arc-instagram-link:hover,
+.high-arc-instagram-link:focus {
+    text-decoration: underline;
+}
+
+.high-arc-instagram-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
