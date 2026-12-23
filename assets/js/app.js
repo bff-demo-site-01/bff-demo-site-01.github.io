@@ -309,7 +309,42 @@ async function initCategoryPage(categoryId) {
         }
 
         const grid = document.getElementById('products-grid');
-        if (grid) initProductImageLoaders(grid);
+        if (grid) {
+            initProductImageLoaders(grid);
+            const colourWrap = document.getElementById('colour-filter-wrap');
+            const filterStatus = document.getElementById('colour-filter-status');
+            const cards = categoryProducts.map(product => document.getElementById(product.id))
+                .filter(card => card && grid.contains(card));
+            if (colourWrap) {
+                const allButton = colourWrap.querySelector('[data-colour-filter="all"]');
+                const applyColour = colour => {
+                    colourWrap.querySelectorAll('[data-colour-filter]').forEach(button => {
+                        const selected = button.dataset.colourFilter === colour;
+                        button.classList.toggle('active', selected);
+                        button.setAttribute('aria-pressed', String(selected));
+                    });
+                    const visibleCount = cards.filter(card => {
+                        const matches = colour === 'all' || (card.dataset.colour || '').split(/\s+/).includes(colour);
+                        card.hidden = !matches;
+                        return matches;
+                    }).length;
+                    if (filterStatus) {
+                        filterStatus.hidden = colour === 'all';
+                        filterStatus.innerHTML = colour === 'all' ? '' :
+                            `Showing <strong>${visibleCount}</strong> of ${categoryProducts.length} products - <button type="button" class="btn btn-link p-0 align-baseline filter-clear-button">Clear filter</button>`;
+                    }
+                };
+                colourWrap.addEventListener('click', event => {
+                    const button = event.target.closest('[data-colour-filter]');
+                    if (button && colourWrap.contains(button)) applyColour(button.dataset.colourFilter);
+                });
+                filterStatus?.addEventListener('click', event => {
+                    if (!event.target.closest('.filter-clear-button')) return;
+                    applyColour('all');
+                    allButton?.focus();
+                });
+            }
+        }
     } catch (err) {
         console.error('Failed to init category page:', err);
         const grid = document.getElementById('products-grid');

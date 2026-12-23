@@ -196,16 +196,24 @@ for (const product of data.products.filter(product => product.badge === 'Group S
 }
 const productColours = new Map(data.products.map(product => [product.id,
     product.badge === 'Group Swatch' ? [...swatchColours.get(product.image)] : colourFromName(product)]));
-const usedColours = new Set([...productColours.values()].flat());
-
-function renderColourFilter() {
-    const options = ['all', ...colourOptions.filter(colour => usedColours.has(colour))];
+function renderColourFilter(products = data.products, { sortByCount = false, hidden = false } = {}) {
+    const counts = new Map();
+    for (const product of products) {
+        for (const colour of productColours.get(product.id) || []) {
+            counts.set(colour, (counts.get(colour) || 0) + 1);
+        }
+    }
+    const colours = sortByCount
+        ? [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b))
+        : colourOptions.filter(colour => counts.has(colour));
+    const options = ['all', ...colours];
     const buttons = options.map(colour => {
         const selected = colour === 'all';
         const label = selected ? 'All colours' : colour[0].toUpperCase() + colour.slice(1);
-        return `<button type="button" class="filter-pill${selected ? ' active' : ''}" data-colour-filter="${colour}" aria-pressed="${selected}">${label}</button>`;
+        const count = selected ? products.length : counts.get(colour);
+        return `<button type="button" class="filter-pill${selected ? ' active' : ''}" data-colour-filter="${colour}" aria-pressed="${selected}">${label} <span class="pill-count">${count}</span></button>`;
     }).join('\n                        ');
-    return `<div class="category-filter-pills colour-filter-pills" id="colour-filter-wrap" role="group" aria-label="Filter by colour" hidden>\n                        ${buttons}\n                    </div>`;
+    return `<div class="category-filter-pills colour-filter-pills" id="colour-filter-wrap" role="group" aria-label="Filter by colour"${hidden ? ' hidden' : ''}>\n                        ${buttons}\n                    </div>`;
 }
 for (const category of data.categories) {
     const items = category.productIds.map(id => {
@@ -255,7 +263,7 @@ function renderProductMedia(product, base, eager) {
 function renderProductCard(product, category, route, base) {
     const message = context.buildEnquiryMessage(product, category, absolute(route));
     const isIndex = route === '/products/';
-    const colours = isIndex ? productColours.get(product.id) : [];
+    const colours = productColours.get(product.id) || [];
     const values = {
         id: esc(product.id), code: esc(product.code), name: esc(product.name), category: esc(category.name),
         description: esc(product.description), price: esc(product.price), media: renderProductMedia(product, base, isIndex && eagerProducts.has(product.id)),
@@ -374,7 +382,8 @@ for (const [file, route, title, description] of pages) {
     const page = pageConfig.pages.find(page => page.file === file);
     let html = read(page.source);
     html = injectProductLists(html, file, route, base);
-    if (file === 'products/index.html') html = html.replace('<!-- COLOUR-FILTER -->', renderColourFilter());
+    if (file === 'products/index.html') html = html.replace('<!-- COLOUR-FILTER -->', renderColourFilter(data.products, { hidden: true }));
+    if (category) html = html.replace('<!-- COLOUR-FILTER -->', `${renderColourFilter(allProducts.get(category.id), { sortByCount: true })}\n                    <div class="results-count-bar text-center" id="colour-filter-status" aria-live="polite" hidden></div>`);
     if (html.includes(ctaMarker)) html = html.replace(ctaMarker, () => renderWhatsAppCta(file));
     if (html.includes('<!-- WHATSAPP-CTA:')) throw new Error(`${file}: unfilled WhatsApp CTA include marker`);
     if (file === 'faq/index.html') {

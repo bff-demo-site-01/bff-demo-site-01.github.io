@@ -283,9 +283,16 @@ Bouquet Collection (4 Items)
                     <div class="section-divider"></div>
                 </div>
 
+                <div class="category-filter-pills colour-filter-pills" id="colour-filter-wrap" role="group" aria-label="Filter by colour">
+                        <button type="button" class="filter-pill active" data-colour-filter="all" aria-pressed="true">All colours <span class="pill-count">4</span></button>
+                        <button type="button" class="filter-pill" data-colour-filter="white" aria-pressed="false">White <span class="pill-count">3</span></button>
+                        <button type="button" class="filter-pill" data-colour-filter="pink" aria-pressed="false">Pink <span class="pill-count">2</span></button>
+                        <button type="button" class="filter-pill" data-colour-filter="red" aria-pressed="false">Red <span class="pill-count">1</span></button>
+                    </div>
+                    <div class="results-count-bar text-center" id="colour-filter-status" aria-live="polite" hidden></div>
                 <div class="row gap-responsive" id="products-grid" data-prerendered="true">
 <!-- PRODUCTS:START -->
-<div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bw-017">
+<div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bw-017" data-colour="white">
             <div class="product-card">
                 <div class="product-img-wrap">
                     <span class="product-code-badge">MF_BW_017</span>
@@ -313,7 +320,7 @@ Bouquet Collection (4 Items)
         </div>
 
 
-        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bp-018">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bp-018" data-colour="pink">
             <div class="product-card">
                 <div class="product-img-wrap">
                     <span class="product-code-badge">MF_BP_018</span>
@@ -341,7 +348,7 @@ Bouquet Collection (4 Items)
         </div>
 
 
-        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bwr-019">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bwr-019" data-colour="red white">
             <div class="product-card">
                 <div class="product-img-wrap">
                     <span class="product-code-badge">MF_BWR_019</span>
@@ -369,7 +376,7 @@ Bouquet Collection (4 Items)
         </div>
 
 
-        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bwp-020">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4" id="bouquet-mf-bwp-020" data-colour="pink white">
             <div class="product-card">
                 <div class="product-img-wrap">
                     <span class="product-code-badge">MF_BWP_020</span>
