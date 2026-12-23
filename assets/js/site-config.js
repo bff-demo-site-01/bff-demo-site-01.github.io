@@ -1,6 +1,7 @@
 // Source of truth for shared business facts. Rebuild HTML after editing.
 globalThis.MSR_SITE_CONFIG = Object.freeze({
     SITE_URL: 'https://www.msrtentmart.com',
+    FOUNDING_YEAR: '2017',
     BUSINESS_NAME: 'MSR Tent Mart & Decorations',
     SHORT_NAME: 'MSR Tent Mart',
     WHATSAPP_NUMBER: '916384500051',

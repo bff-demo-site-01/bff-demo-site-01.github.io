@@ -318,6 +318,7 @@ function schemas(url, title, description, category, file) {
     if (file === 'index.html') {
         graph.push({ '@type': ['Organization', 'LocalBusiness'], '@id': absolute('/#business'), name: config.BUSINESS_NAME, url: absolute('/'), logo: absolute(config.LOGO), description: config.INTRO, telephone: config.WHATSAPP_DISPLAY, areaServed: [{ '@type': 'City', name: 'Trichy' }, { '@type': 'AdministrativeArea', name: 'Tamil Nadu' }], sameAs: Object.values(config.SOCIAL), knowsAbout: config.PRODUCT_TYPES,
             address: { '@type': 'PostalAddress', ...config.ADDRESS },
+            foundingDate: config.FOUNDING_YEAR,
             openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', ...config.OPENING_HOURS }] });
         graph.push({ '@type': 'WebSite', '@id': absolute('/#website'), name: config.BUSINESS_NAME, url: absolute('/') });
     } else if (category || file === 'products/index.html' || file === 'categories/index.html') {
@@ -429,7 +430,12 @@ for (const [file, route, title, description] of pages) {
     if (!html.includes('src="' + base + 'assets/js/site-config.js"')) html = html.replace(/(<script src="[^\"]*assets\/js\/app.js"><\/script>)/, `<script src="${base}assets/js/site-config.js"></script>\n    $1`);
 
     for (const key of ['INTRO', 'SUMMARY', 'ENQUIRY_TEXT']) {
-        html = html.replace(new RegExp(`(<p[^>]*data-site-text="${key}"[^>]*>)[\\s\\S]*?<\\/p>`, 'g'), (_, open) => open + esc(config[key]) + '</p>');
+        html = html.replace(new RegExp(`(<p[^>]*data-site-text="${key}"[^>]*>)[\\s\\S]*?<\\/p>`, 'g'), (_, open) => {
+            const value = key === 'SUMMARY' && file === 'about/index.html'
+                ? `<strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong><br>${esc(config.SUMMARY)}`
+                : esc(config[key]);
+            return open + value + '</p>';
+        });
     }
     html = html.replace(/<a\b[^>]*data-instagram-photos[^>]*>/g, `<a data-instagram-photos href="${esc(config.SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" class="gallery-view-all">`);
     if (file === 'contact/index.html') html = fill(html, /<div class="footer-social[^\"]*"[^>]*>/, marker('SOCIAL', socials()));
@@ -445,7 +451,8 @@ for (const [file, route, title, description] of pages) {
         html = fill(html, /<div class="row gap-responsive mt-5"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
         const about = `<section class="services-section py-4" aria-labelledby="business-heading"><div class="container-max mx-auto px-responsive">
             <h2 class="section-title" id="business-heading">About ${esc(config.BUSINESS_NAME)}</h2>
-            <p>${esc(config.SUMMARY)} We serve ${esc(config.SERVICE_AREA)}.</p>
+            <p><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>
+            <p>MSR Tent Mart &amp; Decorations is an exclusive shop for event decorative items — sofas, mats, stall screens, bouquets, flower runners and hanging sets — for rent, for sale, and fully decorated for your function. The shop is owned by High Arc Events.</p>
             <p>${esc(config.ENQUIRY_TEXT)}</p>
             <p>${esc(eventSentence)}</p>
             <ul>${config.APPROVED_SERVICES.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
