@@ -1739,6 +1739,16 @@ footer {
    PHONE COPY BUTTON (V8.1)
    ========================================== */
 
+.contact-page-block > .btn-hero-primary { margin-bottom: 1.5rem; }
+.contact-details-heading { color: var(--color-text-secondary); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+.contact-detail-list { color: var(--color-text); }
+.contact-detail-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--color-border); }
+.contact-detail-row:last-child { border-bottom: 0; }
+.contact-detail-icon { flex: 0 0 36px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-cream); color: var(--color-primary); }
+.contact-detail-label { color: var(--color-text-secondary); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.contact-detail-value { color: var(--color-text); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.contact-detail-value a { color: var(--color-primary); text-decoration: underline; }
+
 .btn-copy-phone {
     font-size: 0.75rem;
     font-weight: 600;

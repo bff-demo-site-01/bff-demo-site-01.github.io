@@ -642,6 +642,15 @@ function getSharedContactBlockHtml(options = {}) {
     const address = escapeHtml(SITE_CONFIG.ADDRESS_DISPLAY);
     const directions = `<a href="${escapeHtml(SITE_CONFIG.DIRECTIONS_URL)}" target="_blank" rel="noopener noreferrer">Get directions</a>`;
 
+    if (options.showEmail) {
+        return `<div class="contact-page-block">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-flex align-items-center justify-content-center gap-2 w-100"><i class="fab fa-whatsapp fs-5" aria-hidden="true"></i> ${escapeHtml(cta?.buttonLabel ?? 'Enquiry on WhatsApp')}</a>
+            <div class="contact-detail-list"><h2 class="contact-details-heading">Contact details</h2>
+            <div class="contact-detail-row"><span class="contact-detail-icon"><i class="far fa-clock" aria-hidden="true"></i></span><div><div class="contact-detail-label">Open hours</div><div class="contact-detail-value" data-opening-hours>${hours}</div></div></div>
+            <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-phone" aria-hidden="true"></i></span><div><div class="contact-detail-label">Call or WhatsApp</div><div class="contact-detail-value"><a href="tel:+916384500051">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a> <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone" aria-label="Copy phone number" data-phone="${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}" onclick="copyContactPhone(this)">Copy</button></div></div></div>
+            <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span><div><div class="contact-detail-label">Email</div><div class="contact-detail-value"><a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a><br><a href="mailto:${escapeHtml(SITE_CONFIG.SUPPORT_EMAIL)}">${escapeHtml(SITE_CONFIG.SUPPORT_EMAIL)}</a></div></div></div>
+            <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span><div><div class="contact-detail-label">Address</div><div class="contact-detail-value" data-shop-address>${address}<br>${directions}</div></div></div></div><div class="copy-status-sr visually-hidden" aria-live="polite"></div></div>`;
+    }
     return `
         <div class="shared-contact-card p-4 p-md-5 rounded-4 shadow-sm border text-center">
             <div class="mb-3">
@@ -710,7 +719,7 @@ function copyContactPhone(btn) {
     const phoneToCopy = btn.getAttribute('data-phone') || SITE_CONFIG.WHATSAPP_DISPLAY;
     const originalHtml = btn.innerHTML;
     const originalLabel = btn.getAttribute('aria-label') || 'Copy phone number';
-    const srLive = btn.closest('.shared-contact-card')?.querySelector('.copy-status-sr');
+    const srLive = btn.closest('.shared-contact-card, .contact-page-block')?.querySelector('.copy-status-sr');
 
     function showFeedback(success, message) {
         if (success) {
