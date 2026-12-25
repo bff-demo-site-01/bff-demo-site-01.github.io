@@ -538,7 +538,7 @@ for (const category of data.categories) {
 }
 
 const indexable = pages.filter(([file]) => file !== errorPage);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);
+write('robots.txt', `# AI answer engines: these fetch pages so they can cite us in live answers.\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\n# Gemini training and grounding control\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);
 // Keep prior dates for unchanged output. A supplied date makes release builds reproducible.
 const previousSitemap = read('sitemap.xml');
 const today = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
