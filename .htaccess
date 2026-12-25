@@ -7,20 +7,13 @@
 ErrorDocument 404 /404.html
 
 # ----------------------------------------------------------------------
-# 2. Canonical Host & HTTPS Redirects (COMMENTED OUT)
+# 2. Canonical Host Redirect (non-www to www)
 # ----------------------------------------------------------------------
-# Enable these once the custom domain and SSL certificate are active on Apache.
-# <IfModule mod_rewrite.c>
-#     RewriteEngine On
-#     
-#     # Option A: Force HTTPS
-#     # RewriteCond %{HTTPS} !=on
-#     # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
-#     
-#     # Option B: Force non-www (or choose www canonical based on client preference)
-#     # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-#     # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
-# </IfModule>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^msrtentmart\.com$ [NC]
+    RewriteRule ^ https://www.msrtentmart.com%{REQUEST_URI} [R=301,L]
+</IfModule>
 
 # ----------------------------------------------------------------------
 # 3. Compression (mod_deflate)
@@ -74,5 +67,16 @@ ErrorDocument 404 /404.html
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType font/woff "access plus 1 year"
     ExpiresByType font/ttf "access plus 1 year"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 5. Security Headers
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
 
