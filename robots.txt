@@ -1,3 +1,28 @@
+# MSR Tent Mart & Decorations - msrtentmart.com
+# AI answer engines: these fetch pages so they can cite us in live answers.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Gemini training and grounding control
+User-agent: Google-Extended
+Allow: /
+
+# Model-training crawlers stay allowed on purpose: this is a local business
+# catalogue and being mentioned in model answers helps us. Only the
+# answer-engine bots above are named so they are never blocked by accident.
 User-agent: *
 Allow: /
+
 Sitemap: https://www.msrtentmart.com/sitemap.xml

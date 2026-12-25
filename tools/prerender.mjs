@@ -434,10 +434,13 @@ for (const [file, route, title, description] of pages) {
             if (key === 'SUMMARY' && file === 'about/index.html') {
                 return `<p class="text-center mb-3"><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>`;
             }
-            const value = esc(config[key]);
+            const value = file === 'about/index.html' && key === 'INTRO'
+                ? 'MSR Tent Mart & Decorations supplies 79 event decoration items across 7 collections: sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. The shop has served Trichy and Tamil Nadu since 2017, for rent, for sale and with full decoration.'
+                : esc(config[key]);
             return open + value + '</p>';
         });
     }
+    if (file === 'about/index.html') html = html.replace('This prepares a prefilled WhatsApp message containing the product name and code so you can directly check pricing, availability, and delivery options with us.', 'This prepares a prefilled WhatsApp message containing the product name and code, so you can check pricing, availability and delivery options with us. We reply within 1 day.');
     html = html.replace(/<a\b[^>]*data-instagram-photos[^>]*>/g, `<a data-instagram-photos href="${esc(config.SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" class="gallery-view-all">`);
     if (file === 'contact/index.html') html = fill(html, /<div class="footer-social[^\"]*"[^>]*>/, marker('SOCIAL', socials()));
     if (file === 'index.html' || file === 'contact/index.html') {
