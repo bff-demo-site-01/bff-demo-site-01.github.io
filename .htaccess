@@ -11,6 +11,7 @@ ErrorDocument 404 /404.html
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteRule ^categories/?$ /products/ [R=301,L]
     RewriteCond %{HTTP_HOST} ^msrtentmart\.com$ [NC]
     RewriteRule ^ https://www.msrtentmart.com%{REQUEST_URI} [R=301,L]
 </IfModule>

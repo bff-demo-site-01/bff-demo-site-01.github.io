@@ -303,7 +303,7 @@ function injectProductLists(html, file, route, base) {
 }
 function categoryCards(base) {
     return data.categories.map(c => `<div class="col-12 col-sm-6 col-lg-3 mb-4">
-        <div class="service-card">
+        <div class="service-card${['mums','carnation'].includes(c.id) ? ' group-photo-card' : ''}">
             <div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>
             <h3 class="h4">${esc(c.name)} Collection</h3><p>${esc(c.description)}</p>
             <span class="badge mb-3">${data.products.filter(p => p.categoryId === c.id).length} items</span>

@@ -18,7 +18,6 @@ Discounts: discussed per product and event.
 ## Pages
 - [MSR Tent Mart & Decorations](https://www.msrtentmart.com/)
 - [All Products | MSR Tent Mart](https://www.msrtentmart.com/products/)
-- [All Collections | MSR Tent Mart](https://www.msrtentmart.com/categories/)
 - [About | MSR Tent Mart & Decorations](https://www.msrtentmart.com/about/)
 - [Contact | MSR Tent Mart & Decorations](https://www.msrtentmart.com/contact/)
 - [Frequently Asked Questions | MSR Tent Mart](https://www.msrtentmart.com/faq/)

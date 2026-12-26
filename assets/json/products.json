@@ -2,7 +2,7 @@
   "meta": {
     "version": "2.0.0",
     "lastUpdated": "2026-12-13",
-    "productCount": 79,
+    "productCount": 78,
     "categoryCount": 7,
     "pdfSource": "Product List-Code - v001.pdf",
     "colours": [
@@ -163,12 +163,11 @@
       "heroImage": "assets/images/products/mums/mums-group-reference.jpg",
       "groupImage": "assets/images/products/mums/mums-group-reference.jpg",
       "hasGroupReferenceOnly": true,
-      "productCount": 8,
+      "productCount": 7,
       "productIds": [
         "mums-mm-ph-001",
         "mums-mm-pk-002",
         "mums-mm-we-003",
-        "mums-mm-yw-004",
         "mums-mm-mn-005",
         "mums-mm-lr-006",
         "mums-mm-rd-007",
@@ -1012,19 +1011,6 @@
       "altText": "Mums White bloom for weddings and events",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums White\n• Product Code: MM_WE_003\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-we-003\n\nPlease share price, availability, and rental details. Thank you!"
-    },
-    {
-      "id": "mums-mm-yw-004",
-      "code": "MM_YW_004",
-      "name": "Mums Yellow",
-      "categoryId": "mums",
-      "description": "Yellow mums for weddings and events.",
-      "price": "Price on Request",
-      "image": "../assets/images/products/mums/mums-group-reference.jpg",
-      "altText": "Mums colour swatch poster showing peach, pink, white, yellow, maroon, lavender, red",
-      "whatsappNumber": "916384500051",
-      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Yellow\n• Product Code: MM_YW_004\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-yw-004\n\nPlease share price, availability, and rental details. Thank you!",
-      "badge": "Group Swatch"
     },
     {
       "id": "mums-mm-mn-005",
