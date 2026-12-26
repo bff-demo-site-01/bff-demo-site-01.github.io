@@ -565,10 +565,8 @@ async function initHomePage() {
             // Render dynamic category cards
             servicesRow.innerHTML = data.categories.map(c => `
                 <div class="col-12 col-sm-6 col-lg-3 mb-4">
-                    <div class="service-card">
-                        <div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}">
-                            <i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i>
-                        </div>
+                    <div class="service-card${['mums','carnation'].includes(c.id) ? ' group-photo-card' : ''}">
+                        ${c.id === 'mums' || c.id === 'carnation' ? (() => { const poster = c.id === 'mums' ? 'msr-big-mums-web' : 'msr-carnation-web'; return `<div class="service-image poster-service-image"><picture class="category-poster"><source type="image/webp" srcset="${resolveAssetPath(`assets/images/gallery/${poster}.webp`)}"><img src="${resolveAssetPath(`assets/images/gallery/${poster}.jpg`)}" alt="${escapeHtml(c.name)} collection poster" loading="lazy" decoding="async"></picture></div>`; })() : `<div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}"><i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i></div>`}
                         <h3 class="h4">${escapeHtml(c.name)} Collection</h3>
                         <p>${escapeHtml(c.description)}</p>
                         <span class="badge mb-3">${c.productCount} items</span>

@@ -302,13 +302,19 @@ function injectProductLists(html, file, route, base) {
     return html;
 }
 function categoryCards(base) {
-    return data.categories.map(c => `<div class="col-12 col-sm-6 col-lg-3 mb-4">
-        <div class="service-card${['mums','carnation'].includes(c.id) ? ' group-photo-card' : ''}">
-            <div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>
+    return data.categories.map(c => {
+        const poster = c.id === 'mums' ? 'msr-big-mums-web' : c.id === 'carnation' ? 'msr-carnation-web' : null;
+        const image = poster
+            ? `<picture class="category-poster"><source type="image/webp" srcset="${base}assets/images/gallery/${poster}.webp"><img src="${base}assets/images/gallery/${poster}.jpg" alt="${c.name} collection poster" loading="lazy" decoding="async"></picture>`
+            : `<div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>`;
+        return `<div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="service-card${poster ? ' group-photo-card' : ''}">
+            ${poster ? `<div class="service-image poster-service-image">${image}</div>` : image}
             <h3 class="h4">${esc(c.name)} Collection</h3><p>${esc(c.description)}</p>
             <span class="badge mb-3">${data.products.filter(p => p.categoryId === c.id).length} items</span>
             <a href="${base}${esc(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View ${esc(c.name)} Collection</a>
-        </div></div>`).join('\n');
+        </div></div>`;
+    }).join('\n');
 }
 function schemas(url, title, description, category, file) {
     const graph = [];

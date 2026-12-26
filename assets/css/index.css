@@ -1802,3 +1802,8 @@ footer {
 .service-card.group-photo-card { overflow: hidden; padding-top: 0; }
 .service-card.group-photo-card .service-image { width: calc(100% + 2.5rem); height: 150px; margin: 0 -1.25rem 1.25rem; border: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; flex-shrink: 0; }
 .service-card.group-photo-card .service-image i { display: none; }
+
+.service-card.group-photo-card .poster-service-image { background: var(--color-surface); }
+.service-card.group-photo-card .poster-service-image::after { display: none; }
+.category-poster, .category-poster img { display: block; width: 100%; height: 100%; }
+.category-poster img { object-fit: contain; object-position: center; }
