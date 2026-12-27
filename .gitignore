@@ -6,6 +6,7 @@ tmp/
 test/
 tests/
 screenshots/
+local-checks/
 *.py
 *.pyc
 __pycache__/
@@ -23,3 +24,5 @@ graphify-out/
 
 builder/
 *zip
+*.zip
+*.bak
