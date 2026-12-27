@@ -302,14 +302,22 @@ function injectProductLists(html, file, route, base) {
     if (used.size !== groups.size || html.includes('<!-- PRODUCT-LIST:')) throw new Error(`${file}: missing or unfilled product list marker`);
     return html;
 }
-function categoryCards(base) {
+function categoryCards(base, useProductPhotos = false) {
     return data.categories.map(c => {
-        const poster = c.id === 'mums' ? 'msr-big-mums-web' : c.id === 'carnation' ? 'msr-carnation-web' : null;
-        const image = poster
+        const poster = useProductPhotos ? null : c.id === 'mums' ? 'msr-big-mums-web' : c.id === 'carnation' ? 'msr-carnation-web' : null;
+        const productPhoto = useProductPhotos && c.id === 'mums'
+            ? { path: 'assets/images/products/mums/mm-pk-002.png', alt: 'Pink mum bloom, MSR Tent Mart, Trichy' }
+            : useProductPhotos && c.id === 'carnation'
+                ? { path: 'assets/images/products/carnation/mc-pk-001.png', alt: 'Pink carnation bloom, MSR Tent Mart, Trichy' }
+                : null;
+        const productEntry = productPhoto ? manifest.images[productPhoto.path] : null;
+        const image = productPhoto
+            ? `<div class="service-image category-product-image"><picture class="category-product-photo"><source type="image/webp" srcset="${base}${productEntry.webp}"><img src="${base}${productPhoto.path}" alt="${esc(productPhoto.alt)}" loading="lazy" decoding="async" width="${productEntry.width}" height="${productEntry.height}"></picture></div>`
+            : poster
             ? `<picture class="category-poster"><source type="image/webp" srcset="${base}assets/images/gallery/${poster}.webp"><img src="${base}assets/images/gallery/${poster}.jpg" alt="${c.name} collection poster" loading="lazy" decoding="async"></picture>`
             : `<div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>`;
         return `<div class="col-12 col-sm-6 col-lg-3 mb-4">
-        <div class="service-card${poster ? ' group-photo-card' : ''}">
+        <div class="service-card${poster || productPhoto ? ' group-photo-card' : ''}">
             ${poster ? `<div class="service-image poster-service-image">${image}</div>` : image}
             <h3 class="h4">${esc(c.name)} Collection</h3><p>${esc(c.description)}</p>
             <span class="badge mb-3">${data.products.filter(p => p.categoryId === c.id).length} items</span>
@@ -329,7 +337,8 @@ function schemas(url, title, description, category, file) {
             openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', ...config.OPENING_HOURS }] });
         graph.push({ '@type': 'WebSite', '@id': absolute('/#website'), name: config.BUSINESS_NAME, url: absolute('/') });
     } else if (category || file === 'products/index.html' || file === 'categories/index.html') {
-        const products = category ? data.products.filter(p => p.categoryId === category.id) : data.products;
+        const categoryPosterId = category?.id === 'mums' ? 'mums-big-mums' : category?.id === 'carnation' ? 'carnation-poster' : null;
+        const products = category ? data.products.filter(p => p.categoryId === category.id && p.id !== categoryPosterId) : data.products;
         const isList = file === 'categories/index.html';
         const items = isList ? data.categories : products;
         graph.push({ '@type': 'CollectionPage', '@id': url, name: title, description, url, mainEntity: {
@@ -459,7 +468,7 @@ for (const [file, route, title, description] of pages) {
         else html = block(html, 'HEADER', header.replaceAll('../assets/', 'assets/'));
         if (!html.includes('<!-- FOOTER:START -->')) html = html.replace(/<footer>[\s\S]*?<\/footer>/, marker('FOOTER', pageFooter.replaceAll('../assets/', 'assets/').replace(/<script[\s\S]*?<\/script>/g, '')));
         else html = block(html, 'FOOTER', pageFooter.replaceAll('../assets/', 'assets/').replace(/<script[\s\S]*?<\/script>/g, ''));
-        html = fill(html, /<div class="row gap-responsive mt-5"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
+        html = fill(html, /<div class="row gap-responsive mt-5"[^>]*>/, marker('CATEGORIES', categoryCards(base, true)), true);
         const about = `<section class="services-section py-4" aria-labelledby="business-heading"><div class="container-max mx-auto px-responsive">
             <h2 class="section-title" id="business-heading">About ${esc(config.BUSINESS_NAME)}</h2>
             <p class="mb-2"><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>
