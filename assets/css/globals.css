@@ -271,7 +271,11 @@ a {
 }
 
 .bg-white {
-    background-color: var(--color-surface);
+    background-color: var(--color-surface) !important;
+}
+
+.bg-white .text-dark {
+    color: var(--color-text) !important;
 }
 
 .bg-primary-light {

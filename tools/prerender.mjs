@@ -313,8 +313,7 @@ function categoryCards(base, isHome = false) {
         const image = poster
             ? `<picture class="category-poster"><source type="image/webp" srcset="${base}assets/images/gallery/${poster}.webp"><img src="${base}assets/images/gallery/${poster}.jpg" alt="${esc(posterAlt)}" loading="lazy" decoding="async"></picture>`
             : `<div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>`;
-        const posterProductId = c.id === 'mums' ? 'mums-big-mums' : c.id === 'carnation' ? 'carnation-poster' : null;
-        const productCount = data.products.filter(p => p.categoryId === c.id && !(isHome && p.id === posterProductId)).length;
+        const productCount = data.products.filter(p => p.categoryId === c.id).length;
         return `<div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card${poster ? ' group-photo-card' : ''}">
             ${poster ? `<div class="service-image poster-service-image">${image}</div>` : image}
@@ -486,8 +485,7 @@ for (const [file, route, title, description] of pages) {
     }
     if (category) {
         html = fill(html, /<p class="hero-description"[^>]*>/, esc(category.description));
-        const visibleProductCount = category.productCount - (['mums', 'carnation'].includes(category.id) ? 1 : 0);
-        html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${visibleProductCount} Items)`);
+        html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${category.productCount} Items)`);
     } else if (file === 'categories/index.html') html = fill(html, /<div class="row gap-responsive" id="categories-grid"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
 
     if (file === 'about/index.html') {

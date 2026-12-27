@@ -2,7 +2,7 @@
   "meta": {
     "version": "2.0.0",
     "lastUpdated": "2026-12-13",
-    "productCount": 78,
+    "productCount": 76,
     "categoryCount": 7,
     "pdfSource": "Product List-Code - v001.pdf",
     "colours": [
@@ -163,15 +163,14 @@
       "heroImage": "assets/images/products/mums/mums-group-reference.jpg",
       "groupImage": "assets/images/products/mums/mums-group-reference.jpg",
       "hasGroupReferenceOnly": true,
-      "productCount": 7,
+      "productCount": 6,
       "productIds": [
         "mums-mm-ph-001",
         "mums-mm-pk-002",
         "mums-mm-we-003",
         "mums-mm-mn-005",
         "mums-mm-lr-006",
-        "mums-mm-rd-007",
-        "mums-big-mums"
+        "mums-mm-rd-007"
       ]
     },
     {
@@ -184,14 +183,13 @@
       "heroImage": "assets/images/products/carnation/carnation-group-reference.png",
       "groupImage": "assets/images/products/carnation/carnation-group-reference.png",
       "hasGroupReferenceOnly": true,
-      "productCount": 6,
+      "productCount": 5,
       "productIds": [
         "carnation-mc-pk-001",
         "carnation-mc-yw-002",
         "carnation-mc-lr-003",
         "carnation-mc-we-004",
-        "carnation-mc-rd-005",
-        "carnation-poster"
+        "carnation-mc-rd-005"
       ]
     }
   ],
@@ -1049,20 +1047,6 @@
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Mums Red\n• Product Code: MM_RD_007\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-mm-rd-007\n\nPlease share price, availability, and rental details. Thank you!"
     },
     {
-      "id": "mums-big-mums",
-      "code": "MM_BIG_MUMS",
-      "name": "Big Mums",
-      "categoryId": "mums",
-      "description": "Big mums for weddings and events.",
-      "price": "Price on Request",
-      "image": "../public/images/gallery/msr-big-mums.jpg",
-      "altText": "MSR Big Mums flower decoration, Trichy (பிக் மம்ஸ்)",
-      "whatsappNumber": "916384500051",
-      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Big Mums\n• Product Code: MM_BIG_MUMS\n• Category: Mums\n• Catalogue Link: https://www.msrtentmart.com/products/#mums-big-mums\n\nPlease share price, availability, and rental details. Thank you!",
-      "cardImage": "assets/images/gallery/msr-big-mums-web.jpg",
-      "colour": "mixed"
-    },
-    {
       "id": "carnation-mc-pk-001",
       "code": "MC_PK_001",
       "name": "Carnation Pink",
@@ -1121,20 +1105,6 @@
       "altText": "Carnation Red bloom for weddings and events",
       "whatsappNumber": "916384500051",
       "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation Red\n• Product Code: MC_RD_005\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-mc-rd-005\n\nPlease share price, availability, and rental details. Thank you!"
-    },
-    {
-      "id": "carnation-poster",
-      "code": "MC_CARNATION",
-      "name": "Carnation",
-      "categoryId": "carnation",
-      "description": "Carnations for weddings and events.",
-      "price": "Price on Request",
-      "image": "../public/images/gallery/msr-carnation.jpg",
-      "altText": "MSR Carnation flower decoration, Trichy (கார்னேஷன்)",
-      "whatsappNumber": "916384500051",
-      "prefillText": "Hello MSR Tent Mart,\n\nI would like to inquire about this product from your catalogue:\n\n• Product Name: Carnation\n• Product Code: MC_CARNATION\n• Category: Carnation\n• Catalogue Link: https://www.msrtentmart.com/products/#carnation-poster\n\nPlease share price, availability, and rental details. Thank you!",
-      "cardImage": "assets/images/gallery/msr-carnation-web.jpg",
-      "colour": "mixed"
     }
   ]
 }
