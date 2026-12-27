@@ -2,15 +2,19 @@
 # Configuration for future Apache / cPanel deployment.
 
 # ----------------------------------------------------------------------
-# 1. Custom Error Documents
+# 1. PHP entry point and custom errors
 # ----------------------------------------------------------------------
-ErrorDocument 404 /404.html
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.php
+Options -Indexes
 
 # ----------------------------------------------------------------------
 # 2. Canonical Host Redirect (non-www to www)
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteRule ^(index|about|contact|products|faq|privacy|terms)\.html$ /$1/ [R=301,L,NE]
+    RewriteRule ^categories/(sofa|mate|screen|flower|bouquet|mums|carnation)\.html$ /categories/$1/ [R=301,L,NE]
     RewriteRule ^categories/?$ /products/ [R=301,L]
     RewriteCond %{HTTP_HOST} ^msrtentmart\.com$ [NC]
     RewriteRule ^ https://www.msrtentmart.com%{REQUEST_URI} [R=301,L]
@@ -37,12 +41,10 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ----------------------------------------------------------------------
-# 4. Browser Caching (mod_expires)
+# 4. Browser Caching (static assets only)
 # ----------------------------------------------------------------------
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 1 month"
-
     # Images: 1 year
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/jpg "access plus 1 year"
@@ -56,12 +58,6 @@ ErrorDocument 404 /404.html
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
     ExpiresByType text/javascript "access plus 1 month"
-
-    # JSON Data: 1 day
-    ExpiresByType application/json "access plus 1 day"
-
-    # HTML: 1 hour
-    ExpiresByType text/html "access plus 1 hour"
 
     # Web Manifest & Fonts
     ExpiresByType application/manifest+json "access plus 1 week"
