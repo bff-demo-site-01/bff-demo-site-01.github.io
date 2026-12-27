@@ -302,25 +302,24 @@ function injectProductLists(html, file, route, base) {
     if (used.size !== groups.size || html.includes('<!-- PRODUCT-LIST:')) throw new Error(`${file}: missing or unfilled product list marker`);
     return html;
 }
-function categoryCards(base, useProductPhotos = false) {
+function categoryCards(base, isHome = false) {
     return data.categories.map(c => {
-        const poster = useProductPhotos ? null : c.id === 'mums' ? 'msr-big-mums-web' : c.id === 'carnation' ? 'msr-carnation-web' : null;
-        const productPhoto = useProductPhotos && c.id === 'mums'
-            ? { path: 'assets/images/products/mums/mm-pk-002.png', alt: 'Pink mum bloom, MSR Tent Mart, Trichy' }
-            : useProductPhotos && c.id === 'carnation'
-                ? { path: 'assets/images/products/carnation/mc-pk-001.png', alt: 'Pink carnation bloom, MSR Tent Mart, Trichy' }
-                : null;
-        const productEntry = productPhoto ? manifest.images[productPhoto.path] : null;
-        const image = productPhoto
-            ? `<div class="service-image category-product-image"><picture class="category-product-photo"><source type="image/webp" srcset="${base}${productEntry.webp}"><img src="${base}${productPhoto.path}" alt="${esc(productPhoto.alt)}" loading="lazy" decoding="async" width="${productEntry.width}" height="${productEntry.height}"></picture></div>`
-            : poster
-            ? `<picture class="category-poster"><source type="image/webp" srcset="${base}assets/images/gallery/${poster}.webp"><img src="${base}assets/images/gallery/${poster}.jpg" alt="${c.name} collection poster" loading="lazy" decoding="async"></picture>`
+        const poster = c.id === 'mums' ? 'msr-big-mums-web' : c.id === 'carnation' ? 'msr-carnation-web' : null;
+        const posterAlt = isHome && c.id === 'mums'
+            ? 'MSR Big Mums flower decoration, Trichy (பிக் மம்ஸ்)'
+            : isHome && c.id === 'carnation'
+                ? 'MSR Carnation flower decoration, Trichy (கார்னேஷன்)'
+                : `${c.name} collection poster`;
+        const image = poster
+            ? `<picture class="category-poster"><source type="image/webp" srcset="${base}assets/images/gallery/${poster}.webp"><img src="${base}assets/images/gallery/${poster}.jpg" alt="${esc(posterAlt)}" loading="lazy" decoding="async"></picture>`
             : `<div class="service-image" data-bg="${base}${esc(c.heroImage)}"><i class="${esc(c.icon)} position-absolute top-50 start-50 translate-middle"></i></div>`;
+        const posterProductId = c.id === 'mums' ? 'mums-big-mums' : c.id === 'carnation' ? 'carnation-poster' : null;
+        const productCount = data.products.filter(p => p.categoryId === c.id && !(isHome && p.id === posterProductId)).length;
         return `<div class="col-12 col-sm-6 col-lg-3 mb-4">
-        <div class="service-card${poster || productPhoto ? ' group-photo-card' : ''}">
+        <div class="service-card${poster ? ' group-photo-card' : ''}">
             ${poster ? `<div class="service-image poster-service-image">${image}</div>` : image}
             <h3 class="h4">${esc(c.name)} Collection</h3><p>${esc(c.description)}</p>
-            <span class="badge mb-3">${data.products.filter(p => p.categoryId === c.id).length} items</span>
+            <span class="badge mb-3">${productCount} items</span>
             <a href="${base}${esc(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View ${esc(c.name)} Collection</a>
         </div></div>`;
     }).join('\n');
