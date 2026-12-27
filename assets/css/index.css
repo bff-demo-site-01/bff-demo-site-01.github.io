@@ -80,14 +80,6 @@ header {
     white-space: nowrap;
 }
 
-.nav-label-desktop {
-    color: var(--color-text);
-    font-size: 0.95rem;
-    font-weight: 500;
-    font-family: var(--font-primary);
-    white-space: nowrap;
-}
-
 .nav-link-desktop::after {
     content: '';
     position: absolute;
@@ -119,10 +111,6 @@ header {
     }
 
     .nav-menu {
-        display: none;
-    }
-
-    .nav-label-item {
         display: none;
     }
 
@@ -1183,44 +1171,6 @@ body.dark-mode .nav-logo img {
     outline-offset: 4px;
 }
 
-.gallery-item-poster {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    background: var(--color-bg);
-}
-
-.gallery-item-poster img {
-    width: 100%;
-    height: 100%;
-    object-fit: scale-down;
-}
-
-.gallery-item-poster::before {
-    display: none;
-}
-
-.gallery-item-poster .gallery-item-content,
-.gallery-item-poster:hover .gallery-item-content {
-    position: static;
-    padding: 0.75rem;
-    color: var(--color-text);
-    text-align: center;
-    transform: none;
-}
-
-.gallery-item-1,
-.gallery-item-4 {
-    grid-column: span 2;
-}
-
-@media (max-width: 768px) {
-
-    .gallery-item-1,
-    .gallery-item-4 {
-        grid-column: span 1;
-    }
-}
-
 .gallery-item::before {
     content: '';
     position: absolute;
@@ -1711,6 +1661,13 @@ footer {
     .section-title {
         font-size: 1.875rem;
     }
+}
+
+.section-subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
 }
 
 

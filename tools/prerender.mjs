@@ -293,7 +293,8 @@ function injectProductLists(html, file, route, base) {
     html = html.replace(/<!-- PRODUCT-LIST:([\w-]+) -->/g, (_, id, offset, source) => {
         if (!groups.has(id) || used.has(id)) throw new Error(`${file}: unknown or repeated product list ${id}`);
         used.add(id);
-        const cards = groups.get(id).map(product => renderProductCard(product, categoriesById.get(id), route, base));
+        const products = isIndex ? groups.get(id) : groups.get(id).filter(product => !['mums-big-mums', 'carnation-poster'].includes(product.id));
+        const cards = products.map(product => renderProductCard(product, categoriesById.get(id), route, base));
         // Category blocks have one extra LF between cards. Existing markers trim the first card.
         const result = cards.join(isIndex ? '\n\n' : '\n\n\n');
         return source.slice(0, offset).endsWith('<!-- PRODUCTS:START -->\n') ? result.trimStart() : result;
@@ -441,7 +442,7 @@ for (const [file, route, title, description] of pages) {
                 return `<p class="text-center mb-3"><strong style="color: var(--color-primary);">Serving Trichy and Tamil Nadu since ${esc(config.FOUNDING_YEAR)}.</strong></p>`;
             }
             const value = file === 'about/index.html' && key === 'INTRO'
-                ? 'MSR Tent Mart & Decorations supplies 79 event decoration items across 7 collections: sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. The shop has served Trichy and Tamil Nadu since 2017, for rent, for sale and with full decoration.'
+                ? 'MSR Tent Mart & Decorations supplies various event decoration items across several collections: sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. The shop has served Trichy and Tamil Nadu since 2017, for rent, for sale and with full decoration.'
                 : esc(config[key]);
             return open + value + '</p>';
         });
@@ -477,7 +478,8 @@ for (const [file, route, title, description] of pages) {
     }
     if (category) {
         html = fill(html, /<p class="hero-description"[^>]*>/, esc(category.description));
-        html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${category.productCount} Items)`);
+        const visibleProductCount = category.productCount - (['mums', 'carnation'].includes(category.id) ? 1 : 0);
+        html = fill(html, /<h2 class="section-title"[^>]*>/, `${esc(category.name)} Collection (${visibleProductCount} Items)`);
     } else if (file === 'categories/index.html') html = fill(html, /<div class="row gap-responsive" id="categories-grid"[^>]*>/, marker('CATEGORIES', categoryCards(base)), true);
 
     if (file === 'about/index.html') {
