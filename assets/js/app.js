@@ -10,11 +10,8 @@ const SITE_CONFIG = globalThis.MSR_SITE_CONFIG;
 
 const CATALOGUE_CONFIG = {
     whatsappStatus: 'CONFIRMED',
-    whatsappEnabled: true,
-    catalogueJsonPath: 'assets/json/products.json'
+    whatsappEnabled: true
 };
-
-let _catalogueCache = null;
 
 // ==========================================
 // 2. PATH & URL RESOLUTION
@@ -55,20 +52,10 @@ function escapeHtml(str) {
 // ==========================================
 // 3. CATALOGUE DATA & IMAGE MANIFEST ACCESS
 // ==========================================
-async function fetchCatalogueData() {
-    if (_catalogueCache) return _catalogueCache;
-    const jsonUrl = resolveAssetPath(CATALOGUE_CONFIG.catalogueJsonPath);
-    try {
-        const response = await fetch(jsonUrl);
-        if (!response.ok) {
-            throw new Error(`HTTP error ${response.status} fetching catalogue`);
-        }
-        _catalogueCache = await response.json();
-        return _catalogueCache;
-    } catch (error) {
-        console.error('Failed to load catalogue data:', error);
-        throw error;
-    }
+function getCatalogueData() {
+    const catalogue = document.getElementById('catalogue-data');
+    if (!catalogue) throw new Error('Embedded catalogue data is missing');
+    return JSON.parse(catalogue.textContent);
 }
 
 // ==========================================
@@ -87,7 +74,7 @@ function buildEnquiryMessage(product, category, pageHref = window.location.href)
 
 async function handleProductEnquiry(productCode) {
     try {
-        const data = await fetchCatalogueData();
+        const data = getCatalogueData();
         const product = data.products.find(p => p.code === productCode || p.id === productCode);
         if (!product) {
             console.error('Product not found for enquiry:', productCode);
@@ -199,11 +186,12 @@ function handleProductImageError(imgEl, code) {
 // ==========================================
 function initProductImageLoaders(container) {
     const root = container || document;
+    const catalogue = getCatalogueData();
     // Retain the existing current-page URL in prefilled enquiries after hydration.
     root.querySelectorAll('a.btn-enquire').forEach(link => {
-        const product = _catalogueCache?.products.find(p => p.id === link.closest('[id]')?.id);
+        const product = catalogue.products.find(p => p.id === link.closest('[id]')?.id);
         if (product) {
-            const category = _catalogueCache.categories.find(c => c.id === product.categoryId);
+            const category = catalogue.categories.find(c => c.id === product.categoryId);
             link.href = `https://wa.me/${product.whatsappNumber}?text=${encodeURIComponent(buildEnquiryMessage(product, category))}`;
         }
     });
@@ -273,7 +261,7 @@ function initLazyBackgrounds(container) {
 // ==========================================
 async function initCategoryPage(categoryId) {
     try {
-        const data = await fetchCatalogueData();
+        const data = getCatalogueData();
         const category = data.categories.find(c => c.id.toLowerCase() === categoryId.toLowerCase());
         if (!category) {
             console.error('Unknown category ID:', categoryId);
@@ -559,7 +547,7 @@ async function initHomePage() {
     };
 
     try {
-        const data = await fetchCatalogueData();
+        const data = getCatalogueData();
         const servicesRow = document.querySelector('#services .row.gap-responsive');
         if (servicesRow && servicesRow.dataset.prerendered !== 'true') {
             // Render dynamic category cards
@@ -588,7 +576,7 @@ async function initHomePage() {
 // ==========================================
 async function initCategoriesPage() {
     try {
-        const data = await fetchCatalogueData();
+        const data = getCatalogueData();
         const grid = document.getElementById('categories-grid');
         if (!grid) return;
 

@@ -1,6 +1,6 @@
-/scripts/
 /review-screenshots-round2/
 /Google-Drive-Images
+/scripts/
 scratch/
 tmp/
 test/
@@ -21,9 +21,9 @@ Thumbs.db
 .idea/
 node_modules/
 graphify-out/
+docs/
 
 builder/
 *zip
 *.zip
 *.bak
-docs/

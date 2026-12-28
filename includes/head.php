@@ -72,4 +72,5 @@ if ($is_home) {
 <meta name="twitter:url" content="<?= e(url($canonical_path)) ?>">
 <meta name="twitter:image" content="<?= e(url('assets/images/gallery/msr-tent-mart-hero-img-opt.jpg')) ?>">
 <meta name="twitter:site_name" content="<?= e(SITE_NAME) ?>">
+<script type="application/json" id="catalogue-data"><?= json_encode(products_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?></script>
 <?= $head_jsonld ?>
