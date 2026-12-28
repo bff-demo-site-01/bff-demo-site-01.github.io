@@ -64,13 +64,18 @@ if ($is_home) {
 <meta property="og:title" content="<?= e($page_title) ?>">
 <meta property="og:description" content="<?= e($page_description) ?>">
 <meta property="og:url" content="<?= e(url($canonical_path)) ?>">
-<meta property="og:image" content="<?= e(url('assets/images/gallery/msr-tent-mart-hero-img-opt.jpg')) ?>">
+<meta property="og:image" content="<?= e(url('assets/images/og/msr-og-1200x630.jpg')) ?>">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MSR Tent Mart wedding tent setup with floral canopy and dining table in Trichy">
 <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= e($page_title) ?>">
 <meta name="twitter:description" content="<?= e($page_description) ?>">
 <meta name="twitter:url" content="<?= e(url($canonical_path)) ?>">
-<meta name="twitter:image" content="<?= e(url('assets/images/gallery/msr-tent-mart-hero-img-opt.jpg')) ?>">
+<meta name="twitter:image" content="<?= e(url('assets/images/og/msr-og-1200x630.jpg')) ?>">
+<meta name="twitter:image:alt" content="MSR Tent Mart wedding tent setup with floral canopy and dining table in Trichy">
 <meta name="twitter:site_name" content="<?= e(SITE_NAME) ?>">
 <script type="application/json" id="catalogue-data"><?= json_encode(products_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?></script>
 <?= $head_jsonld ?>

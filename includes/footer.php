@@ -7,7 +7,7 @@
                 <div class="footer-brand-column">
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
-                            <picture><source type="image/webp" srcset="/assets/images/msr-tent-mart-logo-1.webp"><img src="/assets/images/msr-tent-mart-logo-1.png" alt="MSR Tent Mart &amp; Decorations logo" class="footer-brand-logo" width="1044" height="509" loading="lazy" decoding="async" /></picture>
+                            <picture><source type="image/webp" srcset="/assets/images/msr-tent-mart-logo-208.webp"><img src="/assets/images/msr-tent-mart-logo-208.png" alt="MSR Tent Mart &amp; Decorations logo" class="footer-brand-logo" width="208" height="101" loading="lazy" decoding="async" /></picture>
                         </div>
                         <div class="footer-brand-title">MSR TENT MART</div>
                     </div>

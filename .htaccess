@@ -13,6 +13,8 @@ Options -Indexes
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Block direct access to server-side folders
+    RewriteRule ^(includes|data)/ - [F,L]
     RewriteRule ^(index|about|contact|products|faq|privacy|terms)\.html$ /$1/ [R=301,L,NE]
     RewriteRule ^categories/(sofa|mate|screen|flower|bouquet|mums|carnation)\.html$ /categories/$1/ [R=301,L,NE]
     RewriteRule ^categories/?$ /products/ [R=301,L]
