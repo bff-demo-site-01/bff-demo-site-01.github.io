@@ -19,3 +19,7 @@ const FACEBOOK = 'https://www.facebook.com/profile.php?id=61552281945753';
 const YOUTUBE = 'https://youtube.com/@msrtentmartdecorationmaterials';
 const COPYRIGHT_YEAR = '2026';
 const FOUNDING_YEAR = '2017';
+const MAPS_URL = 'https://maps.app.goo.gl/oxyQLmwmkygmHtnC6?g_st=ac';
+const OPENING_OPENS = '09:00';
+const OPENING_CLOSES = '20:00';
+const OPENING_DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];

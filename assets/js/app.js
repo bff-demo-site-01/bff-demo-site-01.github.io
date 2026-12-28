@@ -9,7 +9,6 @@
 const SITE_CONFIG = globalThis.MSR_SITE_CONFIG;
 
 const CATALOGUE_CONFIG = {
-    whatsappStatus: 'CONFIRMED',
     whatsappEnabled: true
 };
 
@@ -549,7 +548,7 @@ async function initHomePage() {
     try {
         const data = getCatalogueData();
         const servicesRow = document.querySelector('#services .row.gap-responsive');
-        if (servicesRow && servicesRow.dataset.prerendered !== 'true') {
+        if (servicesRow) {
             // Render dynamic category cards
             servicesRow.innerHTML = data.categories.map(c => `
                 <div class="col-12 col-sm-6 col-lg-3 mb-4">
@@ -568,38 +567,6 @@ async function initHomePage() {
         initLazyBackgrounds(document);
     } catch (err) {
         console.error('Failed to init homepage services:', err);
-    }
-}
-
-// ==========================================
-// 8A. ALL-CATEGORIES PAGE INITIALIZATION
-// ==========================================
-async function initCategoriesPage() {
-    try {
-        const data = getCatalogueData();
-        const grid = document.getElementById('categories-grid');
-        if (!grid) return;
-
-        if (grid.dataset.prerendered === 'true') { initLazyBackgrounds(grid); return; }
-        const sorted = [...data.categories].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
-
-        grid.innerHTML = sorted.map(c => `
-            <div class="col-12 col-sm-6 col-lg-3 mb-4">
-                <div class="service-card">
-                    <div class="service-image" data-bg="${resolveAssetPath(c.heroImage)}">
-                        <i class="${c.icon} position-absolute top-50 start-50 translate-middle"></i>
-                    </div>
-                    <h3 class="h4">${escapeHtml(c.name)} Collection</h3>
-                    <p>${escapeHtml(c.description)}</p>
-                    <span class="badge mb-3">${c.productCount} items</span>
-                    <a href="${resolveAssetPath(c.pageUrl)}" class="btn btn-sm btn-outline-primary mt-auto">View Collection</a>
-                </div>
-            </div>
-        `).join('');
-
-        initLazyBackgrounds(grid);
-    } catch (err) {
-        console.error('Failed to init categories page:', err);
     }
 }
 
@@ -633,7 +600,7 @@ function getSharedContactBlockHtml(options = {}) {
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-flex align-items-center justify-content-center gap-2 w-100"><i class="fab fa-whatsapp fs-5" aria-hidden="true"></i> ${escapeHtml(cta?.buttonLabel ?? 'Enquiry on WhatsApp')}</a>
             <div class="contact-detail-list"><h2 class="contact-details-heading">Contact details</h2>
             <div class="contact-detail-row"><span class="contact-detail-icon"><i class="far fa-clock" aria-hidden="true"></i></span><div><div class="contact-detail-label">Hours</div><div class="contact-detail-value" data-opening-hours>${hours}</div></div></div>
-            <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-phone" aria-hidden="true"></i></span><div><div class="contact-detail-label">Call or WhatsApp</div><div class="contact-detail-value"><a href="tel:+916384500051">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a> <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone" aria-label="Copy phone number" data-phone="${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}" onclick="copyContactPhone(this)">Copy</button></div></div></div>
+            <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-phone" aria-hidden="true"></i></span><div><div class="contact-detail-label">Call or WhatsApp</div><div class="contact-detail-value"><a href="tel:${escapeHtml(SITE_CONFIG.WHATSAPP_E164)}">${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}</a> <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone" aria-label="Copy phone number" data-phone="${escapeHtml(SITE_CONFIG.WHATSAPP_DISPLAY)}" onclick="copyContactPhone(this)">Copy</button></div></div></div>
             <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span><div><div class="contact-detail-label">Email</div><div class="contact-detail-value"><a href="mailto:${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}">${escapeHtml(SITE_CONFIG.BUSINESS_EMAIL)}</a><br><a href="mailto:${escapeHtml(SITE_CONFIG.SUPPORT_EMAIL)}">${escapeHtml(SITE_CONFIG.SUPPORT_EMAIL)}</a></div></div></div>
             <div class="contact-detail-row"><span class="contact-detail-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span><div><div class="contact-detail-label">Address</div><div class="contact-detail-value" data-shop-address>${address}<br>${directions}</div></div></div></div><div class="copy-status-sr visually-hidden" aria-live="polite"></div></div>`;
     }

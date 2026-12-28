@@ -73,6 +73,30 @@
     <?php if (in_array($canonical_path, ['/','/about/','/contact/','/faq/','/privacy/','/terms/','/404/'], true)): ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
     <?php endif; ?>
-    <script src="/assets/js/site-config.js"></script>
+    <script>
+    window.MSR_SITE_CONFIG = <?= json_encode([
+        'SITE_URL' => SITE_DOMAIN,
+        'FOUNDING_YEAR' => FOUNDING_YEAR,
+        'BUSINESS_NAME' => SITE_NAME,
+        'SHORT_NAME' => SITE_SHORT_NAME,
+        'WHATSAPP_NUMBER' => WHATSAPP,
+        'WHATSAPP_DISPLAY' => substr(WHATSAPP, 2),
+        'WHATSAPP_E164' => PHONE_E164,
+        'ADDRESS_DISPLAY' => ADDRESS,
+        'DIRECTIONS_URL' => MAPS_URL,
+        'BUSINESS_EMAIL' => EMAIL,
+        'SUPPORT_EMAIL' => SUPPORT_EMAIL,
+        'OPENING_HOURS' => [
+            'dayOfWeek' => OPENING_DAYS,
+            'opens' => OPENING_OPENS,
+            'closes' => OPENING_CLOSES,
+        ],
+        'SOCIAL' => [
+            'instagram' => INSTAGRAM,
+            'facebook' => FACEBOOK,
+            'youtube' => YOUTUBE,
+        ],
+    ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
+    </script>
     <script src="/assets/js/app.js"></script>
 </div>

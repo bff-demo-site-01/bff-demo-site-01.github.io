@@ -226,34 +226,6 @@ body.dark-mode {
     --primary-search-ring: rgba(217, 179, 106, 0.3);
 }
 
-/* Explicit Light Mode Overrides (via data-theme="light", html.light-mode, or body.light-mode) */
-[data-theme="light"],
-html.light-mode,
-body.light-mode {
-    --color-bg: #FAF7F2;
-    --color-surface: #FFFFFF;
-    --color-text: #1A1A1A;
-    --color-text-secondary: #5A5A5A;
-    --color-primary: #800000;
-    --color-primary-hover: #660000;
-    --color-on-primary: #FFFFFF;
-    --color-accent: #C5A059;
-    --color-accent-text: #7A6212;
-    --color-border: #E3DACB;
-    --color-footer-bg: #111827;
-    --color-footer-text: #F3F4F6;
-    --color-focus: #800000;
-    --color-disabled-text: #9E9E9E;
-    --color-disabled-bg: #EDEDED;
-    --color-btn-outline-text: var(--color-primary);
-    --color-btn-outline-border: var(--color-primary);
-    --color-btn-outline-hover-bg: var(--color-primary);
-    --color-btn-outline-hover-text: var(--color-on-primary);
-
-    /* Code Token (Fix 5) */
-    --color-code: var(--color-primary);
-}
-
 /* =======================================================================
    PHOTO & MEDIA PROTECTION
    Product/gallery photos: never recoloured, filtered, inverted or distorted in dark mode.
