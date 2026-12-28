@@ -512,3 +512,102 @@
     color: var(--color-text-secondary);
     margin-bottom: 1.5rem;
 }
+
+
+.faq-group {
+            margin-bottom: 2rem;
+        }
+
+        .faq-category {
+            margin: 0 0 0.875rem;
+            color: #800000;
+            font-size: 0.8125rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        [data-theme="dark"] .faq-category {
+            color: #F0B7B7;
+        }
+
+        .faq-category::after {
+            display: block;
+            width: 2rem;
+            height: 2px;
+            margin-top: 0.5rem;
+            background: #C5A059;
+            content: "";
+        }
+
+        .faq-card {
+            overflow: hidden;
+            border: 1px solid #E3DACB;
+            border-radius: var(--radius-md);
+            background: #FFFFFF;
+            color: #1A1A1A;
+        }
+
+        .faq-item {
+            border-inline-start: 2px solid transparent;
+        }
+
+        .faq-item + .faq-item {
+            border-top: 1px solid #E3DACB;
+        }
+
+        .faq-item[open] {
+            border-inline-start-color: #C5A059;
+            background: #FAF7F2;
+        }
+
+        .faq-summary {
+            display: grid;
+            grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .faq-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-summary:focus-visible {
+            outline: 2px solid #800000;
+            outline-offset: -3px;
+        }
+
+        .faq-item[open] > .faq-summary {
+            color: #800000;
+        }
+
+        .faq-number {
+            color: #7A6212;
+            font-size: 0.875rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .faq-chevron {
+            width: 0.5rem;
+            height: 0.5rem;
+            margin-inline-end: 0.25rem;
+            border: solid currentColor;
+            border-width: 0 2px 2px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+
+        .faq-item[open] .faq-chevron {
+            transform: translateY(2px) rotate(225deg);
+        }
+
+        .faq-answer {
+            margin: 0;
+            padding: 0 1rem 1rem 3.25rem;
+            color: #5A5A5A;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }

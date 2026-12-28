@@ -11,7 +11,7 @@ $active_nav = 'privacy';
 <head>
 <?php include __DIR__ . '/../includes/head.php'; ?>
 </head>
-<body>
+<body data-page-path="<?= e($canonical_path) ?>">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -90,13 +90,13 @@ $active_nav = 'privacy';
                                 Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
                             </p>
                             <div class="d-flex justify-content-center mb-3">
-                                <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
+                                <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
                                     <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
                                 </a>
                             </div>
                             <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
                                 <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
-                                <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">6384500051</a>
+                                <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold"><?= e(PHONE) ?></a>
                             </div>
                         </div>
                     </div>

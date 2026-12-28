@@ -11,7 +11,7 @@ $active_nav = 'faq';
 <head>
 <?php include __DIR__ . '/../includes/head.php'; ?>
 </head>
-<body>
+<body data-page-path="<?= e($canonical_path) ?>">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -19,106 +19,7 @@ $active_nav = 'faq';
 
     <main id="main-content" tabindex="-1">
 <section class="services-section py-5">
-    <style data-faq-accordion>
-        .faq-group {
-            margin-bottom: 2rem;
-        }
-
-        .faq-category {
-            margin: 0 0 0.875rem;
-            color: #800000;
-            font-size: 0.8125rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        [data-theme="dark"] .faq-category {
-            color: #F0B7B7;
-        }
-
-        .faq-category::after {
-            display: block;
-            width: 2rem;
-            height: 2px;
-            margin-top: 0.5rem;
-            background: #C5A059;
-            content: "";
-        }
-
-        .faq-card {
-            overflow: hidden;
-            border: 1px solid #E3DACB;
-            border-radius: var(--radius-md);
-            background: #FFFFFF;
-            color: #1A1A1A;
-        }
-
-        .faq-item {
-            border-inline-start: 2px solid transparent;
-        }
-
-        .faq-item + .faq-item {
-            border-top: 1px solid #E3DACB;
-        }
-
-        .faq-item[open] {
-            border-inline-start-color: #C5A059;
-            background: #FAF7F2;
-        }
-
-        .faq-summary {
-            display: grid;
-            grid-template-columns: 1.5rem minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 1rem;
-            cursor: pointer;
-            font-weight: 700;
-            list-style: none;
-        }
-
-        .faq-summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-summary:focus-visible {
-            outline: 2px solid #800000;
-            outline-offset: -3px;
-        }
-
-        .faq-item[open] > .faq-summary {
-            color: #800000;
-        }
-
-        .faq-number {
-            color: #7A6212;
-            font-size: 0.875rem;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .faq-chevron {
-            width: 0.5rem;
-            height: 0.5rem;
-            margin-inline-end: 0.25rem;
-            border: solid currentColor;
-            border-width: 0 2px 2px 0;
-            transform: translateY(-2px) rotate(45deg);
-        }
-
-        .faq-item[open] .faq-chevron {
-            transform: translateY(2px) rotate(225deg);
-        }
-
-        .faq-answer {
-            margin: 0;
-            padding: 0 1rem 1rem 3.25rem;
-            color: #5A5A5A;
-            font-size: 0.9375rem;
-            line-height: 1.6;
-        }
-    </style>
-    <div class="container-max mx-auto px-responsive">
+<div class="container-max mx-auto px-responsive">
         <div class="text-center mb-5">
             <h1 class="section-title">Frequently Asked Questions</h1>
             <div class="section-divider"></div>
@@ -135,7 +36,7 @@ $active_nav = 'faq';
                 <span data-faq-question>How do I get a price for my event?</span>
                 <span class="faq-chevron" aria-hidden="true"></span>
             </summary>
-            <p class="faq-answer" data-faq-answer>Prices are on request. Message us on WhatsApp at 6384500051 with the items you want and the date, and we reply within 1 day with the price and availability.</p>
+            <p class="faq-answer" data-faq-answer>Prices are on request. Message us on WhatsApp at <?= e(PHONE) ?> with the items you want and the date, and we reply within 1 day with the price and availability.</p>
         </details>
     </div>
 </section>
@@ -236,7 +137,7 @@ $active_nav = 'faq';
 </section>
 <!-- FAQ:END -->
                 <p>Message us on WhatsApp for prices and availability.</p>
-                <a data-faq-whatsapp href="https://wa.me/916384500051" class="btn btn-hero btn-hero-primary" target="_blank" rel="noopener noreferrer">Enquiry on WhatsApp</a>
+                <a data-faq-whatsapp href="<?= e(wa_link()) ?>" class="btn btn-hero btn-hero-primary" target="_blank" rel="noopener noreferrer">Enquiry on WhatsApp</a>
             </div>
         </div>
     </div>

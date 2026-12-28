@@ -5,16 +5,11 @@ $is_product_list = $head_path === '/products/';
 $is_category = preg_match('~^/categories/([a-z]+)/$~', $head_path, $category_match) === 1;
 $head_category = $is_category ? $category_match[1] : '';
 $head_css = ['/assets/css/variables-theme.css', '/assets/css/globals.css'];
-if (!$head_path || $head_path === '/') {
+if ($head_path !== '/404/') {
     $head_css[] = '/assets/css/index.css';
     $head_css[] = '/assets/css/catalogue.css';
-} elseif ($is_product_list || $is_category) {
-    $head_css[] = '/assets/css/index.css';
-    $head_css[] = '/assets/css/catalogue.css';
-} elseif ($head_path !== '/404/') {
-    $head_css[] = '/assets/css/catalogue.css';
-    $head_css[] = '/assets/css/index.css';
 }
+$head_css[] = '/assets/css/footer.css';
 
 if ($is_home) {
     $head_jsonld = jsonld_render([jsonld_organization(), jsonld_website()]);
@@ -62,17 +57,17 @@ if ($is_home) {
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <meta name="theme-color" content="#800000">
-<title><?= e(html_entity_decode($page_title, ENT_QUOTES, 'UTF-8')) ?></title>
+<title><?= e($page_title) ?></title>
 <meta name="description" content="<?= e($page_description) ?>">
 <link rel="canonical" href="<?= e(url($canonical_path)) ?>">
 <meta property="og:type" content="website">
-<meta property="og:title" content="<?= e(html_entity_decode($page_title, ENT_QUOTES, 'UTF-8')) ?>">
+<meta property="og:title" content="<?= e($page_title) ?>">
 <meta property="og:description" content="<?= e($page_description) ?>">
 <meta property="og:url" content="<?= e(url($canonical_path)) ?>">
 <meta property="og:image" content="<?= e(url('assets/images/gallery/msr-tent-mart-hero-img-opt.jpg')) ?>">
 <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<?= e(html_entity_decode($page_title, ENT_QUOTES, 'UTF-8')) ?>">
+<meta name="twitter:title" content="<?= e($page_title) ?>">
 <meta name="twitter:description" content="<?= e($page_description) ?>">
 <meta name="twitter:url" content="<?= e(url($canonical_path)) ?>">
 <meta name="twitter:image" content="<?= e(url('assets/images/gallery/msr-tent-mart-hero-img-opt.jpg')) ?>">

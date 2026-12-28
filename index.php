@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/functions.php';
-$page_title = 'Wedding &amp; Event Materials in Trichy | MSR Tent Mart';
+$page_title = 'Wedding & Event Materials in Trichy | MSR Tent Mart';
 $page_description = 'Wedding and event decoration materials for rent, for sale and decoration in Trichy and all over Tamil Nadu. Enquire on WhatsApp.';
 $canonical_path = '/';
 $active_nav = 'home';
@@ -11,7 +11,7 @@ $active_nav = 'home';
 <head>
 <?php include __DIR__ . '/includes/head.php'; ?>
 </head>
-<body>
+<body data-page-path="<?= e($canonical_path) ?>">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -165,55 +165,55 @@ $active_nav = 'home';
 
 
 
-                <div class="row gap-responsive mt-5" data-prerendered="true">
+                <div class="row gap-responsive mt-5" data-server-rendered="true">
 <!-- CATEGORIES:START -->
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card">
             <div class="service-image" data-bg="assets/images/products/sofa/ms-w1-001.jpg"><i class="fas fa-couch position-absolute top-50 start-50 translate-middle"></i></div>
             <h3 class="h4">Sofa Collection</h3><p>Sofa sets for weddings and events. Ask on WhatsApp for prices and availability.</p>
-            <span class="badge mb-3">23 items</span>
+            <span class="badge mb-3"><?php /* sofa */ ?><?= e(product_count('sofa')) ?> items</span>
             <a href="categories/sofa/" class="btn btn-sm btn-outline-primary mt-auto">View Sofa Collection</a>
         </div></div>
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card">
             <div class="service-image" data-bg="assets/images/products/mate/mm-gy-001.jpg"><i class="fas fa-chair position-absolute top-50 start-50 translate-middle"></i></div>
             <h3 class="h4">Mate Collection</h3><p>Traditional seating for weddings and events. Ask on WhatsApp for prices and availability.</p>
-            <span class="badge mb-3">16 items</span>
+            <span class="badge mb-3"><?php /* mate */ ?><?= e(product_count('mate')) ?> items</span>
             <a href="categories/mate/" class="btn btn-sm btn-outline-primary mt-auto">View Mate Collection</a>
         </div></div>
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card">
             <div class="service-image" data-bg="assets/images/products/screen/ms-w-001.jpg"><i class="fas fa-columns position-absolute top-50 start-50 translate-middle"></i></div>
             <h3 class="h4">Screen Collection</h3><p>Decorative screens and backdrops for weddings and events.</p>
-            <span class="badge mb-3">6 items</span>
+            <span class="badge mb-3"><?php /* screen */ ?><?= e(product_count('screen')) ?> items</span>
             <a href="categories/screen/" class="btn btn-sm btn-outline-primary mt-auto">View Screen Collection</a>
         </div></div>
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card">
             <div class="service-image" data-bg="assets/images/products/flower/mf-pr-001.jpg"><i class="fas fa-flower position-absolute top-50 start-50 translate-middle"></i></div>
             <h3 class="h4">Flower Collection</h3><p>Artificial flowers, floral runners and hanging flower sets for weddings and events.</p>
-            <span class="badge mb-3">16 items</span>
+            <span class="badge mb-3"><?php /* flower */ ?><?= e(product_count('flower')) ?> items</span>
             <a href="categories/flower/" class="btn btn-sm btn-outline-primary mt-auto">View Flower Collection</a>
         </div></div>
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card">
             <div class="service-image" data-bg="assets/images/products/bouquet/mf-bw-017.jpg"><i class="fas fa-seedling position-absolute top-50 start-50 translate-middle"></i></div>
             <h3 class="h4">Bouquet Collection</h3><p>Bouquets for weddings and events. Ask on WhatsApp for prices and availability.</p>
-            <span class="badge mb-3">4 items</span>
+            <span class="badge mb-3"><?php /* bouquet */ ?><?= e(product_count('bouquet')) ?> items</span>
             <a href="categories/bouquet/" class="btn btn-sm btn-outline-primary mt-auto">View Bouquet Collection</a>
         </div></div>
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card group-photo-card">
             <div class="service-image poster-service-image"><picture class="category-poster"><source type="image/webp" srcset="assets/images/gallery/msr-big-mums-web.webp"><img src="assets/images/gallery/msr-big-mums-web.jpg" alt="MSR Big Mums flower decoration, Trichy (பிக் மம்ஸ்)" loading="lazy" decoding="async" width="1024" height="1168"></picture></div>
             <h3 class="h4">Mums Collection</h3><p>Mums collection for wedding and event decoration. Ask on WhatsApp for prices and availability.</p>
-            <span class="badge mb-3">6 items</span>
+            <span class="badge mb-3"><?php /* mums */ ?><?= e(product_count('mums')) ?> items</span>
             <a href="categories/mums/" class="btn btn-sm btn-outline-primary mt-auto">View Mums Collection</a>
         </div></div>
 <div class="col-12 col-sm-6 col-lg-3 mb-4">
         <div class="service-card group-photo-card">
             <div class="service-image poster-service-image"><picture class="category-poster"><source type="image/webp" srcset="assets/images/gallery/msr-carnation-web.webp"><img src="assets/images/gallery/msr-carnation-web.jpg" alt="MSR Carnation flower decoration, Trichy (கார்னேஷன்)" loading="lazy" decoding="async" width="1024" height="1168"></picture></div>
             <h3 class="h4">Carnation Collection</h3><p>Carnation collection for wedding and event decoration. Ask on WhatsApp for prices and availability.</p>
-            <span class="badge mb-3">5 items</span>
+            <span class="badge mb-3"><?php /* carnation */ ?><?= e(product_count('carnation')) ?> items</span>
             <a href="categories/carnation/" class="btn btn-sm btn-outline-primary mt-auto">View Carnation Collection</a>
         </div></div>
 <!-- CATEGORIES:END -->
@@ -360,7 +360,7 @@ $active_nav = 'home';
 
                     </div>
 
-                    <a data-instagram-photos href="https://www.instagram.com/msr.tentmart.decorations" target="_blank" rel="noopener noreferrer" class="gallery-view-all">See more event photos on Instagram <i class="fas fa-arrow-right"></i></a>
+                    <a data-instagram-photos href="<?= e(INSTAGRAM) ?>" target="_blank" rel="noopener noreferrer" class="gallery-view-all">See more event photos on Instagram <i class="fas fa-arrow-right"></i></a>
 
                 </div>
 
@@ -369,21 +369,7 @@ $active_nav = 'home';
                 <div class="gallery-grid">
 
                     <!-- Lazy background loading with noscript fallback for no-JS environments -->
-                    <noscript>
-                        <style>
-                            .gallery-item-1 {
-                                background-image: url('assets/images/products/sofa-white-ms-w1-001.jpg') !important;
-                            }
 
-                            .gallery-item-2 {
-                                background-image: url('assets/images/products/mate-5223-grey-mm-gy-001.jpg') !important;
-                            }
-
-                            .gallery-item-3 {
-                                background-image: url('assets/images/products/flower-pink-rose-mf-pr-001.jpg') !important;
-                            }
-                        </style>
-                    </noscript>
 
                     <a href="/categories/sofa/" class="gallery-item gallery-item-1"
                         data-bg="assets/images/products/sofa-white-ms-w1-001.jpg"
@@ -476,22 +462,22 @@ $active_nav = 'home';
                 Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
             </p>
             <div class="d-flex justify-content-center mb-3">
-                <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
+                <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
                     <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
                 </a>
             </div>
             <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
                 <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
                 <span class="d-inline-flex align-items-center gap-2">
-                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">6384500051</a>
-                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy phone number" data-phone="6384500051" onclick="copyContactPhone(this)">
+                    <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold"><?= e(PHONE) ?></a>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-copy-phone d-inline-flex align-items-center gap-1 py-0 px-2" aria-label="Copy phone number" data-phone="<?= e(PHONE) ?>" onclick="copyContactPhone(this)">
                         <i class="far fa-copy" aria-hidden="true"></i>
                         <span class="copy-btn-text">Copy</span>
                     </button>
                 </span>
             </div>
-            <p class="small mt-2 mb-0" data-opening-hours>Open: 9 AM - 8 PM (All days)</p>
-            <p class="mt-3 mb-0" data-shop-address>7/342 Ganesapuram, Trichy - 620014<br><a href="https://maps.app.goo.gl/oxyQLmwmkygmHtnC6?g_st=ac" target="_blank" rel="noopener noreferrer">Get directions</a></p>
+            <p class="small mt-2 mb-0" data-opening-hours>Open: <?= e(HOURS) ?> (All days)</p>
+            <p class="mt-3 mb-0" data-shop-address><?= e(ADDRESS) ?><br><a href="https://maps.app.goo.gl/oxyQLmwmkygmHtnC6?g_st=ac" target="_blank" rel="noopener noreferrer">Get directions</a></p>
             <div class="copy-status-sr visually-hidden" aria-live="polite"></div>
 
         </div>
@@ -509,60 +495,5 @@ $active_nav = 'home';
     <!-- Footer -->
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
-
-
-
-
-    <script>
-
-        document.addEventListener('DOMContentLoaded', async function () {
-
-            
-
-
-
-            // Animate page sections
-
-            const sections = document.querySelectorAll('section');
-
-            const observerOptions = {
-
-                threshold: 0.1
-
-            };
-
-
-
-            const observer = new IntersectionObserver(function (entries) {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add('animate-fade-in');
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            }, observerOptions);
-
-
-
-            sections.forEach(section => {
-
-                observer.observe(section);
-
-            });
-
-
-
-        });
-
-    </script>
-
-
 </body>
 </html>

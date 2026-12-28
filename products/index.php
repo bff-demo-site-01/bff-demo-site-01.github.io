@@ -11,10 +11,10 @@ $active_nav = 'products';
 <head>
 <?php include __DIR__ . '/../includes/head.php'; ?>
 </head>
-<body>
+<body data-page-path="<?= e($canonical_path) ?>">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <!-- Header will be loaded dynamically -->
+
     <?php include __DIR__ . '/../includes/header.php'; ?>
 
     <main id="main-content" tabindex="-1">
@@ -90,7 +90,7 @@ $active_nav = 'products';
                 </h1>
                 <p class="hero-description" data-site-text="INTRO">We supply premium wedding and event decoration materials, including sofa sets, traditional seating, decorative screens, artificial flowers, bouquets and other event essentials. We help customers create elegant and memorable event spaces.</p>
                 <div class="hero-buttons">
-                    <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials."
+                    <a href="<?= e(wa_link()) ?>"
                         target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary"><i
                             class="fab fa-whatsapp me-2"></i>Enquire on WhatsApp</a>
                     <a href="../" class="btn btn-hero btn-hero-secondary">Back to Home</a>
@@ -119,13 +119,13 @@ $active_nav = 'products';
     <?php endforeach; ?>
 </div>
 <div class="results-count-bar text-center" id="results-count">Showing <strong><?= e(count(products())) ?></strong> of <?= e(count(products())) ?> products</div>
-<div class="row gap-responsive" id="all-products-grid" data-prerendered="true">
+<div class="row gap-responsive" id="all-products-grid" data-server-rendered="true">
 <?php
 $product_data = products();
 $category_names = ['sofa'=>'Sofa','mate'=>'Mate','screen'=>'Screen','flower'=>'Flower','bouquet'=>'Bouquet','mums'=>'Mums','carnation'=>'Carnation'];
 foreach ($category_names as $category_id => $category_name) {
     echo '<section class="col-12" aria-labelledby="group-' . e($category_id) . '"><h2 class="h3 section-title mb-4" id="group-' . e($category_id) . '">' . e($category_name) . ' Collection</h2><div class="row gap-responsive">';
-    foreach (products_in($category_id) as $product) render_product_card($product);
+    foreach (products_in($category_id) as $product) render_product_card($product, 'products/');
     echo '</div></section>';
 }
 ?>
@@ -134,7 +134,7 @@ foreach ($category_names as $category_id => $category_name) {
 </div>
     </main>
 
-    <!-- Footer will be loaded dynamically -->
+
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
 </body>

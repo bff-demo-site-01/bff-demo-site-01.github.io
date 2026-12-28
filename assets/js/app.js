@@ -366,7 +366,7 @@ async function initCategoryPage(categoryId) {
 // ==========================================
 async function initAllProductsPage() {
     try {
-        const grid = document.querySelector('#products-container #all-products-grid[data-prerendered]');
+        const grid = document.querySelector('#products-container #all-products-grid[data-server-rendered]');
         if (!grid) return;
         const groups = Array.from(grid.children, section => {
             const row = section.querySelector('.row.gap-responsive');
@@ -809,107 +809,11 @@ function renderContactSocial() {
 // 9. SHARED COMPONENTS & NAVIGATION
 // ==========================================
 async function loadComponents() {
-    const basePath = getBasePath();
-    const headerElement = document.getElementById('header-placeholder');
-    const headerPlaceholder = headerElement?.dataset.prerendered === 'true' ? null : headerElement;
-    const footerElement = document.getElementById('footer-placeholder');
-    const footerPlaceholder = footerElement?.dataset.prerendered === 'true' ? null : footerElement;
-
-    if (!headerPlaceholder && !footerPlaceholder) {
-        renderSharedContactBlocks();
-        renderContactSocial();
-        setActiveNavigation();
-        initNavigation();
-        initLazyBackgrounds();
-        initHeroCarousel();
-        updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
-        return;
-    }
-
-    try {
-        const fetches = [];
-        if (headerPlaceholder) fetches.push(fetch(basePath + 'layout/header.html'));
-        if (footerPlaceholder) fetches.push(fetch(basePath + 'layout/footer.html'));
-
-        const responses = await Promise.all(fetches);
-        let respIdx = 0;
-
-        if (headerPlaceholder) {
-            const hResp = responses[respIdx++];
-            if (hResp.ok) {
-                const html = await hResp.text();
-                headerPlaceholder.innerHTML = html;
-                adaptComponentLinks(headerPlaceholder, basePath);
-            }
-        }
-
-        if (footerPlaceholder) {
-            const fResp = responses[respIdx++];
-            if (fResp.ok) {
-                const html = await fResp.text();
-                footerPlaceholder.innerHTML = html;
-                adaptComponentLinks(footerPlaceholder, basePath);
-            }
-        }
-
-        renderSharedContactBlocks();
-        renderContactSocial();
-        setActiveNavigation();
-        initNavigation();
-        initLazyBackgrounds();
-        initHeroCarousel();
-        updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
-    } catch (error) {
-        console.error('Error loading shared components:', error);
-    }
-}
-
-function adaptComponentLinks(container, basePath) {
-    if (basePath === './' || basePath === '/') {
-        container.querySelectorAll('[href^="../"], [src^="../"], [srcset^="../"]').forEach(el => {
-            for (const attribute of ['href', 'src', 'srcset']) {
-                const value = el.getAttribute(attribute);
-                if (value?.startsWith('../')) el.setAttribute(attribute, value.replace(/^\.\.\//, basePath));
-            }
-        });
-    }
-}
-
-function setActiveNavigation() {
-    const path = window.location.pathname;
-    const isCategoriesIndex = path.endsWith('/categories/') || path.endsWith('/categories/index.html');
-    const isCategoryPage = path.includes('/categories/') && !isCategoriesIndex;
-    const isProducts = path.includes('/products/');
-    const isAbout = path.includes('/about/');
-    const isContact = path.includes('/contact/');
-    const isHome = (path.endsWith('/') || path.endsWith('index.html')) && !path.includes('/categories/') && !isProducts && !isAbout && !isContact && !path.includes('/privacy/') && !path.includes('/terms/') && !path.includes('/404/');
-
-    document.querySelectorAll('.nav-link-desktop').forEach(link => {
-        link.classList.remove('active');
-        const href = link.getAttribute('href') || '';
-
-        if (isHome) {
-            if (href === '/' || href === './' || href === 'index.html' || (href.endsWith('index.html') && !href.includes('#') && !href.includes('/'))) {
-                link.classList.add('active');
-            }
-        } else if (isCategoriesIndex) {
-            if (href === '/categories/' || href.includes('categories/index.html') || href.endsWith('/categories/')) {
-                link.classList.add('active');
-            }
-        } else if (isProducts || isCategoryPage) {
-            if (href.includes('products/')) {
-                link.classList.add('active');
-            }
-        } else if (isAbout) {
-            if (href.includes('about/')) {
-                link.classList.add('active');
-            }
-        } else if (isContact) {
-            if (href.includes('contact/')) {
-                link.classList.add('active');
-            }
-        }
-    });
+    renderSharedContactBlocks();
+    renderContactSocial();
+    initLazyBackgrounds();
+    initHeroCarousel();
+    updateThemeToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
 }
 
 function initNavigation() {
@@ -979,7 +883,6 @@ function initNavigation() {
 }
 
 window.initNavigation = initNavigation;
-window.setActiveNavigation = setActiveNavigation;
 
 // ==========================================
 // 10. HERO IMAGE CAROUSEL ENGINE (V8)
@@ -1365,6 +1268,25 @@ function initThemeListeners() {
     applyTheme(getStoredTheme() || getSystemTheme());
 }
 
+async function initializeSitePage() {
+    await loadComponents();
+    const pagePath = document.body?.dataset.pagePath || '/';
+    if (pagePath === '/') await initHomePage();
+    else if (pagePath === '/products/') await initAllProductsPage();
+    else if (/^\/categories\/(sofa|mate|screen|flower|bouquet|mums|carnation)\/$/.test(pagePath)) await initCategoryPage(pagePath.split('/')[2]);
+
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fade-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    sections.forEach(section => observer.observe(section));
+}
+
 if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
@@ -1372,11 +1294,13 @@ if (typeof document !== 'undefined') {
             initHomeCarouselBackdrop();
             initThemeListeners();
             initNavigation();
+            initializeSitePage();
         });
     } else {
         initHeroCarousel();
         initHomeCarouselBackdrop();
         initThemeListeners();
         initNavigation();
+        initializeSitePage();
     }
 }

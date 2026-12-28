@@ -4,7 +4,7 @@
 # ----------------------------------------------------------------------
 # 1. PHP entry point and custom errors
 # ----------------------------------------------------------------------
-DirectoryIndex index.php index.html
+DirectoryIndex index.php
 ErrorDocument 404 /404.php
 Options -Indexes
 
@@ -45,14 +45,14 @@ Options -Indexes
 # ----------------------------------------------------------------------
 <IfModule mod_expires.c>
     ExpiresActive On
-    # Images: 1 year
-    ExpiresByType image/jpeg "access plus 1 year"
-    ExpiresByType image/jpg "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType image/gif "access plus 1 year"
-    ExpiresByType image/webp "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType image/x-icon "access plus 1 year"
+    # Images: 1 month
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
 
     # CSS & JavaScript: 1 month
     ExpiresByType text/css "access plus 1 month"

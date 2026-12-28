@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/functions.php';
-$page_title = 'About | MSR Tent Mart &amp; Decorations';
+$page_title = 'About | MSR Tent Mart & Decorations';
 $page_description = 'Learn about MSR Tent Mart in Trichy: wedding and event decoration materials for rent, for sale and decoration across Tamil Nadu.';
 $canonical_path = '/about/';
 $active_nav = 'about';
@@ -11,7 +11,7 @@ $active_nav = 'about';
 <head>
 <?php include __DIR__ . '/../includes/head.php'; ?>
 </head>
-<body>
+<body data-page-path="<?= e($canonical_path) ?>">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -121,15 +121,15 @@ $active_nav = 'about';
                                 Chat with us directly on WhatsApp to check availability, discuss custom requirements, or request pricing for our event decoration items.
                             </p>
                             <div class="d-flex justify-content-center mb-3">
-                                <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
+                                <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-hero btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2 px-4 py-2">
                                     <i class="fab fa-whatsapp fs-5"></i> Enquiry on WhatsApp
                                 </a>
                             </div>
                             <div class="contact-phone-wrapper d-flex align-items-center justify-content-center flex-wrap gap-2 fw-semibold mb-0">
                                 <span><i class="fab fa-whatsapp me-1 text-success"></i> Direct WhatsApp:</span>
-                                <a href="https://wa.me/916384500051?text=Hello%20MSR%20Tent%20Mart%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20event%20decoration%20materials." target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold">6384500051</a>
+                                <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener noreferrer" class="contact-card-phone-link text-nowrap fw-bold"><?= e(PHONE) ?></a>
                             </div>
-                            <p class="mt-3 mb-0"><i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:msrtent2026@gmail.com" class="contact-card-phone-link text-decoration-underline">msrtent2026@gmail.com</a></p>
+                            <p class="mt-3 mb-0"><i class="fas fa-envelope me-1"></i> Reach out on email: <a href="mailto:<?= e(EMAIL) ?>" class="contact-card-phone-link text-decoration-underline"><?= e(EMAIL) ?></a></p>
                         </div>
                     </div>
                 </div>
