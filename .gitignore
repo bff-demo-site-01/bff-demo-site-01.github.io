@@ -1,6 +1,5 @@
 /review-screenshots-round2/
 /Google-Drive-Images
-/scripts/
 scratch/
 tmp/
 test/
@@ -8,6 +7,7 @@ tests/
 screenshots/
 local-checks/
 *.py
+!scripts/*.py
 *.pyc
 __pycache__/
 *.log
@@ -21,7 +21,7 @@ Thumbs.db
 .idea/
 node_modules/
 graphify-out/
-docs/
+#docs/
 
 builder/
 *zip
