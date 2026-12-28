@@ -11,7 +11,7 @@ This is the PHP website for MSR Tent Mart & Decorations. PHP renders every page 
 - `assets/css/`, `assets/js/`, `assets/images/` — styles, browser interactions, and site images.
 - `products/index.php` — all products catalogue.
 - `categories/<category>/index.php` — one PHP page for each product category.
-- `about/`, `contact/`, `faq/`, `privacy/`, `terms/`, and `404/` — the other content pages.
+- `about/`, `contact/`, `faq/`, `privacy/`, `terms/` — the other content pages, plus `404.php` at the root for the custom error page.
 - `scripts/` — supporting maintenance scripts.
 
 ## Run locally

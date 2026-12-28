@@ -46,7 +46,7 @@ $active_nav = 'about';
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="p-4 border rounded-3 bg-white h-100 shadow-sm">
                                 <h3 class="h5 fw-bold text-dark"><i class="fas fa-couch text-danger me-2"></i>Sofa Collection</h3>
-                                <p class="text-muted small mb-2">23 items</p>
+                                <p class="text-muted small mb-2"><?= e(product_count('sofa')) ?> items</p>
                                 <p class="small text-secondary mb-3">Sofa sets for weddings and events. Ask on WhatsApp for prices and availability.</p>
                                 <a href="../categories/sofa/" class="small text-decoration-none fw-semibold category-card-link">View Sofas &rarr;</a>
                             </div>
@@ -54,7 +54,7 @@ $active_nav = 'about';
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="p-4 border rounded-3 bg-white h-100 shadow-sm">
                                 <h3 class="h5 fw-bold text-dark"><i class="fas fa-layer-group text-danger me-2"></i>Mate Collection</h3>
-                                <p class="text-muted small mb-2">16 items</p>
+                                <p class="text-muted small mb-2"><?= e(product_count('mate')) ?> items</p>
                                 <p class="small text-secondary mb-3">Traditional seating for weddings and events. Ask on WhatsApp for prices and availability.</p>
                                 <a href="../categories/mate/" class="small text-decoration-none fw-semibold category-card-link">View Mates &rarr;</a>
                             </div>
@@ -62,7 +62,7 @@ $active_nav = 'about';
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="p-4 border rounded-3 bg-white h-100 shadow-sm">
                                 <h3 class="h5 fw-bold text-dark"><i class="fas fa-border-all text-danger me-2"></i>Screen Collection</h3>
-                                <p class="text-muted small mb-2">6 items</p>
+                                <p class="text-muted small mb-2"><?= e(product_count('screen')) ?> items</p>
                                 <p class="small text-secondary mb-3">Decorative screens and backdrops for weddings and events.</p>
                                 <a href="../categories/screen/" class="small text-decoration-none fw-semibold category-card-link">View Screens &rarr;</a>
                             </div>
@@ -70,7 +70,7 @@ $active_nav = 'about';
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="p-4 border rounded-3 bg-white h-100 shadow-sm">
                                 <h3 class="h5 fw-bold text-dark"><i class="fas fa-seedling text-danger me-2"></i>Flower Collection</h3>
-                                <p class="text-muted small mb-2">16 items</p>
+                                <p class="text-muted small mb-2"><?= e(product_count('flower')) ?> items</p>
                                 <p class="small text-secondary mb-3">Artificial flowers, floral runners and hanging flower sets for weddings and events.</p>
                                 <a href="../categories/flower/" class="small text-decoration-none fw-semibold category-card-link">View Flowers &rarr;</a>
                             </div>
@@ -78,7 +78,7 @@ $active_nav = 'about';
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="p-4 border rounded-3 bg-white h-100 shadow-sm">
                                 <h3 class="h5 fw-bold text-dark"><i class="fas fa-spa text-danger me-2"></i>Bouquet Collection</h3>
-                                <p class="text-muted small mb-2">4 items</p>
+                                <p class="text-muted small mb-2"><?= e(product_count('bouquet')) ?> items</p>
                                 <p class="small text-secondary mb-3">Bouquets for weddings and events. Ask on WhatsApp for prices and availability.</p>
                                 <a href="../categories/bouquet/" class="small text-decoration-none fw-semibold category-card-link">View Bouquets &rarr;</a>
                             </div>
@@ -86,7 +86,7 @@ $active_nav = 'about';
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="p-4 border rounded-3 bg-white h-100 shadow-sm">
                                 <h3 class="h5 fw-bold text-dark"><i class="fas fa-sun text-danger me-2"></i>Mums & Carnations</h3>
-                                <p class="text-muted small mb-2">11 items (6 Mums, 5 Carnations)</p>
+                                <p class="text-muted small mb-2"><?= e(product_count('mums') + product_count('carnation')) ?> items (<?= e(product_count('mums')) ?> Mums, <?= e(product_count('carnation')) ?> Carnations)</p>
                                 <p class="small text-secondary mb-3">Mums collection for wedding and event decoration. Ask on WhatsApp for prices and availability.</p>
                                 <a href="../categories/mums/" class="small text-decoration-none fw-semibold category-card-link">View Mums &rarr;</a> | <a href="../categories/carnation/" class="small text-decoration-none fw-semibold category-card-link">View Carnations &rarr;</a>
                             </div>
